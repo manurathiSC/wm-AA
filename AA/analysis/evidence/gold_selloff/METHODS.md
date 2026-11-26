@@ -42,6 +42,22 @@ Rule: leave out a close of 0 or less, and a close that jumps more than 25% away 
 - **Signal lag (the "Is the signal slow to catch a rebound?" section).** (a) One panel per past event (main cut) that began while the MAUc1 signal was SELL: gold's daily close indexed to the event close and the weekly supertrend level (ST) drawn as steps from 5 weeks before the event to 4 weeks after the first BUY review; the green dot is that review's close, the red dot the lowest close between event and BUY. The 2006-06-14 event began in BUY, so "weeks to BUY" is blank for it and it has no panel. (b) Every Friday review with SIGN = SELL since 2004: band gap = ST / close - 1, weeks to the next BUY review, gold's change to that review's close. The five SELL weeks of the current spell (from 2026-10-23) have no outcome yet and are left out; 446 weeks in 33 spells remain. Neighbouring weeks of a spell share an outcome. Bins: under 5%, 5-10%, 10-15%, 15-20%, above 20% (no past week). (c) Gold's rise to the BUY review from the event close and from the lowest close before it. Today's gap is the real band of D24c: ST 149,546.3 over a close of 121,778, +22.8%.
 - **Gold band.** Read from D24c (real ST on 2026-11-20), weekly.
 
+## Analogs: the past days most like today (version 3, fixed 2026-11-26 before its outcomes were computed)
+
+Manu (chat 2026-11-26): start from today's fall, find the past days most like it, and see what came next, instead of a hand-picked cut-off such as 8-week z ≤ −1.75. The signal is not part of the match; it is reported beside each analog. Outcomes cover both the gold sleeve and equities. This replaces the −1.75σ event set as the page's main set of past cases; the cut-off sweep stays as a cross-check.
+
+- **Today** is 2026-11-20.
+- **Measures (fixed, chosen for meaning):** speed = 2-week z; size of the move = 8-week z and 13-week z; depth = drawdown from the 52-week high (`dd_52w`). Today: −2.70, −1.92, −2.04, −28.1%.
+- **Distance:** each measure divided by its standard deviation over every session where all four exist; distance = √Σ((x − today) / sd)², equal weights.
+- **Candidates:** sessions before 2026-01-29, the record close that starts the current fall (the whole current fall is excluded, including its March leg).
+- **One per episode:** sort candidates by distance; accept a session only if it is more than 26 weeks from every session already accepted; keep the nearest **K = 8**.
+- **How close is close:** for every candidate session, the distance to its nearest other candidate more than 26 weeks away. Today's nearest distance is placed in that distribution (if today's nearest analog is farther than most days' nearest, today has no real twin).
+- **Reported beside each analog (not used to match):** MAUc1 SIGN on the day (latest weekly review on or before it) and its band gap if SELL; the three index SIGNs and the switch state (IN/OUT, from 2011-11-25; `n/a` before).
+- **Outcomes:** gold's change over 4, 13, 26, 52 weeks; lowest close in the next 26 weeks; weeks until MAUc1 turned BUY and gold's change by then (only for analogs that were SELL); weeks until the three-index switch was IN (first weekly review with all three SIGNs BUY; 0 if already IN; `n/a` before 2011-11-25); Nifty 100, Midcap 100 and Smallcap 100 change over 13 and 26 weeks (Smallcap 100 from 2011-10-03).
+- **Base rates:** the same gold and index outcomes over all sessions; weeks to BUY over all past SELL weeks; weeks to IN over all past OUT weeks since 2011-11-25.
+- **Robustness:** K = 5 and K = 12; each measure dropped in turn (4 runs). Reported: median outcomes and how many of the K = 8 analogs each variant keeps.
+- **Disclosure:** before this was written, a one-off check printed the 10 nearest days (an earlier version of this rule, without the 2026-01-29 exclusion) and their gold returns. So the rule is not blind to the data; it is fixed before the page's outcomes were computed.
+
 ## What changed against version 1 (weekly closes)
 
 | | Weekly | Daily |
