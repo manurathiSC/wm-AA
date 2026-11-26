@@ -237,7 +237,7 @@ def main() -> int:
             rv = wt[wt.index <= t].iloc[-1]
             r["band_gap"] = float(rv["ST"] / gold.iloc[i] - 1) if sign == "SELL" else None          # rise from the event close to the band
             later = sw[sw.index > t]
-            flip = later[later == "BUY"]
+            flip = later[later == "BUY"] if sign == "SELL" else later[:0]      # "turned BUY again" only means something from SELL
             r["weeks_to_mauc1_buy"] = round((flip.index[0] - t).days / 7, 1) if len(flip) else None
             r["gold_until_mauc1_buy"] = float(asof(gold, flip.index[0]) / gold.iloc[i] - 1) if len(flip) else None
             ins = {n: asof(s, t) for n, s in sig.items()}
@@ -337,6 +337,48 @@ def main() -> int:
         paths[r["trigger_date"]] = path(t, t + pd.Timedelta(days=7 * 52))
     paths["current"] = path(gold.index[-1], gold.index[-1])
 
+    # 4. is the signal slow to catch a rebound? (a) one panel per past event that began in SELL: gold and the weekly band to the BUY review;
+    #    (b) every resolved SELL week since 2004: band gap against weeks to BUY; (c) gold's rise before BUY, from the event and from its low
+    P0 = lambda t: float(gold.loc[t])
+    panels = []
+    for r in [x for x in ev_rows if x["definition"] == MAIN and x["mauc1_sign"] == "SELL"]:
+        t = pd.Timestamp(r["trigger_date"])
+        fl = sw[(sw.index > t) & (sw == "BUY")].index[0]
+        g = gold[(gold.index >= t - pd.Timedelta(days=28)) & (gold.index <= fl + pd.Timedelta(days=28))]
+        revs = wt[(wt.index >= t - pd.Timedelta(days=35)) & (wt.index <= fl + pd.Timedelta(days=28)) & wt["ST"].notna()]
+        k = lambda d: round((d - t).days / 7, 2)
+        steps = [[k(d), k(revs.index[j + 1]) if j + 1 < len(revs) else k(d) + 1, round(float(revs["ST"].iloc[j]) / P0(t) * 100, 2)] for j, d in enumerate(revs.index)]
+        seg = gold[(gold.index >= t) & (gold.index <= fl)]
+        lo_d = seg.idxmin()
+        panels.append({"event": str(t.date()), "flip": str(fl.date()), "flip_k": k(fl), "flip_v": round(float(asof(gold, fl)) / P0(t) * 100, 2),
+                       "low_k": k(lo_d), "low_v": round(float(seg.min()) / P0(t) * 100, 2), "gold": {"k": [k(d) for d in g.index], "v": [round(float(x) / P0(t) * 100, 2) for x in g.values]},
+                       "band": steps, "gap": r["band_gap"], "weeks": r["weeks_to_mauc1_buy"], "gain_event_to_buy": r["gold_until_mauc1_buy"],
+                       "further_fall_to_buy": float(seg.min() / P0(t) - 1), "gain_low_to_buy": float(asof(gold, fl) / seg.min() - 1)})
+    t = gold.index[-1]
+    g = gold[gold.index >= t - pd.Timedelta(days=56)]
+    revs = wt[(wt.index >= t - pd.Timedelta(days=63)) & wt["ST"].notna()]
+    k = lambda d: round((d - t).days / 7, 2)
+    cur_panel = {"event": str(t.date()), "gold": {"k": [k(d) for d in g.index], "v": [round(float(x) / P0(t) * 100, 2) for x in g.values]},
+                 "band": [[k(d), k(revs.index[j + 1]) if j + 1 < len(revs) else 8, round(float(revs["ST"].iloc[j]) / P0(t) * 100, 2)] for j, d in enumerate(revs.index)],
+                 "gap": current["mauc1_band"]["rise_needed_to_flip_buy"]}
+    wk = wt.dropna(subset=["SIGN"])
+    buys = wk.index[wk["SIGN"] == "BUY"]
+    spell_id = (wk["SIGN"] != wk["SIGN"].shift()).cumsum()
+    pts = []
+    for d in wk.index[wk["SIGN"] == "SELL"]:
+        nb = buys[buys > d]
+        if not len(nb):
+            continue                                                       # the current SELL spell has not ended
+        pts.append({"d": str(d.date()), "gap": round(float(wk["ST"][d] / wk["close"][d] - 1), 4), "wk": round((nb[0] - d).days / 7, 1),
+                    "gain": round(float(wk["close"][nb[0]] / wk["close"][d] - 1), 4), "spell": int(spell_id[d])})
+    bins = []
+    for lo, hi in [(0, .05), (.05, .10), (.10, .15), (.15, .20), (.20, 1)]:
+        sel = [x for x in pts if lo <= x["gap"] < hi]
+        bins.append({"lo": lo, "hi": hi, "weeks": len(sel), "spells": len({x["spell"] for x in sel}),
+                     "median_weeks": float(np.median([x["wk"] for x in sel])) if sel else None, "max_weeks": max([x["wk"] for x in sel]) if sel else None,
+                     "median_gain": float(np.median([x["gain"] for x in sel])) if sel else None})
+    lag = {"panels": panels, "current": cur_panel, "points": pts, "bins": bins, "max_gap_past": max(x["gap"] for x in pts), "n_spells": len({x["spell"] for x in pts})}
+
     # daily series for charts and the csv
     daily = pd.DataFrame({"gold": gold}).join(Z)
     daily["mauc1_sign"] = [asof(sw, t) for t in daily.index]
@@ -344,7 +386,7 @@ def main() -> int:
     pd.DataFrame(ev_rows).to_csv(OUT / "events.csv", index=False)
     summary = {"as_of": str(LAST.date()), "inputs": {k: str(v.relative_to(AA)) for k, v in F.items()}, "bars_left_out": drops, "sessions": int(len(gold)),
                "current": current, "baseline_all_days": base, "sweep": sweep, "z8_buckets": buckets, "drawdown_episodes": episodes,
-               "main_definition": MAIN, "cooldown_weeks": COOLDOWN, "paths": paths}
+               "main_definition": MAIN, "cooldown_weeks": COOLDOWN, "paths": paths, "lag": lag}
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
     print("bars left out:", drops, "| sessions:", len(gold))
     print(json.dumps(current, indent=1, default=str))
