@@ -218,6 +218,42 @@ def main() -> int:
         defs[f"dd52w<={int(thr*100)}%"] = Z["dd_52w"] <= thr
     base = baseline(gold)
     wt = pd.read_csv(F["mau_w"], parse_dates=["review"]).set_index("review")
+    # weekly three-index switch: IN when all three SIGNs are BUY (Smallcap 100 signal only from 2011-11-25)
+    swt = pd.DataFrame(sig).dropna()
+    swt = swt[swt.index >= SC_SIGN_FROM]
+    is_in = (swt == "BUY").all(axis=1)
+
+    def weeks_to_in(t):
+        if t < SC_SIGN_FROM:
+            return None
+        if bool(asof(is_in, t)):
+            return 0.0
+        nxt = is_in[(is_in.index > t) & is_in]
+        return round((nxt.index[0] - t).days / 7, 1) if len(nxt) else None
+
+    def event_row(t, name):
+        i = gold.index.get_loc(t)
+        sign = asof(sw, t)
+        r = {"definition": name, "trigger_date": str(t.date()), "gold": float(gold.iloc[i]),
+             "ret8_into": float(Z["ret8"].iloc[i]), "z2": float(Z["z2"].iloc[i]), "z8": float(Z["z8"].iloc[i]), "z13": float(Z["z13"].iloc[i]), "dd_52w": float(Z["dd_52w"].iloc[i]),
+             "vol52_ann": float(Z["vol52_ann"].iloc[i]), "mauc1_sign": sign}
+        r.update(forward(gold, t))
+        rv = wt[wt.index <= t].iloc[-1]
+        r["band_gap"] = float(rv["ST"] / gold.iloc[i] - 1) if sign == "SELL" else None          # rise from the event close to the band
+        later = sw[sw.index > t]
+        flip = later[later == "BUY"] if sign == "SELL" else later[:0]      # "turned BUY again" only means something from SELL
+        r["weeks_to_mauc1_buy"] = round((flip.index[0] - t).days / 7, 1) if len(flip) else None
+        r["gold_until_mauc1_buy"] = float(asof(gold, flip.index[0]) / gold.iloc[i] - 1) if len(flip) else None
+        ins = {n: asof(s, t) for n, s in sig.items()}
+        r["equity_signs"] = ins
+        r["switch"] = ("IN" if all(v == "BUY" for v in ins.values()) else "OUT") if all(v is not None for v in ins.values()) else "n/a (pre-2011)"
+        r["weeks_to_switch_in"] = weeks_to_in(t)
+        for n, s in eq.items():
+            for h in (13, 26):
+                end = t + pd.Timedelta(days=7 * h)
+                r[f"{n}_fwd{h}"] = float(asof(s, end) / asof(s, t) - 1) if s.index[0] <= t and end <= s.index[-1] else None
+        return r
+
     ev_rows, sweep, current_trigger = [], [], {}
     for name, cond in defs.items():
         cond = cond.fillna(False)
@@ -226,28 +262,7 @@ def main() -> int:
         if ts and bool(cond.iloc[-1]) and (gold.index[-1] - ts[-1]).days <= 28:
             current_trigger[name] = str(ts[-1].date())
             ts = ts[:-1]
-        rows = []
-        for t in ts:
-            i = gold.index.get_loc(t)
-            sign = asof(sw, t)
-            r = {"definition": name, "trigger_date": str(t.date()), "gold": float(gold.iloc[i]),
-                 "ret8_into": float(Z["ret8"].iloc[i]), "z8": float(Z["z8"].iloc[i]), "dd_52w": float(Z["dd_52w"].iloc[i]),
-                 "vol52_ann": float(Z["vol52_ann"].iloc[i]), "mauc1_sign": sign}
-            r.update(forward(gold, t))
-            rv = wt[wt.index <= t].iloc[-1]
-            r["band_gap"] = float(rv["ST"] / gold.iloc[i] - 1) if sign == "SELL" else None          # rise from the event close to the band
-            later = sw[sw.index > t]
-            flip = later[later == "BUY"] if sign == "SELL" else later[:0]      # "turned BUY again" only means something from SELL
-            r["weeks_to_mauc1_buy"] = round((flip.index[0] - t).days / 7, 1) if len(flip) else None
-            r["gold_until_mauc1_buy"] = float(asof(gold, flip.index[0]) / gold.iloc[i] - 1) if len(flip) else None
-            ins = {n: asof(s, t) for n, s in sig.items()}
-            r["equity_signs"] = ins
-            r["switch"] = ("IN" if all(v == "BUY" for v in ins.values()) else "OUT") if all(v is not None for v in ins.values()) else "n/a (pre-2011)"
-            for n, s in eq.items():
-                for h in (13, 26):
-                    end = t + pd.Timedelta(days=7 * h)
-                    r[f"{n}_fwd{h}"] = float(asof(s, end) / asof(s, t) - 1) if s.index[0] <= t and end <= s.index[-1] else None
-            rows.append(r)
+        rows = [event_row(t, name) for t in ts]
         ev_rows += rows
         agg = {"definition": name, "n_events": len(rows)}
         for h in HORIZONS:
@@ -264,6 +279,94 @@ def main() -> int:
         agg["weeks_to_regain_median"] = float(np.median([x for x in w if x is not None])) if any(x is not None for x in w) else None
         sweep.append(agg)
     current["current_trigger"] = current_trigger
+
+    # 2a. ANALOGS (version 3, rule fixed in METHODS.md before outcomes were computed): the past sessions most like today
+    FEATS = ["z2", "z8", "z13", "dd_52w"]
+    FALL_START = pd.Timestamp(current["record_close"]["date"])          # the record close that starts the current fall
+    X = Z[FEATS].dropna()
+    SD = X.std()
+    cand = X[X.index < FALL_START]
+
+    def dist_to_today(feats):
+        return np.sqrt((((cand[feats] - X[feats].iloc[-1]) / SD[feats]) ** 2).sum(axis=1))
+
+    def analog_set(feats, k):
+        """3a (amended): the smallest radius R such that k past episodes come within R of today; each analog is the FIRST
+        session of its episode inside R (an episode = later sessions inside R within 26 weeks of that first one, as in triggers())."""
+        d = dist_to_today(feats)
+        ds = np.sort(d.values)
+        lo, hi = 0, len(ds) - 1
+        while lo < hi:
+            m = (lo + hi) // 2
+            if len(triggers(d <= ds[m])) >= k:
+                hi = m
+            else:
+                lo = m + 1
+        return [(t, float(d[t])) for t in triggers(d <= ds[lo])[:k]], float(ds[lo])
+
+    def nearest_day_set(feats, k):
+        """3 (as first fixed, biased): the single nearest session of each episode; it is the episode's deepest day, often its trough."""
+        d = dist_to_today(feats).sort_values()
+        out = []
+        for t, v in d.items():
+            if all(abs((t - c).days) > 7 * COOLDOWN for c, _ in out):
+                out.append((t, float(v)))
+                if len(out) == k:
+                    break
+        return sorted(out)
+
+    main_set, RADIUS = analog_set(FEATS, 8)
+    an_rows = []
+    for rank, (t, dist) in enumerate(main_set, 1):
+        r = event_row(t, "analog")
+        r.update({"rank": rank, "distance": dist})
+        an_rows.append(r)
+    # how close is close: every candidate's nearest other candidate more than 26 weeks away
+    A = ((cand[FEATS] / SD[FEATS]).values)
+    tt = cand.index.values
+    nn = np.empty(len(A))
+    for a0 in range(0, len(A), 400):
+        blk = A[a0:a0 + 400]
+        dd = np.sqrt(((blk[:, None, :] - A[None, :, :]) ** 2).sum(axis=2))
+        far = np.abs(tt[a0:a0 + 400][:, None] - tt[None, :]) > np.timedelta64(7 * COOLDOWN, "D")
+        nn[a0:a0 + 400] = np.where(far, dd, np.inf).min(axis=1)
+    today_nn = float(dist_to_today(FEATS).min())
+    closeness = {"today_nearest": today_nn, "median_nearest_all_days": float(np.median(nn)),
+                 "p90_nearest_all_days": float(np.quantile(nn, 0.9)), "share_days_with_nearer_twin": float((nn < today_nn).mean())}
+
+    def outcome_summary(rows):
+        med = lambda key, f=lambda x: True: (lambda v: float(np.median(v)) if v else None)([x[key] for x in rows if x.get(key) is not None and f(x)])
+        return {"n": len(rows), **{f"fwd{h}_median": med(f"fwd{h}") for h in HORIZONS},
+                "fwd13_up": sum(1 for x in rows if x["fwd13"] is not None and x["fwd13"] > 0), "fwd13_n": sum(1 for x in rows if x["fwd13"] is not None),
+                "fwd52_up": sum(1 for x in rows if x["fwd52"] is not None and x["fwd52"] > 0), "fwd52_n": sum(1 for x in rows if x["fwd52"] is not None),
+                "further_fall_26w_median": med("further_fall_26w"), "further_fall_26w_worst": min([x["further_fall_26w"] for x in rows if x["further_fall_26w"] is not None], default=None),
+                "n_sell": sum(1 for x in rows if x["mauc1_sign"] == "SELL"), "weeks_to_buy_median": med("weeks_to_mauc1_buy"), "gold_until_buy_median": med("gold_until_mauc1_buy"),
+                "n_switch_known": sum(1 for x in rows if x["weeks_to_switch_in"] is not None), "weeks_to_in_median": med("weeks_to_switch_in"),
+                **{f"{n}_fwd{h}_median": med(f"{n}_fwd{h}") for n in eq for h in (13, 26)},
+                **{f"{n}_fwd26_n": sum(1 for x in rows if x[f"{n}_fwd26"] is not None) for n in eq}}
+
+    robust = []
+    main_dates = {t for t, _ in main_set}
+    same_episodes = lambda st: sum(1 for m in main_dates if any(abs((m - t).days) <= 7 * COOLDOWN for t, _ in st))   # main analogs whose episode the variant also picks
+    variants = [("main: all four, K = 8", FEATS, 8), ("K = 5", FEATS, 5), ("K = 12", FEATS, 12)] +                [(f"without {f}", [x for x in FEATS if x != f], 8) for f in FEATS]
+    for lab, feats, k in variants:
+        st = analog_set(feats, k)[0]
+        rows_v = [event_row(t, "analog") for t, _ in st]
+        robust.append({"variant": lab, "dates": [str(t.date()) for t, _ in st], "shared_with_main": same_episodes(st), **outcome_summary(rows_v)})
+    st = nearest_day_set(FEATS, 8)
+    robust.append({"variant": "nearest day of each episode (first rule, biased)", "dates": [str(t.date()) for t, _ in st], "shared_with_main": same_episodes(st),
+                   **outcome_summary([event_row(t, "analog") for t, _ in st])})
+    # base rates for the analog outcomes
+    eq_base = {n: {f"fwd{h}_median": float(fwd_series(s, h).dropna().median()) for h in (13, 26)} for n, s in eq.items()}
+    in_out = is_in[is_in.index < is_in.index[-1]]
+    out_weeks = [weeks_to_in(t) for t in in_out.index[~in_out.values]]
+    open_out = is_in.index[(~is_in) & (is_in.index > is_in[is_in].index[-1])]       # the current OUT spell has no outcome yet
+    out_weeks = [w for t, w in zip(in_out.index[~in_out.values], out_weeks) if w is not None and t not in set(open_out)]
+    analogs = {"features": FEATS, "today": {f: float(X[f].iloc[-1]) for f in FEATS}, "sd": {f: float(SD[f]) for f in FEATS},
+               "fall_start": str(FALL_START.date()), "k": 8, "radius": RADIUS, "rows": [{k2: v for k2, v in r.items() if k2 != "equity_signs"} | {"signs": r["equity_signs"]} for r in an_rows],
+               "closeness": closeness, "summary": outcome_summary(an_rows), "robust": robust,
+               "base": {"gold": base, "equity": eq_base, "weeks_to_in_all_out_weeks_median": float(np.median(out_weeks)), "n_out_weeks": len(out_weeks)}}
+    MAIN_ROWS = an_rows
 
     # 2b. all sessions, bucketed by the 8-week z (overlapping windows: descriptive only)
     fw = pd.DataFrame({f"fwd{h}": fwd_series(gold, h) for h in HORIZONS})
@@ -322,7 +425,7 @@ def main() -> int:
     current["sc100_band"] = {"week": str(sc.index[-1].date()), "close": float(sc["Index"].iloc[-1]), "ST": float(sc["ST"].iloc[-1]),
                              "rise_needed_to_flip_buy": float(sc["ST"].iloc[-1] / sc["Index"].iloc[-1] - 1)}
     current["index_moves_since_sell"] = {n: float(s.iloc[-1] / asof(s, flip) - 1) for n, s in eq.items()}
-    current["band_gaps_past"] = [x["band_gap"] for x in ev_rows if x["definition"] == "z8<=-1.75" and x["band_gap"] is not None]
+    current["band_gaps_past"] = [x["band_gap"] for x in MAIN_ROWS if x["band_gap"] is not None]
 
     # 3. analog paths (main definition) indexed to trigger = 100, 26 weeks before to 52 weeks after, one point per session
     MAIN = "z8<=-1.75"
@@ -332,7 +435,7 @@ def main() -> int:
         return {"k": [round((d - t).days / 7, 2) for d in seg.index], "v": [round(float(x / gold.loc[t] * 100), 2) for x in seg.values]}
 
     paths = {}
-    for r in [x for x in ev_rows if x["definition"] == MAIN]:
+    for r in MAIN_ROWS:
         t = pd.Timestamp(r["trigger_date"])
         paths[r["trigger_date"]] = path(t, t + pd.Timedelta(days=7 * 52))
     paths["current"] = path(gold.index[-1], gold.index[-1])
@@ -341,7 +444,7 @@ def main() -> int:
     #    (b) every resolved SELL week since 2004: band gap against weeks to BUY; (c) gold's rise before BUY, from the event and from its low
     P0 = lambda t: float(gold.loc[t])
     panels = []
-    for r in [x for x in ev_rows if x["definition"] == MAIN and x["mauc1_sign"] == "SELL"]:
+    for r in [x for x in MAIN_ROWS if x["mauc1_sign"] == "SELL"]:
         t = pd.Timestamp(r["trigger_date"])
         fl = sw[(sw.index > t) & (sw == "BUY")].index[0]
         g = gold[(gold.index >= t - pd.Timedelta(days=28)) & (gold.index <= fl + pd.Timedelta(days=28))]
@@ -384,9 +487,10 @@ def main() -> int:
     daily["mauc1_sign"] = [asof(sw, t) for t in daily.index]
     daily.to_csv(OUT / "daily.csv", index_label="date")
     pd.DataFrame(ev_rows).to_csv(OUT / "events.csv", index=False)
+    pd.DataFrame(an_rows).to_csv(OUT / "analogs.csv", index=False)
     summary = {"as_of": str(LAST.date()), "inputs": {k: str(v.relative_to(AA)) for k, v in F.items()}, "bars_left_out": drops, "sessions": int(len(gold)),
                "current": current, "baseline_all_days": base, "sweep": sweep, "z8_buckets": buckets, "drawdown_episodes": episodes,
-               "main_definition": MAIN, "cooldown_weeks": COOLDOWN, "paths": paths, "lag": lag}
+               "main_definition": MAIN, "cooldown_weeks": COOLDOWN, "paths": paths, "lag": lag, "analogs": analogs}
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
     print("bars left out:", drops, "| sessions:", len(gold))
     print(json.dumps(current, indent=1, default=str))
@@ -394,7 +498,7 @@ def main() -> int:
     print(json.dumps(base, indent=0))
     print(pd.DataFrame(buckets).to_string())
     print(pd.DataFrame(episodes).to_string())
-    print(pd.DataFrame([x for x in ev_rows if x["definition"] == MAIN]).drop(columns=["equity_signs"]).T.to_string())
+    print(pd.DataFrame(an_rows).drop(columns=["equity_signs"]).T.to_string()); print(json.dumps(closeness)); print(pd.DataFrame(robust).drop(columns=["dates"]).T.to_string()); print(analogs["base"]["equity"], analogs["base"]["weeks_to_in_all_out_weeks_median"])
     return 0
 
 
