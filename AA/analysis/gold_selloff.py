@@ -524,6 +524,44 @@ def main() -> int:
                      "median_gain": float(np.median([x["gain"] for x in sel])) if sel else None})
     lag = {"panels": panels, "current": cur_panel, "points": pts, "bins": bins, "max_gap_past": max(x["gap"] for x in pts), "n_spells": len({x["spell"] for x in pts})}
 
+    # 4b. the same panels for the horizon sets of 1, 2, 4 and 8 weeks (Manu 2026-11-27). Episodes that began on SELL: to the first BUY
+    #     review + 4 weeks, as above. Episodes that began on BUY: did the shock turn the signal SELL? To the first SELL review + 4 weeks if
+    #     that came within 13 weeks, else to 13 weeks; the red dot is the lowest close up to that SELL review (or in the 13 weeks).
+    def any_panel(r):
+        t = pd.Timestamp(r["trigger_date"])
+        k = lambda d: round((d - t).days / 7, 2)
+        start = r["mauc1_sign"]
+        later = sw[sw.index > t]
+        opp = later[later != start]
+        flip = opp.index[0] if len(opp) else None
+        if start == "SELL":
+            end_mark = flip
+        else:
+            end_mark = flip if flip is not None and flip <= t + pd.Timedelta(days=7 * 13) else None
+        rebuy = None
+        if start == "BUY" and end_mark is not None:                       # shock turned it SELL: follow on to the next BUY review
+            rb = later[(later.index > end_mark) & (later == "BUY")]
+            rebuy = rb.index[0] if len(rb) else None
+        end = (rebuy if rebuy is not None else end_mark if end_mark is not None else t + pd.Timedelta(days=7 * 13)) + pd.Timedelta(days=28)
+        g = gold[(gold.index >= t - pd.Timedelta(days=28)) & (gold.index <= end)]
+        revs = wt[(wt.index >= t - pd.Timedelta(days=35)) & (wt.index <= end) & wt["ST"].notna()]
+        steps = [[k(d), k(revs.index[j + 1]) if j + 1 < len(revs) else k(d) + 1, round(float(revs["ST"].iloc[j]) / P0(t) * 100, 2)] for j, d in enumerate(revs.index)]
+        seg = gold[(gold.index >= t) & (gold.index <= (end_mark if end_mark is not None else end - pd.Timedelta(days=28)))]
+        o = {"event": str(t.date()), "start": start, "end_k": k(end), "gold": {"k": [k(d) for d in g.index], "v": [round(float(x) / P0(t) * 100, 2) for x in g.values]},
+             "band": steps, "low_k": k(seg.idxmin()), "low_v": round(float(seg.min()) / P0(t) * 100, 2), "further_fall": float(seg.min() / P0(t) - 1),
+             "z": r["z_at_trigger"], "ret_into": r["ret_k_into"], "at_today": r["at_or_below_today"]}
+        if end_mark is not None:
+            o.update({"flip": str(end_mark.date()), "flip_k": k(end_mark), "flip_v": round(float(asof(gold, end_mark)) / P0(t) * 100, 2),
+                      "weeks": round((end_mark - t).days / 7, 1), "gain_to_flip": float(asof(gold, end_mark) / P0(t) - 1),
+                      "gain_low_to_flip": float(asof(gold, end_mark) / seg.min() - 1)})
+        elif start == "BUY":
+            o["weeks_buy_held"] = round((flip - t).days / 7, 1) if flip is not None else None      # how long BUY lasted (> 13 weeks)
+        if rebuy is not None:
+            o.update({"rebuy": str(rebuy.date()), "rebuy_k": k(rebuy), "rebuy_v": round(float(asof(gold, rebuy)) / P0(t) * 100, 2),
+                      "weeks_on_sell": round((rebuy - end_mark).days / 7, 1), "gold_sell_to_rebuy": float(asof(gold, rebuy) / asof(gold, end_mark) - 1)})
+        return o
+    by_horizon["panels"] = {str(h["k"]): [any_panel(r) for r in h["rows"]] for h in horizons if h["k"] in (1, 2, 4, 8)}
+
     # daily series for charts and the csv
     daily = pd.DataFrame({"gold": gold}).join(Z)
     daily["mauc1_sign"] = [asof(sw, t) for t in daily.index]
