@@ -63,6 +63,16 @@ Manu (chat 2026-11-26): start from today's fall, find the past days most like it
 - **Kept for comparison:** the first rule's set is shown as a robustness row labelled "nearest day of each episode (first rule, biased)". It shares all 8 episodes with the corrected set but reads rosier: median gold +7.4% vs +5.5% over 13 weeks, +16.5% vs +8.4% over 52 weeks, worst further fall −1.6% vs −9.1%.
 - **"Shared with main"** in the robustness table counts the 8 main analogs that lie within 26 weeks of an analog of the variant.
 
+## Horizon by horizon: each k-week fall judged on its own (version 4, fixed 2026-11-27 before its outcomes were computed)
+
+Manu (chat 2026-11-27): judge each week's sigma event against history separately, for the 2-week, 4-week and other horizons. The analogs above match all four measures at once; this section takes one horizon at a time.
+
+- **Horizons:** k = 1, 2, 4, 8, 13, 26 weeks (the z-scores defined above). Today (2026-11-20): z1 −3.01, z2 −2.70, z4 −1.96, z8 −1.92, z13 −2.04, z26 −1.39.
+- **Episodes:** for each k, the past sessions (before 2026-01-29, as for the analogs) with z_k at or below a cut-off; first session, then the 26-week cooldown of `triggers()`. Each episode is measured from its **first** qualifying day.
+- **Cut-off:** today's z_k when that gives at least 8 past episodes; otherwise it is loosened to the strictest level that gives 8 (the 8 most severe past falls on that horizon). Counts at today's level, checked before any outcome was computed: 9, 9, 7, 5, 1, 2 episodes for k = 1, 2, 4, 8, 13, 26. So the cut-off is today's level for 1 and 2 weeks, and loosened to −1.95 (4w), −1.80 (8w), −1.22 (13w) and −1.02 (26w). The 13-week and 26-week sets are therefore much milder falls than today's and say little about a fall this large; the page says so beside them. Episodes at or below today's own z_k are flagged.
+- **Outcomes:** as for the analogs (gold 4/13/26/52 weeks, further fall in 26 weeks, weeks to MAUc1 BUY from SELL and gold's change by then, three-index switch, Nifty 100 / Midcap 100 / Smallcap 100 over 13 and 26 weeks), plus a table of which past episodes appear under several horizons (2013-04 appears under every one).
+- **Disclosure:** the episode dates above were printed before the rule was written; their outcomes were not.
+
 ## What changed against version 1 (weekly closes)
 
 | | Weekly | Daily |
