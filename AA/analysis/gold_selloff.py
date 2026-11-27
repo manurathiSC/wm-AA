@@ -368,6 +368,48 @@ def main() -> int:
                "base": {"gold": base, "equity": eq_base, "weeks_to_in_all_out_weeks_median": float(np.median(out_weeks)), "n_out_weeks": len(out_weeks)}}
     MAIN_ROWS = an_rows
 
+    # 2e. HORIZON BY HORIZON (version 4, rule fixed in METHODS.md before outcomes): each k-week z judged on its own.
+    #     Cut-off = today's z_k if that gives >= 8 past episodes, else loosened to the strictest level giving 8.
+    horizons = []
+    for k in KS:
+        c = f"z{k}"
+        today_z = float(Z[c].iloc[-1])
+        zc = Z[c][Z.index < FALL_START].dropna()
+        vals = np.sort(zc.values)
+        lo, hi = 0, len(vals) - 1
+        while lo < hi:
+            m = (lo + hi) // 2
+            if len(triggers(zc <= vals[m])) >= 8:
+                hi = m
+            else:
+                lo = m + 1
+        cut = max(today_z, float(vals[lo]))
+        ts = triggers(zc <= cut)
+        rows_h = []
+        for t in ts:
+            r = event_row(t, f"z{k}")
+            r.update({"z_at_trigger": float(Z[c].loc[t]), "ret_k_into": float(Z[f"ret{k}"].loc[t]), "at_or_below_today": bool(Z[c].loc[t] <= today_z)})
+            rows_h.append(r)
+        n_today = len(triggers(zc <= today_z))
+        horizons.append({"k": k, "today_z": today_z, "today_ret": float(Z[f"ret{k}"].iloc[-1]), "pct_rank": float((Z[c].dropna() <= today_z).mean()),
+                         "cut": cut, "loosened": cut > today_z, "n_at_today": n_today, "summary": outcome_summary(rows_h),
+                         "summary_at_today": outcome_summary([r for r in rows_h if r["at_or_below_today"]]),
+                         "rows": [{k2: v for k2, v in r.items() if k2 != "equity_signs"} | {"signs": r["equity_signs"]} for r in rows_h]})
+    # which past episodes recur across horizons: group all trigger dates into clusters (a gap of more than 26 weeks starts a new one)
+    allt = sorted({pd.Timestamp(r["trigger_date"]) for h in horizons for r in h["rows"]})
+    clusters, cur_c = [], []
+    for t in allt:
+        if cur_c and (t - cur_c[-1]).days > 7 * COOLDOWN:
+            clusters.append(cur_c); cur_c = []
+        cur_c.append(t)
+    clusters.append(cur_c)
+    overlap = []
+    for cl in clusters:
+        lo_t, hi_t = cl[0], cl[-1]
+        overlap.append({"from": str(lo_t.date()), "to": str(hi_t.date()),
+                        "horizons": {str(h["k"]): next((r["trigger_date"] for r in h["rows"] if lo_t <= pd.Timestamp(r["trigger_date"]) <= hi_t), None) for h in horizons}})
+    by_horizon = {"horizons": horizons, "overlap": overlap, "base": base}
+
     # 2b. all sessions, bucketed by the 8-week z (overlapping windows: descriptive only)
     fw = pd.DataFrame({f"fwd{h}": fwd_series(gold, h) for h in HORIZONS})
     edges = [-np.inf, -2, -1.5, -1, 0, 1, 2, np.inf]
@@ -490,7 +532,8 @@ def main() -> int:
     pd.DataFrame(an_rows).to_csv(OUT / "analogs.csv", index=False)
     summary = {"as_of": str(LAST.date()), "inputs": {k: str(v.relative_to(AA)) for k, v in F.items()}, "bars_left_out": drops, "sessions": int(len(gold)),
                "current": current, "baseline_all_days": base, "sweep": sweep, "z8_buckets": buckets, "drawdown_episodes": episodes,
-               "main_definition": MAIN, "cooldown_weeks": COOLDOWN, "paths": paths, "lag": lag, "analogs": analogs}
+               "main_definition": MAIN, "cooldown_weeks": COOLDOWN, "paths": paths, "lag": lag, "analogs": analogs, "by_horizon": by_horizon}
+    pd.DataFrame([r for h in horizons for r in h["rows"]]).drop(columns=["signs"]).to_csv(OUT / "by_horizon.csv", index=False)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
     print("bars left out:", drops, "| sessions:", len(gold))
     print(json.dumps(current, indent=1, default=str))
