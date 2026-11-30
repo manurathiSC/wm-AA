@@ -24,11 +24,11 @@ Plan `PLAN_rev1.md` (Manu 2026-11-30: "go ahead, execute"); frozen design `T16_r
 |---|---|---|---|---|
 | 0 Plan | DONE | — | Claude / 2026-11-30 | `PLAN_rev1.md` written directly; Manu: 100% parent in OUT-SELL, drift, IN <-> OUT-SELL untraded, 80/20 only, kept in T16 |
 | 1 Pre-registration | DONE | — | Claude / 2026-11-30 | `rev1/spell_counts.py` -> `logs/rev1/step_1_spell_counts.json` (regime counts equal T16 Step 1; `80-par` trades W1 17 / W2 21, 7 / 6 untraded IN<->OS transitions, 3 rebalances per book inside OUT-SELL); `T16_rev1.md` §1-§3 frozen, sha256 `bbda5b86…`; `AA/CLAUDE.md` glossary + T16 line |
-| 2 Engine | NOT_STARTED | 1 | | `analysis/t16_rev1_engine.py` |
-| 3 Independent verifier | NOT_STARTED | 2 (spec) | | `analysis/verify_t16_rev1.py` |
-| 4 Test scripts | NOT_STARTED | 2 | | `rev1/{analyse,fill_writeup,report,check_page}.py`, `run_rev1.sh` |
-| 5 Run and gate | NOT_STARTED | 2-4 | | `evidence/rev1/{w1,w2}` |
-| 6 Write-up | NOT_STARTED | 5 | | `T16_rev1.md` §4-§8, page, METHODS |
+| 2 Engine | DONE | — | Claude / 2026-11-30 | `analysis/t16_rev1_engine.py` (fork; AST-identical except 13 expected functions). Smoke: V2-V5 pass, V4(a) T16 reproduced exactly, V4(b)/(c) pass. `logs/rev1/{step_2_log, evidence_contract, verifier_spec}.md` |
+| 3 Independent verifier | DONE_WITH_NOTES | — | separate agent / 2026-11-30 | `analysis/verify_t16_rev1.py`: 746,919 / 1,185,265 comparisons, 0 failures, 29 corruptions per window caught. **Note:** reading 10 (near-zero ledger differences at absolute 1e-12) decided after a first mismatch; disclosed. `logs/rev1/step_3_log.md` |
+| 4 Test scripts | DONE | — | Claude / 2026-11-30 | `rev1/{analyse,fill_writeup,report,check_page}.py`, `run_rev1.sh`; `logs/rev1/step_4_log.md` |
+| 5 Run and gate | DONE | — | Claude / 2026-11-30 | `bash tests/T16/run_rev1.sh` exit 0 in 185 s; every gate PASS incl. V1; page 2,979 checks, 0 failures; `logs/rev1/step_5_run{,sh}.log` |
+| 6 Write-up | DONE | — | Claude / 2026-11-30 | `T16_rev1.md` §4 generated, §5-§8 written (10 of 16 pass; findings A-D PROVISIONAL, E method; IDs pending), `evidence/rev1/METHODS.md`, `AA/CLAUDE.md` T16 line |
 
 ## Files created or modified
 

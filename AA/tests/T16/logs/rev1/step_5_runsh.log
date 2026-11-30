@@ -1,0 +1,957 @@
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "c:\Users\manur\Repos\wm-AA\AA\data\check_approved_data.py", line 16, in <module>
+    import pandas as pd
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 58, in <module>
+    from pandas.core.api import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\api.py", line 27, in <module>
+    from pandas.core.arrays import Categorical
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\__init__.py", line 1, in <module>
+    from pandas.core.arrays.arrow import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\__init__.py", line 5, in <module>
+    from pandas.core.arrays.arrow.array import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\array.py", line 83, in <module>
+    from pandas.core import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arraylike.py", line 25, in <module>
+    from pandas.core.ops.common import unpack_zerodim_and_defer
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\__init__.py", line 9, in <module>
+    from pandas.core.ops.array_ops import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\array_ops.py", line 55, in <module>
+    from pandas.core.computation import expressions
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\expressions.py", line 22, in <module>
+    from pandas.core.computation.check import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\check.py", line 16, in <module>
+    ne = import_optional_dependency("numexpr", errors="warn")
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\_optional.py", line 158, in import_optional_dependency
+    module = importlib.import_module(name)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\numexpr\__init__.py", line 24, in <module>
+    from numexpr.interpreter import MAX_THREADS, use_vml, __BLOCK_SIZE1__
+AttributeError: _ARRAY_API not found
+approved rows checked OK: 98; problems: 0; PENDING rows (not usable): 5; superseded rows: 5
+RESTRICTION D03 Historical Data/extended_2026-10-30/Master/Master_SC100.xlsx: read rows dated 2011-11-25 or later ONLY (Smallcap 100 OHLCV before 2011-10-03 is corrupt: open=high=low=close)
+RESTRICTION D25 Historical Data/extended_2026-11-12/index_daily_pre2019/SC100_daily_ohlcv.csv: read rows dated 2011-10-03 or later ONLY (Smallcap 100 OHLCV before 2011-10-03 is corrupt: open=high=low=close)
+RESTRICTION D03 Historical Data/extended_2026-11-20/Master/Master_SC100.xlsx: read rows dated 2011-11-25 or later ONLY (Smallcap 100 OHLCV before 2011-10-03 is corrupt: open=high=low=close)
+OFF-LIMITS (not in the table): Historical Data/extended_2026-11-12/SOURCE.md
+OK   bbda5b86cf24551615e66b514bcde945a45ba539b70b7b2847f9cd6ed663707a recorded bbda5b86cf24551615e66b514bcde945a45ba539b70b7b2847f9cd6ed663707a
+OK   eda7321d73b71455f1df8442e99989f4bbb376912e8ee22a80cc4c08862f1ebc recorded eda7321d73b71455f1df8442e99989f4bbb376912e8ee22a80cc4c08862f1ebc
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "c:\Users\manur\Repos\wm-AA\AA\analysis\verify_t16_rev1.py", line 42, in <module>
+    import pandas as pd
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 58, in <module>
+    from pandas.core.api import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\api.py", line 27, in <module>
+    from pandas.core.arrays import Categorical
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\__init__.py", line 1, in <module>
+    from pandas.core.arrays.arrow import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\__init__.py", line 5, in <module>
+    from pandas.core.arrays.arrow.array import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\array.py", line 83, in <module>
+    from pandas.core import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arraylike.py", line 25, in <module>
+    from pandas.core.ops.common import unpack_zerodim_and_defer
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\__init__.py", line 9, in <module>
+    from pandas.core.ops.array_ops import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\array_ops.py", line 55, in <module>
+    from pandas.core.computation import expressions
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\expressions.py", line 22, in <module>
+    from pandas.core.computation.check import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\check.py", line 16, in <module>
+    ne = import_optional_dependency("numexpr", errors="warn")
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\_optional.py", line 158, in import_optional_dependency
+    module = importlib.import_module(name)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\numexpr\__init__.py", line 24, in <module>
+    from numexpr.interpreter import MAX_THREADS, use_vml, __BLOCK_SIZE1__
+AttributeError: _ARRAY_API not found
+[w1    3.2s] SCMO_0003: derived (sessions 1070, decisions 228, stocks 103, baskets 19, OUT-SELL weeks 54 in 8 spells, index weeks 33)
+[w1    5.5s] SCMO_0007: derived (sessions 1070, decisions 228, stocks 81, baskets 19, OUT-SELL weeks 54 in 8 spells, index weeks 33)
+[w1    8.1s] SCMO_0010: derived (sessions 1070, decisions 228, stocks 154, baskets 19, OUT-SELL weeks 54 in 8 spells, index weeks 33)
+[w1   10.6s] SCMO_0029: derived (sessions 1070, decisions 228, stocks 128, baskets 19, OUT-SELL weeks 54 in 8 spells, index weeks 33)
+[w1   11.0s] derivation complete (books ['SCMO_0003', 'SCMO_0007', 'SCMO_0010', 'SCMO_0029'])
+[w1   14.2s] comparison complete
+
+=== w1: verifier vs evidence in C:\Users\manur\Repos\wm-AA\AA\tests\T16\evidence\rev1\w1 ===
+check                                compared   failed  missing      worst  gate
+C-data                                    825        0        0   0.00e+00  yes
+C-inputs-per-window(info)                  37        0        0   0.00e+00  info
+C-sc100-restriction                        17        0        0   0.00e+00  yes
+C-frozen-counts                           677        0        0   0.00e+00  yes
+C-dec                                    1752        0        0   0.00e+00  yes
+C-regimes                                 912        0        0   0.00e+00  yes
+C-pit                                   22030        0        0   0.00e+00  yes
+C-signals-D03-D24                        4843        0        0   0.00e+00  yes
+C-v3-index-tie                           2727        0        0   0.00e+00  yes
+C-index-bars                             1808        0        0   0.00e+00  yes
+C-stats                                   204        0        0   2.08e-14  yes
+C-nav                                  218280        0        0   6.84e-15  yes
+C-robust-stats                            129        0        0   4.64e-15  yes
+C-robust-nav                           133072        0        0   1.37e-15  yes
+C-parent-nav                            51410        0        0   1.54e-15  yes
+C-cmix-params                              88        0        0   1.86e-16  yes
+C-ledger                                 1189        0        0   1.09e-11  yes
+C-trades                                 4726        0        0   1.56e-15  yes
+C-positions                             10729        0        0   1.44e-15  yes
+C-v5-identities                         49133        0        0   5.20e-16  yes
+C-v5-idx                                 1711        0        0   4.21e-16  yes
+C-v5-all                                 2671        0        0   4.47e-16  yes
+C-v5-par                                 1129        0        0   4.58e-16  yes
+C-v5-units                              58312        0        0   4.82e-16  yes
+C-v4a-regression-T16                   146275        0        0   1.56e-15  yes
+C-v4b-par-gold-sell-and-idx-all-as-cash      29961        0        0   1.71e-15  yes
+C-v4c-par-orig-and-idx-all-liq           1756        0        0   2.21e-16  yes
+C-v4f-one-instrument                       60        0        0   7.71e-16  yes
+C-v4f-g0-or-seam                            8        0        0   4.47e-01  yes
+C-engine-files                            485        0        0   0.00e+00  yes
+
+=== SELF-TEST w1: corrupted copy in C:\Users\manur\AppData\Local\Temp\verify_t16_rev1_xhmjyzna\corrupt_evidence_t16_rev1_w1 ===
+check                                compared   failed  missing      worst  gate
+C-data                                    826        1        0   0.00e+00  yes
+    first problem: usable_from of Historical Data/extended_2026-10-30/Master/Master_SC100.xlsx in inputs.csv (2004-01-01) differs from the registry's marker (2011-11-25)
+C-inputs-per-window(info)                  38        0        0   0.00e+00  info
+C-sc100-restriction                        17        0        0   0.00e+00  yes
+C-frozen-counts                           677        0        0   0.00e+00  yes
+C-dec                                    1752        1        0   1.00e+00  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'j': np.int64(118)} col buy_MC100: verifier=np.float64(0.0) evidence=np.float64(1.0)
+C-regimes                                 912        1        0   0.00e+00  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'decision_date': '2014-10-17'} col regime: verifier='OUT-SELL' evidence='OUT-BUY'
+C-pit                                   22029        0        0   0.00e+00  yes
+C-signals-D03-D24                        4843        0        0   0.00e+00  yes
+C-v3-index-tie                           2727        0        0   0.00e+00  yes
+C-index-bars                             1808        0        0   0.00e+00  yes
+C-stats                                   204        1        0   1.00e-04  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'window': 'full', 'variant': 'headline', 'cash': 'lbes', 'cost_bps': np.float64(20.8), 'run': '50-idx'} col cagr: verifier=np.float64(0.1140845307143723) evidence=np.float64(0.11409593916744373)
+C-nav                                  218280     3210        0   9.99e-04  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'date': '2014-09-01', 'cost_bps': np.float64(0.0), 'run': '80-idx'} col nav: verifier=np.float64(1.0) evidence=np.float64(1.001)
+C-robust-stats                            129        1        0   1.00e-04  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'window': 'full', 'variant': 'r2_liq', 'cost_bps': np.float64(20.8), 'run': 'hold_parent'} col cagr: verifier=np.float64(0.32156201575695387) evidence=np.float64(0.3215941719585296)
+C-robust-nav                           133072     1070        0   1.00e-04  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'window': 'full', 'variant': 'r4_s8', 'cost_bps': np.float64(20.8), 'run': '80-par', 'date': '2014-09-01'} col nav: verifier=np.float64(1.0) evidence=np.float64(1.0001)
+C-parent-nav                            51410        0        0   1.54e-15  yes
+C-cmix-params                              88        0        0   1.86e-16  yes
+C-ledger                                 1189        3        0   1.64e-02  yes
+    first problem: first differing row {'window': 'full', 'book': 'SCMO_0003', 'level': 'spell', 'spell_no': np.int64(1), 'stretch_no': np.int64(0)} col parent_return: verifier=np.float64(0.1498682629005741) evidence=np.float64(0.15236694552958005)
+C-trades                                 4724       90        3   2.56e+12  yes
+    first problem: missing row (evidence only): {'book': 'SCMO_0003', 'cost_bps': np.float64(20.8), 'run': '50-all', 'seq': np.int64(31)}
+C-positions                             10729        0        3   1.44e-15  yes
+    first problem: missing row (evidence only): {'book': 'SCMO_0003', 'cost_bps': np.float64(20.8), 'run': '50-idx', 'date': '2014-10-20', 'instrument': 'GOLDBEES'}
+C-v5-identities                         49122       21        0   2.49e-01  yes
+    first problem: value not conserved (lines after != V - cost): first at {'book': 'SCMO_0003', 'run': '50-idx', 'cost_bps': 20.8, 'date': '2014-10-20', 'kind': 'regime_in'}
+C-v5-idx                                 1710        3        0   1.66e-01  yes
+    first problem: -idx post-trade legs differ from the regime's split by 4.99e-02 of V at SCMO_0003 50-idx 20.8 2014-10-20 regime_in (OUT-SELL, k=1.0)
+C-v5-all                                 2675        8        0   2.49e-01  yes
+    first problem: -all post-trade legs differ from the regime's split by 2.49e-01 of V at SCMO_0003 50-all 20.8 2014-10-20 regime_in (OUT-SELL)
+C-v5-par                                 1128        7        1   4.99e-02  yes
+    first problem: 80-par trade on 2014-10-20 (SCMO_0003 20.8 bps, j=7) after a decision IN -> OUT-SELL: IN <-> OUT-SELL must not trade
+C-v5-units                              58246     1082        2   2.18e-01  yes
+    first problem: 50-idx SCMO_0003 2014-10-20: in OUT-SELL the book holds GOLDBEES / stocks or the index set ['IDX_MC100'] is not the expected ['IDX_MC100']
+C-v4a-regression-T16                   146275        0        0   1.56e-15  yes
+C-v4b-par-gold-sell-and-idx-all-as-cash      29961        0        0   1.71e-15  yes
+C-v4c-par-orig-and-idx-all-liq           1756        2        0   1.00e-03  yes
+    first problem: SCMO_0003 20.8: the evidence's 80-par and 80-orig NAVs differ before the first OUT-SELL trade session (max rel 1.00e-03)
+C-v4f-one-instrument                       60        0        0   7.71e-16  yes
+C-v4f-g0-or-seam                            8        0        0   4.47e-01  yes
+C-engine-files                            485        0        0   0.00e+00  yes
+[w1] corruption alone, B_week_flipped: applied True; caught by C-dec: True
+[w1] corruption alone, regime_changed: applied True; caught by C-regimes: True
+[w1] corruption alone, B_change_not_traded: applied True; caught by C-trades: True
+[w1] corruption alone, index_leg_at_half_where_k2: applied True; caught by C-v5-idx: True
+[w1] corruption alone, idx_regime_trade_holds_goldbees: applied True; caught by C-v5-idx: True
+[w1] corruption alone, idx_regime_week_goldbees_units: applied True; caught by C-v5-units: True
+[w1] corruption alone, all_regime_week_at_one_third_each: applied True; caught by C-v5-all: True
+[w1] corruption alone, all_regime_entry_without_one_index: applied True; caught by C-v5-all: True
+[w1] corruption alone, all_trade_inside_the_regime_on_an_index_sign_change: applied True; caught by C-v5-all: True
+[w1] corruption alone, all_regime_trade_holds_goldbees: applied True; caught by C-v5-all: True
+[w1] corruption alone, all_regime_week_goldbees_units: applied True; caught by C-v5-units: True
+[w1] corruption alone, eq3_index_basket_nav_altered: applied True; caught by C-nav: True
+[w1] corruption alone, ledger_all_minus_idx_altered: applied True; caught by C-ledger: True
+[w1] corruption alone, nav_scaled: applied True; caught by C-nav: True
+[w1] corruption alone, trade_removed: applied True; caught by C-trades: True
+[w1] corruption alone, half_basket_trade_as_full_reset: applied True; caught by C-v5-identities: True
+[w1] corruption alone, ledger_return_altered: applied True; caught by C-ledger: True
+[w1] corruption alone, stats_cagr_altered: applied True; caught by C-stats: True
+[w1] corruption alone, robustness_stat_altered: applied True; caught by C-robust-stats: True
+[w1] corruption alone, par_IN_to_OUT-SELL_transition_traded: applied True; caught by C-v5-par: True
+[w1] corruption alone, par_regime_in_trade_holds_goldbees: applied True; caught by C-v5-par: True
+[w1] corruption alone, par_regime_in_trade_holds_cash: applied True; caught by C-v5-par: True
+[w1] corruption alone, par_OUT-SELL_week_goldbees_units: applied True; caught by C-v5-par: True
+[w1] corruption alone, par_rebalance_inside_OUT-SELL_not_traded: applied True; caught by C-v5-par: True
+[w1] corruption alone, par_nav_scaled: applied True; caught by C-nav: True
+[w1] corruption alone, par_r4_nav_altered: applied True; caught by C-robust-nav: True
+[w1] corruption alone, ledger_par_minus_hold_altered: applied True; caught by C-ledger: True
+[w1] corruption alone, sc100_usable_from_lowered: applied True; caught by C-data: True
+[w1] index prices shifted by one session (SCMO_0003): C-nav failures 21020; C-stats 20; C-trades 420
+[w1] corrupted copy detected: True (failures 5510; applied {'B_week_flipped': True, 'regime_changed': True, 'B_change_not_traded': True, 'index_leg_at_half_where_k2': True, 'idx_regime_trade_holds_goldbees': True, 'idx_regime_week_goldbees_units': True, 'all_regime_week_at_one_third_each': True, 'all_regime_entry_without_one_index': True, 'all_trade_inside_the_regime_on_an_index_sign_change': True, 'all_regime_trade_holds_goldbees': True, 'all_regime_week_goldbees_units': True, 'eq3_index_basket_nav_altered': True, 'ledger_all_minus_idx_altered': True, 'nav_scaled': True, 'trade_removed': True, 'half_basket_trade_as_full_reset': True, 'ledger_return_altered': True, 'stats_cagr_altered': True, 'robustness_stat_altered': True, 'par_IN_to_OUT-SELL_transition_traded': True, 'par_regime_in_trade_holds_goldbees': True, 'par_regime_in_trade_holds_cash': True, 'par_OUT-SELL_week_goldbees_units': True, 'par_rebalance_inside_OUT-SELL_not_traded': True, 'par_nav_scaled': True, 'par_r4_nav_altered': True, 'ledger_par_minus_hold_altered': True, 'sc100_usable_from_lowered': True, 'index_price_shifted_one_session': True}; detected by {'B_week_flipped': True, 'regime_changed': True, 'B_change_not_traded': True, 'index_leg_at_half_where_k2': True, 'idx_regime_trade_holds_goldbees': True, 'idx_regime_week_goldbees_units': True, 'all_regime_week_at_one_third_each': True, 'all_regime_entry_without_one_index': True, 'all_trade_inside_the_regime_on_an_index_sign_change': True, 'all_regime_trade_holds_goldbees': True, 'all_regime_week_goldbees_units': True, 'eq3_index_basket_nav_altered': True, 'ledger_all_minus_idx_altered': True, 'nav_scaled': True, 'trade_removed': True, 'half_basket_trade_as_full_reset': True, 'ledger_return_altered': True, 'stats_cagr_altered': True, 'robustness_stat_altered': True, 'par_IN_to_OUT-SELL_transition_traded': True, 'par_regime_in_trade_holds_goldbees': True, 'par_regime_in_trade_holds_cash': True, 'par_OUT-SELL_week_goldbees_units': True, 'par_rebalance_inside_OUT-SELL_not_traded': True, 'par_nav_scaled': True, 'par_r4_nav_altered': True, 'ledger_par_minus_hold_altered': True, 'sc100_usable_from_lowered': True, 'index_price_shifted_one_session': True})
+wrote C:\Users\manur\Repos\wm-AA\AA\tests\T16\evidence\rev1\w1\verify_t16_rev1.json
+
+[w1] rows compared (gate checks): 746919; failures + missing: 0; real run ok: True; exit ok: True; time 29.8 s
+[w2    5.1s] SCMO_0003: derived (sessions 1946, decisions 413, stocks 197, baskets 31, OUT-SELL weeks 49 in 8 spells, index weeks 25)
+[w2    8.0s] SCMO_0007: derived (sessions 1944, decisions 412, stocks 154, baskets 29, OUT-SELL weeks 49 in 8 spells, index weeks 25)
+[w2   11.0s] SCMO_0010: derived (sessions 1946, decisions 413, stocks 250, baskets 31, OUT-SELL weeks 49 in 8 spells, index weeks 25)
+[w2   14.4s] SCMO_0029: derived (sessions 1946, decisions 413, stocks 229, baskets 30, OUT-SELL weeks 49 in 8 spells, index weeks 25)
+[w2   14.6s] derivation complete (books ['SCMO_0003', 'SCMO_0007', 'SCMO_0010', 'SCMO_0029'])
+[w2   17.5s] comparison complete
+
+=== w2: verifier vs evidence in C:\Users\manur\Repos\wm-AA\AA\tests\T16\evidence\rev1\w2 ===
+check                                compared   failed  missing      worst  gate
+C-data                                    833        0        0   0.00e+00  yes
+C-inputs-per-window(info)                  39        0        0   0.00e+00  info
+C-sc100-restriction                        18        0        0   0.00e+00  yes
+C-frozen-counts                           650        0        0   0.00e+00  yes
+C-dec                                    2711        0        0   0.00e+00  yes
+C-regimes                                1651        0        0   0.00e+00  yes
+C-pit                                   33255        0        0   0.00e+00  yes
+C-signals-D03-D24                        7801        0        0   0.00e+00  yes
+C-v3-index-tie                           4896        0        0   0.00e+00  yes
+C-index-bars                             1784        0        0   0.00e+00  yes
+C-stats                                   204        0        0   4.38e-15  yes
+C-nav                                  396882        0        0   4.65e-15  yes
+C-robust-stats                            129        0        0   2.20e-15  yes
+C-robust-nav                           215496        0        0   1.64e-15  yes
+C-parent-nav                                0        0        0   0.00e+00  yes
+C-cmix-params                              88        0        0   3.90e-16  yes
+C-ledger                                 1261        0        0   9.68e-13  yes
+C-trades                                 6316        0        0   9.84e-16  yes
+C-positions                             14962        0        0   8.91e-16  yes
+C-v5-identities                         66623        0        0   5.80e-16  yes
+C-v5-idx                                 2041        0        0   4.94e-16  yes
+C-v5-all                                 3145        0        0   4.80e-16  yes
+C-v5-par                                 1682        0        0   4.69e-16  yes
+C-v5-units                             101126        0        0   4.73e-16  yes
+C-v4a-regression-T16                   264017        0        0   9.84e-16  yes
+C-v4b-par-gold-sell-and-idx-all-as-cash      54475        0        0   2.32e-15  yes
+C-v4c-par-orig-and-idx-all-liq           2624        0        0   0.00e+00  yes
+C-v4f-one-instrument                       38        0        0   6.81e-16  yes
+C-v4f-g0-or-seam                           76        0        0   4.47e-01  yes
+C-engine-files                            481        0        0   0.00e+00  yes
+
+=== SELF-TEST w2: corrupted copy in C:\Users\manur\AppData\Local\Temp\verify_t16_rev1_xhmjyzna\corrupt_evidence_t16_rev1_w2 ===
+check                                compared   failed  missing      worst  gate
+C-data                                    834        1        0   0.00e+00  yes
+    first problem: usable_from of Historical Data/extended_2026-11-20/Master/Master_SC100.xlsx in inputs.csv (2004-01-01) differs from the registry's marker (2011-11-25)
+C-inputs-per-window(info)                  40        0        0   0.00e+00  info
+C-sc100-restriction                        18        0        0   0.00e+00  yes
+C-frozen-counts                           650        0        0   0.00e+00  yes
+C-dec                                    2711        1        0   1.00e+00  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'j': np.int64(307)} col buy_MC100: verifier=np.float64(0.0) evidence=np.float64(1.0)
+C-regimes                                1651        1        0   0.00e+00  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'decision_date': '2019-03-08'} col regime: verifier='OUT-SELL' evidence='OUT-BUY'
+C-pit                                   33254        0        0   0.00e+00  yes
+C-signals-D03-D24                        7801        0        0   0.00e+00  yes
+C-v3-index-tie                           4896        0        0   0.00e+00  yes
+C-index-bars                             1785        0        0   0.00e+00  yes
+C-stats                                   204        1        0   1.00e-04  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'window': 'full', 'variant': 'headline', 'cash': 'lbes', 'cost_bps': np.float64(20.8), 'run': '50-idx'} col cagr: verifier=np.float64(0.273677803372234) evidence=np.float64(0.27370517115257126)
+C-nav                                  396882     5838        0   9.99e-04  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'date': '2019-01-02', 'cost_bps': np.float64(0.0), 'run': '80-idx'} col nav: verifier=np.float64(1.0) evidence=np.float64(1.001)
+C-robust-stats                            129        1        0   1.00e-04  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'window': 'full', 'variant': 'r2_liq', 'cost_bps': np.float64(20.8), 'run': 'hold_parent'} col cagr: verifier=np.float64(0.16956580237074204) evidence=np.float64(0.1695827589509791)
+C-robust-nav                           215496     1946        0   1.00e-04  yes
+    first problem: first differing row {'book': 'SCMO_0003', 'window': 'full', 'variant': 'r4_s8', 'cost_bps': np.float64(20.8), 'run': '80-par', 'date': '2019-01-02'} col nav: verifier=np.float64(1.0) evidence=np.float64(1.0001)
+C-parent-nav                                0        0        0   0.00e+00  yes
+C-cmix-params                              88        0        0   3.90e-16  yes
+C-ledger                                 1261        3        0   1.34e+00  yes
+    first problem: first differing row {'window': 'full', 'book': 'SCMO_0003', 'level': 'spell', 'spell_no': np.int64(1), 'stretch_no': np.int64(0)} col parent_return: verifier=np.float64(-0.0002548420243836391) evidence=np.float64(0.0007426095553724123)
+C-trades                                 6314      123        3   1.01e+13  yes
+    first problem: missing row (evidence only): {'book': 'SCMO_0003', 'cost_bps': np.float64(20.8), 'run': '50-all', 'seq': np.int64(43)}
+C-positions                             14962        0        3   8.91e-16  yes
+    first problem: missing row (evidence only): {'book': 'SCMO_0003', 'cost_bps': np.float64(20.8), 'run': '50-idx', 'date': '2019-03-11', 'instrument': 'GOLDBEES'}
+C-v5-identities                         66612       18        0   2.50e-01  yes
+    first problem: value not conserved (lines after != V - cost): first at {'book': 'SCMO_0003', 'run': '50-idx', 'cost_bps': 20.8, 'date': '2019-03-11', 'kind': 'regime_in'}
+C-v5-idx                                 2040        2        0   1.66e-01  yes
+    first problem: -idx post-trade legs differ from the regime's split by 1.66e-01 of V at SCMO_0003 50-idx 20.8 2019-03-11 regime_in (OUT-SELL, k=2.0)
+C-v5-all                                 3149        8        0   2.50e-01  yes
+    first problem: -all post-trade legs differ from the regime's split by 2.50e-01 of V at SCMO_0003 50-all 20.8 2019-03-11 regime_in (OUT-SELL)
+C-v5-par                                 1681        7        1   4.99e-02  yes
+    first problem: 80-par trade on 2019-05-13 (SCMO_0003 20.8 bps, j=19) after a decision IN -> OUT-SELL: IN <-> OUT-SELL must not trade
+C-v5-units                             101094     1959        2   2.82e-01  yes
+    first problem: 50-idx SCMO_0003 2019-03-11: in OUT-SELL the book holds GOLDBEES / stocks or the index set ['IDX_MC100', 'IDX_SC100'] is not the expected ['IDX_MC100', 'IDX_SC100']
+C-v4a-regression-T16                   264017        0        0   9.84e-16  yes
+C-v4b-par-gold-sell-and-idx-all-as-cash      54475        0        0   2.32e-15  yes
+C-v4c-par-orig-and-idx-all-liq           2624        2        0   1.00e-03  yes
+    first problem: SCMO_0003 20.8: the evidence's 80-par and 80-orig NAVs differ before the first OUT-SELL trade session (max rel 1.00e-03)
+C-v4f-one-instrument                       38        0        0   6.81e-16  yes
+C-v4f-g0-or-seam                           76        0        0   4.47e-01  yes
+C-engine-files                            481        0        0   0.00e+00  yes
+[w2] corruption alone, B_week_flipped: applied True; caught by C-dec: True
+[w2] corruption alone, regime_changed: applied True; caught by C-regimes: True
+[w2] corruption alone, B_change_not_traded: applied True; caught by C-trades: True
+[w2] corruption alone, index_leg_at_half_where_k2: applied True; caught by C-v5-idx: True
+[w2] corruption alone, idx_regime_trade_holds_goldbees: applied True; caught by C-v5-idx: True
+[w2] corruption alone, idx_regime_week_goldbees_units: applied True; caught by C-v5-units: True
+[w2] corruption alone, all_regime_week_at_one_third_each: applied True; caught by C-v5-all: True
+[w2] corruption alone, all_regime_entry_without_one_index: applied True; caught by C-v5-all: True
+[w2] corruption alone, all_trade_inside_the_regime_on_an_index_sign_change: applied True; caught by C-v5-all: True
+[w2] corruption alone, all_regime_trade_holds_goldbees: applied True; caught by C-v5-all: True
+[w2] corruption alone, all_regime_week_goldbees_units: applied True; caught by C-v5-units: True
+[w2] corruption alone, eq3_index_basket_nav_altered: applied True; caught by C-nav: True
+[w2] corruption alone, ledger_all_minus_idx_altered: applied True; caught by C-ledger: True
+[w2] corruption alone, nav_scaled: applied True; caught by C-nav: True
+[w2] corruption alone, trade_removed: applied True; caught by C-trades: True
+[w2] corruption alone, half_basket_trade_as_full_reset: applied True; caught by C-v5-identities: True
+[w2] corruption alone, ledger_return_altered: applied True; caught by C-ledger: True
+[w2] corruption alone, stats_cagr_altered: applied True; caught by C-stats: True
+[w2] corruption alone, robustness_stat_altered: applied True; caught by C-robust-stats: True
+[w2] corruption alone, par_IN_to_OUT-SELL_transition_traded: applied True; caught by C-v5-par: True
+[w2] corruption alone, par_regime_in_trade_holds_goldbees: applied True; caught by C-v5-par: True
+[w2] corruption alone, par_regime_in_trade_holds_cash: applied True; caught by C-v5-par: True
+[w2] corruption alone, par_OUT-SELL_week_goldbees_units: applied True; caught by C-v5-par: True
+[w2] corruption alone, par_rebalance_inside_OUT-SELL_not_traded: applied True; caught by C-v5-par: True
+[w2] corruption alone, par_nav_scaled: applied True; caught by C-nav: True
+[w2] corruption alone, par_r4_nav_altered: applied True; caught by C-robust-nav: True
+[w2] corruption alone, ledger_par_minus_hold_altered: applied True; caught by C-ledger: True
+[w2] corruption alone, sc100_usable_from_lowered: applied True; caught by C-data: True
+[w2] index prices shifted by one session (SCMO_0003): C-nav failures 38348; C-stats 20; C-trades 564
+[w2] corrupted copy detected: True (failures 9920; applied {'B_week_flipped': True, 'regime_changed': True, 'B_change_not_traded': True, 'index_leg_at_half_where_k2': True, 'idx_regime_trade_holds_goldbees': True, 'idx_regime_week_goldbees_units': True, 'all_regime_week_at_one_third_each': True, 'all_regime_entry_without_one_index': True, 'all_trade_inside_the_regime_on_an_index_sign_change': True, 'all_regime_trade_holds_goldbees': True, 'all_regime_week_goldbees_units': True, 'eq3_index_basket_nav_altered': True, 'ledger_all_minus_idx_altered': True, 'nav_scaled': True, 'trade_removed': True, 'half_basket_trade_as_full_reset': True, 'ledger_return_altered': True, 'stats_cagr_altered': True, 'robustness_stat_altered': True, 'par_IN_to_OUT-SELL_transition_traded': True, 'par_regime_in_trade_holds_goldbees': True, 'par_regime_in_trade_holds_cash': True, 'par_OUT-SELL_week_goldbees_units': True, 'par_rebalance_inside_OUT-SELL_not_traded': True, 'par_nav_scaled': True, 'par_r4_nav_altered': True, 'ledger_par_minus_hold_altered': True, 'sc100_usable_from_lowered': True, 'index_price_shifted_one_session': True}; detected by {'B_week_flipped': True, 'regime_changed': True, 'B_change_not_traded': True, 'index_leg_at_half_where_k2': True, 'idx_regime_trade_holds_goldbees': True, 'idx_regime_week_goldbees_units': True, 'all_regime_week_at_one_third_each': True, 'all_regime_entry_without_one_index': True, 'all_trade_inside_the_regime_on_an_index_sign_change': True, 'all_regime_trade_holds_goldbees': True, 'all_regime_week_goldbees_units': True, 'eq3_index_basket_nav_altered': True, 'ledger_all_minus_idx_altered': True, 'nav_scaled': True, 'trade_removed': True, 'half_basket_trade_as_full_reset': True, 'ledger_return_altered': True, 'stats_cagr_altered': True, 'robustness_stat_altered': True, 'par_IN_to_OUT-SELL_transition_traded': True, 'par_regime_in_trade_holds_goldbees': True, 'par_regime_in_trade_holds_cash': True, 'par_OUT-SELL_week_goldbees_units': True, 'par_rebalance_inside_OUT-SELL_not_traded': True, 'par_nav_scaled': True, 'par_r4_nav_altered': True, 'ledger_par_minus_hold_altered': True, 'sc100_usable_from_lowered': True, 'index_price_shifted_one_session': True})
+wrote C:\Users\manur\Repos\wm-AA\AA\tests\T16\evidence\rev1\w2\verify_t16_rev1.json
+
+[w2] rows compared (gate checks): 1185265; failures + missing: 0; real run ok: True; exit ok: True; time 42.2 s
+
+==== summary ====
+w1: rows compared (gate checks) 746919; failures + missing 0; exit ok True
+w2: rows compared (gate checks) 1185265; failures + missing 0; exit ok True
+total time 72.1 s; exit 0
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "c:\Users\manur\Repos\wm-AA\AA\tests\T16\rev1\analyse.py", line 22, in <module>
+    import pandas as pd
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 58, in <module>
+    from pandas.core.api import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\api.py", line 27, in <module>
+    from pandas.core.arrays import Categorical
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\__init__.py", line 1, in <module>
+    from pandas.core.arrays.arrow import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\__init__.py", line 5, in <module>
+    from pandas.core.arrays.arrow.array import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\array.py", line 83, in <module>
+    from pandas.core import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arraylike.py", line 25, in <module>
+    from pandas.core.ops.common import unpack_zerodim_and_defer
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\__init__.py", line 9, in <module>
+    from pandas.core.ops.array_ops import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\array_ops.py", line 55, in <module>
+    from pandas.core.computation import expressions
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\expressions.py", line 22, in <module>
+    from pandas.core.computation.check import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\check.py", line 16, in <module>
+    ne = import_optional_dependency("numexpr", errors="warn")
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\_optional.py", line 158, in import_optional_dependency
+    module = importlib.import_module(name)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\numexpr\__init__.py", line 24, in <module>
+    from numexpr.interpreter import MAX_THREADS, use_vml, __BLOCK_SIZE1__
+AttributeError: _ARRAY_API not found
+T16 revision 1 analysis of C:\Users\manur\Repos\wm-AA\AA\tests\T16\evidence\rev1\w1, C:\Users\manur\Repos\wm-AA\AA\tests\T16\evidence\rev1\w2
+
+====================================================================================================
+4.0 The rules and the runs in words (read this first)
+====================================================================================================
+States, read every Friday: IN = the Nifty 100, Midcap 100 and Smallcap 100 weekly supertrend SIGNs are all BUY (the book holds the parent's basket); otherwise the switch is OUT: OUT-BUY = OUT and the weekly MAUc1 gold SIGN is BUY; OUT-SELL = OUT and MAUc1 is SELL. Base sleeve 80 = 80% GOLDBEES / 20% cash when gold is BUY, 20% / 80% when gold is SELL. Cash = the LBES liquid-ETF level. The rules differ only in what they hold in OUT-SELL.
+
+  80-par [NEW; T16 revision 1 (Manu, 2026-11-30)]: IN the parent's own basket; OUT-BUY 80% GOLDBEES, 20% cash; OUT-SELL 100% the parent's own basket, left to drift and traded only when the parent rebalances; moving between IN and OUT-SELL trades nothing
+  80-orig [comparator; T08 / T11 Part B]: IN the parent's own basket; OUT-BUY 80% GOLDBEES, 20% cash; OUT-SELL 20% GOLDBEES, 80% cash
+  80-half [comparator; T14]: IN the parent's own basket; OUT-BUY 80% GOLDBEES, 20% cash; OUT-SELL 50% the parent's basket, 50% GOLDBEES
+  80-all [comparator; T16]: IN the parent's own basket; OUT-BUY 80% GOLDBEES, 20% cash; OUT-SELL 25% each of Nifty 100, Midcap 100, Smallcap 100 and the liquid ETF, set on entry, left to drift
+  hold_parent [comparator (benchmark); -]: IN the parent's own basket; OUT-BUY the parent's own basket; OUT-SELL the parent's own basket (no timing at all; the parent's rebalances only)
+  cmix_80-par [comparator (benchmark); T14 E11]: IN -; OUT-BUY -; OUT-SELL a constant mix at 80-par's own average shares of parent, GOLDBEES and cash, rebalanced at every weekly decision
+  50-orig, 50-half, 50-liq, 50-idx, 50-all, 80-liq, 80-idx [regression only (they reproduce T16's stored results); not judged; T06-T16]: IN as T16; OUT-BUY as T16; OUT-SELL as T16 (see T16's page)
+
+  W1 [window; T16's W1 inputs]: 2014-09-01 -> 2019-01-02, the parent rebuilt from its baskets and stock prices (no published NAV exists), 228 weekly decisions
+  W2 [window; T16's W2 inputs]: 2019-01-02 (SCMO_0007: 2019-01-04) -> 2026-11-20, the published NAVs' calendar, 413 weekly decisions
+  live [robustness; T14]: W2's decisions from 2021-11-01 (R3 on W2)
+  R1 [robustness; T14]: round-trip cost 0 and 50 bps instead of 20.8
+  R2 [robustness; T14]: LIQUIDCASE as the cash leg (W1 the whole window; W2 from 2024-01-24); every rule and hold_parent re-run
+  R3 [robustness; T14]: a later start: W1 from 2015-01-02, W2 live from 2021-11-01, each with its own first state (both start in OUT-SELL); every rule and hold_parent re-run
+  R4 [robustness; T14-T16]: leave one OUT-SELL spell out: 80-par holds 80-orig's 20% GOLDBEES / 80% cash in that spell only, compared with the headline comparators
+
+The comparisons (T16_rev1.md 2.3), each judged per window after 20.8 bps, pass = the stated sign in >= 3 of 4 books (a description, no chance claim):
+  P1: 80-par earns more than the original rule (CAGR higher than 80-orig)
+  P2: 80-par's worst fall no deeper than the original's (max drawdown shallower or equal to 80-orig)
+  P3: 80-par earns more than half parent + half GOLDBEES in the regime (CAGR higher than 80-half)
+  P4: 80-par's worst fall no deeper than 80-half's
+  P5: 80-par earns more than the three indices + cash in the regime (CAGR higher than 80-all)
+  P6: 80-par's worst fall no deeper than 80-all's
+  P7: 80-par earns more than holding the parent (CAGR higher than hold_parent)
+  P8: 80-par's worst fall no deeper than the parent's (max drawdown shallower or equal to hold_parent)
+
+====================================================================================================
+4.0a The worked example: an 80-par entry and exit, an IN -> OUT-SELL week that is not traded, a rebalance inside OUT-SELL, the series
+====================================================================================================
+-- W1 2014-09-01 -> 2019-01-02 (rebuilt parents), book SCMO_0003, 20.8 bps (audit.json v5.worked_examples):
+  80-par|entry_OUT-BUY_to_OUT-SELL (the 80/20 sleeve sold, the basket in force bought at its listed weights): decision 2015-07-10, trade 2015-07-13 at OHLC4; V = 1.415333 (stocks 0.000000 + GOLDBEES 1.117633 + cash 0.297699)
+      traded = sum|target - held| = 2.830665; cost = traded x 20.8 / 2 / 1e4 = 0.00294389 (recorded 0.00294389); after: stocks 1.412389, GOLDBEES 0.000000, cash 0.000000, V_after 1.412389 = V - cost 1.412389; largest gap of a stock's weight to the listed basket 1.4e-17; basket in force 2015-06-01
+  80-par|exit_OUT-SELL_to_OUT-BUY (the drifted basket sold, 80% GOLDBEES / 20% cash bought): decision 2015-01-23, trade 2015-01-27 at OHLC4; V = 1.394892 (stocks 1.394892 + GOLDBEES 0.000000 + cash 0.000000)
+      traded = sum|target - held| = 2.789785; cost = traded x 20.8 / 2 / 1e4 = 0.00290138 (recorded 0.00290138); after: stocks 0.000000, GOLDBEES 1.113593, cash 0.278398, V_after 1.391991 = V - cost 1.391991; largest gap of a stock's weight to the listed basket 0.0e+00; basket in force 2014-12-01
+  80-par|basket_change_inside_OUT-SELL (a parent rebalance while OUT-SELL: the old basket sold, the new one bought at its listed weights): decision None, trade 2014-12-01 at OHLC4; V = 1.311607 (stocks 1.311607 + GOLDBEES 0.000000 + cash 0.000000)
+      traded = sum|target - held| = 1.040104; cost = traded x 20.8 / 2 / 1e4 = 0.00108171 (recorded 0.00108171); after: stocks 1.310525, GOLDBEES 0.000000, cash 0.000000, V_after 1.310525 = V - cost 1.310525; largest gap of a stock's weight to the listed basket 1.4e-17; basket in force 2014-12-01
+  80-par|IN_to_OUT-SELL_not_traded: the decision of 2014-10-17 moves the book from IN (decision 2014-10-10) to OUT-SELL; on the next session 2014-10-20 80-par trades 0 times (the units are carried) while 80-orig trades 1 time(s) (into its 20/80 sleeve)
+      that decision row: Nifty 100 SELL (label 2014-10-17), Midcap 100 BUY (label 2014-10-17), Smallcap 100 SELL (label 2014-10-17), MAUc1 SELL (label 2014-10-17) -> regime OUT-SELL; e_80-par 1.0, e_80-orig 0.0, gw_80-orig 0.2
+  series 80-par: 2014-09-01 1.000000 -> 2019-01-02 2.290389 (1070 sessions)
+  series 80-orig: 2014-09-01 1.000000 -> 2019-01-02 1.539952 (1070 sessions)
+  series hold_parent: 2014-09-01 1.000000 -> 2019-01-02 3.263331 (1070 sessions)
+  80-par statistics: end NAV 2.290389, years = (1070 - 1) / 252 = 4.2421, CAGR = 2.290389^(1/4.2421) - 1 = 21.57%; max drawdown -18.59%; Calmar 1.160
+
+-- W2 2019-01-02 -> 2026-11-20 (published-NAV calendar), book SCMO_0003, 20.8 bps (audit.json v5.worked_examples):
+  80-par|entry_OUT-BUY_to_OUT-SELL (the 80/20 sleeve sold, the basket in force bought at its listed weights): decision 2019-03-08, trade 2019-03-11 at OHLC4; V = 1.007867 (stocks 0.000000 + GOLDBEES 0.806331 + cash 0.201535)
+      traded = sum|target - held| = 2.015733; cost = traded x 20.8 / 2 / 1e4 = 0.00209636 (recorded 0.00209636); after: stocks 1.005770, GOLDBEES 0.000000, cash 0.000000, V_after 1.005770 = V - cost 1.005770; largest gap of a stock's weight to the listed basket 1.4e-17; basket in force 2018-12-17
+  80-par|exit_OUT-SELL_to_OUT-BUY (the drifted basket sold, 80% GOLDBEES / 20% cash bought): decision 2019-06-07, trade 2019-06-10 at OHLC4; V = 1.025433 (stocks 1.025433 + GOLDBEES 0.000000 + cash 0.000000)
+      traded = sum|target - held| = 2.050865; cost = traded x 20.8 / 2 / 1e4 = 0.00213290 (recorded 0.00213290); after: stocks 0.000000, GOLDBEES 0.818640, cash 0.204660, V_after 1.023300 = V - cost 1.023300; largest gap of a stock's weight to the listed basket 0.0e+00; basket in force 2019-03-18
+  80-par|basket_change_inside_OUT-SELL (a parent rebalance while OUT-SELL: the old basket sold, the new one bought at its listed weights): decision None, trade 2021-03-18 at OHLC4; V = 2.554697 (stocks 2.554697 + GOLDBEES 0.000000 + cash 0.000000)
+      traded = sum|target - held| = 2.549926; cost = traded x 20.8 / 2 / 1e4 = 0.00265192 (recorded 0.00265192); after: stocks 2.552045, GOLDBEES 0.000000, cash 0.000000, V_after 2.552045 = V - cost 2.552045; largest gap of a stock's weight to the listed basket 2.8e-17; basket in force 2021-03-18
+  80-par|IN_to_OUT-SELL_not_traded: the decision of 2019-05-10 moves the book from IN (decision 2019-05-03) to OUT-SELL; on the next session 2019-05-13 80-par trades 0 times (the units are carried) while 80-orig trades 1 time(s) (into its 20/80 sleeve)
+      that decision row: Nifty 100 SELL (label 2019-05-10), Midcap 100 SELL (label 2019-05-10), Smallcap 100 SELL (label 2019-05-10), MAUc1 SELL (label 2019-05-10) -> regime OUT-SELL; e_80-par 1.0, e_80-orig 0.0, gw_80-orig 0.2
+  series 80-par: 2019-01-02 1.000000 -> 2026-11-20 10.012964 (1946 sessions)
+  series 80-orig: 2019-01-02 1.000000 -> 2026-11-20 7.477072 (1946 sessions)
+  series hold_parent: 2019-01-02 1.000000 -> 2026-11-20 3.349898 (1946 sessions)
+  80-par statistics: end NAV 10.012964, years = (1946 - 1) / 252 = 7.7183, CAGR = 10.012964^(1/7.7183) - 1 = 34.78%; max drawdown -21.83%; Calmar 1.593
+
+
+====================================================================================================
+4.0b Gates and counts
+====================================================================================================
+-- W1 2014-09-01 -> 2019-01-02 (rebuilt parents)
+  [PASS] engine gates (audit.json): V2 True V3 True V4 True V5 True approved_data_selftest True step1_counts True inputs_equal_t16 True all True
+  [PASS] V2 point in time: 10531 checks, 0 violations
+  [PASS] V3 index tie: 681 labels, 0 violations
+  [PASS] V4(a) the ten T16 rules and hold_parent reproduce T16's headline: nav rows 132 (worst 0.0e+00), trade rows 132 (worst 0.0e+00)
+  [PASS] V4(b) 80-par = hold_parent with MAUc1 forced SELL (and T16's): 28 entries, worst 1.8e-15
+  [PASS] V4(c) 80-par = 80-orig before the first OUT-SELL trade (and T16's): 28 entries, worst 2.2e-16
+  [PASS] V4(d) shared code against t16_engine.py: changed: build_counts, main, process_book, regime_ledger, regression_nav, rule_targets, run_book, run_window, shared_code_diff, targets, v4_identities, v5_check, window_check
+  [PASS] V4(e) signals equal the Master / weekly files: 912 decisions
+  [PASS] V4(f) one-instrument identity, G0 / seam: 
+  [PASS] V5 trade identities incl. 80-par: 4449 trades (327 80-par, 48 entries into OUT-SELL, 123 basket changes); 80-par trades between IN and OUT-SELL 0; worst 5.2e-16
+  [PASS] step 1 counts reproduced (T16's and rev1's): 8 book-windows
+  [PASS] inputs equal T16's headline inputs: 34 files
+  [PASS] prereg sha256 in audit equals T16_rev1.md header: bbda5b86cf245516
+  [PASS] window end equals the pre-registered 2019-01-02: 0003 2019-01-02, 0007 2019-01-02, 0010 2019-01-02, 0029 2019-01-02
+  [PASS] stats.csv end NAV equals daily_nav.csv: 144 runs, 0 differ
+  [PASS] 80-par regime_in trades leave GOLDBEES and cash at 0: 48 trades
+  [PASS] V1 independent verifier: 746,919 comparisons, 0 failures or missing, corruptions all detected
+
+-- W2 2019-01-02 -> 2026-11-20 (published-NAV calendar)
+  [PASS] engine gates (audit.json): V2 True V3 True V4 True V5 True approved_data_selftest True step1_counts True inputs_equal_t16 True all True
+  [PASS] V2 point in time: 14960 checks, 0 violations
+  [PASS] V3 index tie: 1224 labels, 0 violations
+  [PASS] V4(a) the ten T16 rules and hold_parent reproduce T16's headline: nav rows 132 (worst 0.0e+00), trade rows 132 (worst 0.0e+00)
+  [PASS] V4(b) 80-par = hold_parent with MAUc1 forced SELL (and T16's): 28 entries, worst 2.2e-15
+  [PASS] V4(c) 80-par = 80-orig before the first OUT-SELL trade (and T16's): 28 entries, worst 0.0e+00
+  [PASS] V4(d) shared code against t16_engine.py: changed: build_counts, main, process_book, regime_ledger, regression_nav, rule_targets, run_book, run_window, shared_code_diff, targets, v4_identities, v5_check, window_check
+  [PASS] V4(e) signals equal the Master / weekly files: 1651 decisions
+  [PASS] V4(f) one-instrument identity, G0 / seam: 
+  [PASS] V5 trade identities incl. 80-par: 6039 trades (480 80-par, 60 entries into OUT-SELL, 228 basket changes); 80-par trades between IN and OUT-SELL 0; worst 5.8e-16
+  [PASS] step 1 counts reproduced (T16's and rev1's): 8 book-windows
+  [PASS] inputs equal T16's headline inputs: 40 files
+  [PASS] prereg sha256 in audit equals T16_rev1.md header: bbda5b86cf245516
+  [PASS] window end equals the pre-registered 2026-11-20: 0003 2026-11-20, 0007 2026-11-20, 0010 2026-11-20, 0029 2026-11-20
+  [PASS] stats.csv end NAV equals daily_nav.csv: 144 runs, 0 differ
+  [PASS] 80-par regime_in trades leave GOLDBEES and cash at 0: 60 trades
+  [PASS] V1 independent verifier: 1,185,265 comparisons, 0 failures or missing, corruptions all detected
+
+  w1 SCMO_0003: 2014-09-01 -> 2019-01-02, 228 decisions, IN 93 / OUT-BUY 81 / OUT-SELL 54 weeks; 80-par trades due 17 (80-orig 24); basket changes 18
+  w1 SCMO_0007: 2014-09-01 -> 2019-01-02, 228 decisions, IN 93 / OUT-BUY 81 / OUT-SELL 54 weeks; 80-par trades due 17 (80-orig 24); basket changes 18
+  w1 SCMO_0010: 2014-09-01 -> 2019-01-02, 228 decisions, IN 93 / OUT-BUY 81 / OUT-SELL 54 weeks; 80-par trades due 17 (80-orig 24); basket changes 18
+  w1 SCMO_0029: 2014-09-01 -> 2019-01-02, 228 decisions, IN 93 / OUT-BUY 81 / OUT-SELL 54 weeks; 80-par trades due 17 (80-orig 24); basket changes 18
+  w2 SCMO_0003: 2019-01-02 -> 2026-11-20, 413 decisions, IN 201 / OUT-BUY 163 / OUT-SELL 49 weeks; 80-par trades due 21 (80-orig 27); basket changes 31
+  w2 SCMO_0007: 2019-01-04 -> 2026-11-20, 412 decisions, IN 201 / OUT-BUY 162 / OUT-SELL 49 weeks; 80-par trades due 21 (80-orig 27); basket changes 29
+  w2 SCMO_0010: 2019-01-02 -> 2026-11-20, 413 decisions, IN 201 / OUT-BUY 163 / OUT-SELL 49 weeks; 80-par trades due 21 (80-orig 27); basket changes 31
+  w2 SCMO_0029: 2019-01-02 -> 2026-11-20, 413 decisions, IN 201 / OUT-BUY 163 / OUT-SELL 49 weeks; 80-par trades due 21 (80-orig 27); basket changes 30
+
+====================================================================================================
+4.1 Headline: the sixteen comparisons P1-P8 and the verdict table
+====================================================================================================
+-- W1 2014-09-01 -> 2019-01-02 (rebuilt parents), 20.8 bps; difference = 80-par minus the comparator, pp (CAGR) or pp of drawdown (positive = 80-par's fall is shallower)
+id          vs   stat   0003  0007  0010   0029 books verdict
+P1     80-orig   cagr +10.86 +8.19 +6.54  +6.35   4/4    PASS
+P2     80-orig max_dd  -0.45 +2.58 +2.78  +2.62   3/4    PASS
+P3     80-half   cagr  +5.07 +3.85 +2.98  +2.87   4/4    PASS
+P4     80-half max_dd  -0.71 -3.04 -4.27  -0.05   0/4    FAIL
+P5      80-all   cagr  +7.63 +5.16 +3.43  +3.10   4/4    PASS
+P6      80-all max_dd  -0.54 +1.92 -2.76  -0.14   1/4    FAIL
+P7 hold_parent   cagr -10.58 -5.68 -9.05  -8.05   0/4    FAIL
+P8 hold_parent max_dd +21.08 -1.36 +7.83 +12.72   3/4    PASS
+
+-- W2 2019-01-02 -> 2026-11-20 (published-NAV calendar), 20.8 bps; difference = 80-par minus the comparator, pp (CAGR) or pp of drawdown (positive = 80-par's fall is shallower)
+id          vs   stat   0003   0007   0010   0029 books verdict
+P1     80-orig   cagr  +5.00  +5.39  +7.28  +8.21   4/4    PASS
+P2     80-orig max_dd  -1.45  -0.32  +0.23  -4.76   1/4    FAIL
+P3     80-half   cagr  +1.93  +2.07  +3.10  +3.58   4/4    PASS
+P4     80-half max_dd  -0.45  +0.13  +0.13  -3.92   2/4    FAIL
+P5      80-all   cagr  -0.29  +0.41  +1.92  +3.00   3/4    PASS
+P6      80-all max_dd  -0.96  -0.32  -0.36  -4.28   0/4    FAIL
+P7 hold_parent   cagr +17.83 +16.65 +13.49 +11.31   4/4    PASS
+P8 hold_parent max_dd +24.49 +33.40 +23.75 +11.78   4/4    PASS
+
+Verdict: 10 of 16 comparisons pass. W1: P1 PASS P2 PASS P3 PASS P4 FAIL P5 PASS P6 FAIL P7 FAIL P8 PASS; W2: P1 PASS P2 FAIL P3 PASS P4 FAIL P5 PASS P6 FAIL P7 PASS P8 PASS
+
+====================================================================================================
+4.2 The descriptive headline: the D-table, trades and cost, sessions in each regime
+====================================================================================================
+-- W1 2014-09-01 -> 2019-01-02 (rebuilt parents), 0.0 bps
+     book         run   CAGR  max DD Calmar    vol  trades cost paid
+SCMO_0003      80-par 22.90% -18.06%  1.268 20.06%      27    0.000%
+SCMO_0003     80-orig 12.05% -16.97%  0.710 15.97%      31    0.000%
+SCMO_0003     80-half 17.69% -16.64%  1.063 17.24%      34    0.000%
+SCMO_0003      80-all 15.42% -17.75%  0.869 17.09%      31    0.000%
+SCMO_0003 hold_parent 32.75% -39.38%  0.832 24.21%      18    0.000%
+SCMO_0007      80-par 13.11% -16.60%  0.790 14.65%      27    0.000%
+SCMO_0007     80-orig  4.91% -18.42%  0.267 11.86%      31    0.000%
+SCMO_0007     80-half  9.11% -13.67%  0.667 12.78%      34    0.000%
+SCMO_0007      80-all  8.07% -18.66%  0.433 13.32%      31    0.000%
+SCMO_0007 hold_parent 18.21% -15.95%  1.142 17.48%      18    0.000%
+SCMO_0010      80-par 14.35% -21.64%  0.663 19.60%      27    0.000%
+SCMO_0010     80-orig  7.82% -23.07%  0.339 15.51%      31    0.000%
+SCMO_0010     80-half 11.23% -16.54%  0.679 16.75%      34    0.000%
+SCMO_0010      80-all 11.06% -18.17%  0.609 16.66%      31    0.000%
+SCMO_0010 hold_parent 22.79% -28.99%  0.786 23.52%      18    0.000%
+SCMO_0029      80-par 19.00% -20.64%  0.921 18.28%      28    0.000%
+SCMO_0029     80-orig 12.67% -23.32%  0.543 14.33%      32    0.000%
+SCMO_0029     80-half 15.99% -20.63%  0.775 15.49%      35    0.000%
+SCMO_0029      80-all 16.06% -20.24%  0.793 15.57%      32    0.000%
+SCMO_0029 hold_parent 26.36% -33.81%  0.780 21.80%      18    0.000%
+
+-- W1 2014-09-01 -> 2019-01-02 (rebuilt parents), 20.8 bps
+     book         run   CAGR  max DD Calmar    vol  trades cost paid
+SCMO_0003      80-par 21.57% -18.59%  1.160 20.06%      27    8.978%
+SCMO_0003     80-orig 10.71% -18.15%  0.590 15.96%      31    6.699%
+SCMO_0003     80-half 16.51% -17.88%  0.923 17.23%      34    6.931%
+SCMO_0003      80-all 13.94% -18.06%  0.772 17.08%      31    7.972%
+SCMO_0003 hold_parent 32.16% -39.67%  0.810 24.20%      18    5.677%
+SCMO_0003 cmix_80-par 21.28% -26.06%  0.817 15.12%     240    3.815%
+SCMO_0007      80-par 11.77% -17.47%  0.673 14.66%      27    7.002%
+SCMO_0007     80-orig  3.58% -20.05%  0.178 11.87%      31    5.723%
+SCMO_0007     80-half  7.92% -14.43%  0.549 12.80%      34    5.657%
+SCMO_0007      80-all  6.60% -19.39%  0.340 13.33%      31    6.784%
+SCMO_0007 hold_parent 17.45% -16.11%  1.083 17.48%      18    4.480%
+SCMO_0007 cmix_80-par 12.02%  -9.39%  1.281 11.19%     240    3.151%
+SCMO_0010      80-par 13.00% -21.64%  0.601 19.60%      27    7.102%
+SCMO_0010     80-orig  6.47% -24.42%  0.265 15.50%      31    6.074%
+SCMO_0010     80-half 10.03% -17.37%  0.577 16.75%      34    5.906%
+SCMO_0010      80-all  9.57% -18.88%  0.507 16.66%      31    7.201%
+SCMO_0010 hold_parent 22.05% -29.47%  0.748 23.52%      18    4.918%
+SCMO_0010 cmix_80-par 15.70% -18.76%  0.837 14.81%     240    3.630%
+SCMO_0029      80-par 17.64% -21.39%  0.824 18.29%      28    7.688%
+SCMO_0029     80-orig 11.29% -24.01%  0.470 14.33%      32    6.580%
+SCMO_0029     80-half 14.77% -21.34%  0.692 15.49%      35    6.358%
+SCMO_0029      80-all 14.54% -21.25%  0.684 15.57%      32    7.822%
+SCMO_0029 hold_parent 25.69% -34.12%  0.753 21.80%      18    4.748%
+SCMO_0029 cmix_80-par 18.30% -21.84%  0.838 13.74%     240    3.513%
+
+-- W1 2014-09-01 -> 2019-01-02 (rebuilt parents), 50.0 bps
+     book         run   CAGR  max DD Calmar    vol  trades cost paid
+SCMO_0003      80-par 19.74% -20.54%  0.961 20.08%      27   20.848%
+SCMO_0003     80-orig  8.86% -19.87%  0.446 15.96%      31   15.514%
+SCMO_0003     80-half 14.87% -19.60%  0.758 17.24%      34   16.135%
+SCMO_0003      80-all 11.90% -18.49%  0.644 17.08%      31   18.405%
+SCMO_0003 hold_parent 31.32% -40.08%  0.781 24.20%      18   13.449%
+SCMO_0007      80-par  9.90% -18.69%  0.530 14.71%      27   16.227%
+SCMO_0007     80-orig  1.73% -22.90%  0.076 11.92%      31   13.240%
+SCMO_0007     80-half  6.26% -15.49%  0.404 12.84%      34   13.151%
+SCMO_0007      80-all  4.57% -20.63%  0.222 13.38%      31   15.648%
+SCMO_0007 hold_parent 16.38% -16.32%  1.004 17.48%      18   10.554%
+SCMO_0010      80-par 11.14% -21.64%  0.515 19.63%      27   16.453%
+SCMO_0010     80-orig  4.59% -26.26%  0.175 15.52%      31   14.043%
+SCMO_0010     80-half  8.36% -18.51%  0.451 16.77%      34   13.723%
+SCMO_0010      80-all  7.51% -20.15%  0.373 16.68%      31   16.598%
+SCMO_0010 hold_parent 21.03% -30.15%  0.698 23.52%      18   11.591%
+SCMO_0029      80-par 15.74% -22.44%  0.701 18.33%      28   17.807%
+SCMO_0029     80-orig  9.38% -25.06%  0.374 14.35%      32   15.203%
+SCMO_0029     80-half 13.07% -22.42%  0.583 15.51%      35   14.769%
+SCMO_0029      80-all 12.43% -22.66%  0.549 15.59%      32   18.018%
+SCMO_0029 hold_parent 24.75% -34.54%  0.717 21.81%      18   11.213%
+
+-- W1 20.8 bps: 80-par minus each comparator (CAGR pp; DD pp, positive = shallower)
+     book vs 80-orig vs 80-half vs 80-all vs hold_parent DD vs 80-orig DD vs 80-half DD vs 80-all DD vs hold_parent
+SCMO_0003     +10.86      +5.07     +7.63         -10.58         -0.45         -0.71        -0.54            +21.08
+SCMO_0007      +8.19      +3.85     +5.16          -5.68         +2.58         -3.04        +1.92             -1.36
+SCMO_0010      +6.54      +2.98     +3.43          -9.05         +2.78         -4.27        -2.76             +7.83
+SCMO_0029      +6.35      +2.87     +3.10          -8.05         +2.62         -0.05        -0.14            +12.72
+     book      first       last  decisions  sessions IN  OUT-BUY  OUT-SELL
+SCMO_0003 2014-09-01 2019-01-02        228          443      371       256
+SCMO_0007 2014-09-01 2019-01-02        228          443      371       256
+SCMO_0010 2014-09-01 2019-01-02        228          443      371       256
+SCMO_0029 2014-09-01 2019-01-02        228          443      371       256
+-- W1 appendix (regression rules, not judged): CAGR / max DD at 20.8 bps
+     book          50-orig          50-half           50-liq           50-idx           50-all           80-liq           80-idx
+SCMO_0003 11.60% / -17.68% 17.25% / -16.84% 11.53% / -17.09% 11.41% / -17.30% 14.70% / -16.87% 10.67% / -18.15% 10.55% / -18.52%
+SCMO_0007  4.41% / -17.78%  8.61% / -12.05%  4.34% / -19.12%  4.23% / -22.54%  7.31% / -17.35%  3.54% / -20.63%  3.43% / -23.52%
+SCMO_0010  7.32% / -22.42% 10.73% / -16.45%  7.25% / -22.40%  7.14% / -19.08% 10.30% / -17.29%  6.42% / -24.44%  6.31% / -22.36%
+SCMO_0029 12.18% / -23.62% 15.50% / -20.55% 12.11% / -23.07% 11.99% / -19.53% 15.30% / -20.27% 11.25% / -24.01% 11.13% / -20.51%
+
+-- W2 2019-01-02 -> 2026-11-20 (published-NAV calendar), 0.0 bps
+     book         run   CAGR  max DD Calmar    vol  trades cost paid
+SCMO_0003      80-par 35.94% -21.50%  1.671 21.08%      41    0.000%
+SCMO_0003     80-orig 30.89% -20.28%  1.523 19.01%      43    0.000%
+SCMO_0003     80-half 33.90% -21.30%  1.592 19.78%      46    0.000%
+SCMO_0003      80-all 36.30% -20.73%  1.751 19.67%      43    0.000%
+SCMO_0003 hold_parent 17.43% -46.12%  0.378 24.46%      31    0.000%
+SCMO_0007      80-par 28.49% -21.08%  1.351 18.76%      39    0.000%
+SCMO_0007     80-orig 23.07% -20.76%  1.111 17.34%      41    0.000%
+SCMO_0007     80-half 26.31% -21.29%  1.236 17.95%      44    0.000%
+SCMO_0007      80-all 28.16% -20.76%  1.356 18.05%      41    0.000%
+SCMO_0007 hold_parent 11.21% -54.37%  0.206 20.90%      29    0.000%
+SCMO_0010      80-par 39.98% -21.07%  1.898 20.07%      40    0.000%
+SCMO_0010     80-orig 32.64% -21.19%  1.540 18.42%      42    0.000%
+SCMO_0010     80-half 36.76% -21.28%  1.727 19.11%      45    0.000%
+SCMO_0010      80-all 38.12% -20.73%  1.839 19.09%      42    0.000%
+SCMO_0010 hold_parent 25.83% -44.63%  0.579 23.26%      31    0.000%
+SCMO_0029      80-par 37.03% -25.15%  1.473 19.21%      40    0.000%
+SCMO_0029     80-orig 28.77% -20.28%  1.419 17.37%      42    0.000%
+SCMO_0029     80-half 33.34% -21.14%  1.577 18.12%      45    0.000%
+SCMO_0029      80-all 34.09% -20.73%  1.644 18.08%      42    0.000%
+SCMO_0029 hold_parent 25.07% -36.92%  0.679 21.58%      30    0.000%
+
+-- W2 2019-01-02 -> 2026-11-20 (published-NAV calendar), 20.8 bps
+     book         run   CAGR  max DD Calmar    vol  trades cost paid
+SCMO_0003      80-par 34.78% -21.83%  1.593 21.10%      41   25.272%
+SCMO_0003     80-orig 29.78% -20.38%  1.461 19.02%      43   20.941%
+SCMO_0003     80-half 32.86% -21.38%  1.537 19.79%      46   21.455%
+SCMO_0003      80-all 35.07% -20.87%  1.680 19.68%      43   26.252%
+SCMO_0003 hold_parent 16.96% -46.32%  0.366 24.46%      31    5.683%
+SCMO_0003 cmix_80-par 16.69% -29.61%  0.564 15.88%     435    5.486%
+SCMO_0007      80-par 27.50% -21.25%  1.294 18.77%      39   16.389%
+SCMO_0007     80-orig 22.11% -20.93%  1.056 17.35%      41   13.478%
+SCMO_0007     80-half 25.43% -21.37%  1.190 17.96%      44   13.776%
+SCMO_0007      80-all 27.09% -20.93%  1.294 18.07%      41   16.838%
+SCMO_0007 hold_parent 10.85% -54.65%  0.199 20.91%      29    3.478%
+SCMO_0007 cmix_80-par 12.81% -32.85%  0.390 13.85%     433    3.984%
+SCMO_0010      80-par 38.83% -21.23%  1.829 20.09%      40   30.979%
+SCMO_0010     80-orig 31.54% -21.46%  1.470 18.42%      42   23.069%
+SCMO_0010     80-half 35.73% -21.36%  1.672 19.12%      45   24.736%
+SCMO_0010      80-all 36.91% -20.87%  1.768 19.10%      42   28.995%
+SCMO_0010 hold_parent 25.34% -44.98%  0.563 23.26%      31    7.879%
+SCMO_0010 cmix_80-par 21.09% -28.97%  0.728 15.56%     436    6.444%
+SCMO_0029      80-par 35.96% -25.15%  1.430 19.24%      40   23.864%
+SCMO_0029     80-orig 27.74% -20.38%  1.361 17.38%      42   17.900%
+SCMO_0029     80-half 32.38% -21.22%  1.526 18.13%      45   19.004%
+SCMO_0029      80-all 32.96% -20.87%  1.579 18.10%      42   22.489%
+SCMO_0029 hold_parent 24.65% -36.92%  0.668 21.58%      30    7.003%
+SCMO_0029 cmix_80-par 21.38% -25.75%  0.830 14.43%     436    6.317%
+
+-- W2 2019-01-02 -> 2026-11-20 (published-NAV calendar), 50.0 bps
+     book         run   CAGR  max DD Calmar    vol  trades cost paid
+SCMO_0003      80-par 33.17% -22.29%  1.488 21.14%      41   57.217%
+SCMO_0003     80-orig 28.23% -20.53%  1.375 19.04%      43   47.388%
+SCMO_0003     80-half 31.40% -21.49%  1.461 19.81%      46   48.779%
+SCMO_0003      80-all 33.37% -21.07%  1.584 19.71%      43   59.142%
+SCMO_0003 hold_parent 16.29% -46.61%  0.350 24.47%      31   13.316%
+SCMO_0007      80-par 26.12% -21.48%  1.216 18.81%      39   37.375%
+SCMO_0007     80-orig 20.76% -21.16%  0.981 17.37%      41   30.741%
+SCMO_0007     80-half 24.18% -21.49%  1.126 17.98%      44   31.550%
+SCMO_0007      80-all 25.61% -21.16%  1.210 18.10%      41   38.236%
+SCMO_0007 hold_parent 10.35% -55.03%  0.188 20.91%      29    8.197%
+SCMO_0010      80-par 37.22% -21.46%  1.734 20.13%      40   70.100%
+SCMO_0010     80-orig 30.02% -21.84%  1.375 18.45%      42   52.213%
+SCMO_0010     80-half 34.29% -21.48%  1.596 19.14%      45   56.236%
+SCMO_0010      80-all 35.23% -21.07%  1.672 19.13%      42   65.333%
+SCMO_0010 hold_parent 24.66% -45.46%  0.542 23.27%      31   18.427%
+SCMO_0029      80-par 34.46% -25.15%  1.370 19.28%      40   54.226%
+SCMO_0029     80-orig 26.32% -20.53%  1.282 17.41%      42   40.680%
+SCMO_0029     80-half 31.04% -21.34%  1.455 18.16%      45   43.380%
+SCMO_0029      80-all 31.38% -21.07%  1.490 18.13%      42   50.880%
+SCMO_0029 hold_parent 24.06% -36.92%  0.652 21.59%      30   16.459%
+
+-- W2 20.8 bps: 80-par minus each comparator (CAGR pp; DD pp, positive = shallower)
+     book vs 80-orig vs 80-half vs 80-all vs hold_parent DD vs 80-orig DD vs 80-half DD vs 80-all DD vs hold_parent
+SCMO_0003      +5.00      +1.93     -0.29         +17.83         -1.45         -0.45        -0.96            +24.49
+SCMO_0007      +5.39      +2.07     +0.41         +16.65         -0.32         +0.13        -0.32            +33.40
+SCMO_0010      +7.28      +3.10     +1.92         +13.49         +0.23         +0.13        -0.36            +23.75
+SCMO_0029      +8.21      +3.58     +3.00         +11.31         -4.76         -3.92        -4.28            +11.78
+     book      first       last  decisions  sessions IN  OUT-BUY  OUT-SELL
+SCMO_0003 2019-01-02 2026-11-20        413          961      757       228
+SCMO_0007 2019-01-04 2026-11-20        412          961      755       228
+SCMO_0010 2019-01-02 2026-11-20        413          961      757       228
+SCMO_0029 2019-01-02 2026-11-20        413          961      757       228
+-- W2 appendix (regression rules, not judged): CAGR / max DD at 20.8 bps
+     book          50-orig          50-half           50-liq           50-idx           50-all           80-liq           80-idx
+SCMO_0003 27.28% / -18.42% 29.67% / -18.42% 26.48% / -18.42% 27.37% / -18.42% 31.85% / -18.42% 29.49% / -20.39% 30.42% / -20.39%
+SCMO_0007 19.76% / -19.54% 22.42% / -19.54% 19.00% / -19.54% 19.84% / -19.54% 24.06% / -19.54% 21.83% / -20.93% 22.71% / -20.93%
+SCMO_0010 29.02% / -15.22% 32.47% / -15.78% 28.20% / -17.57% 29.10% / -17.57% 33.65% / -15.24% 31.25% / -23.08% 32.20% / -23.08%
+SCMO_0029 25.29% / -15.22% 29.21% / -15.63% 24.50% / -15.42% 25.37% / -15.42% 29.79% / -15.24% 27.46% / -21.07% 28.38% / -21.07%
+
+
+====================================================================================================
+4.3 The regime ledger: OUT-SELL spells (80-par vs 80-orig) and OUT-BUY spells (80-par vs holding the parent)
+====================================================================================================
+-- W1 2014-09-01 -> 2019-01-02 (rebuilt parents): OUT-SELL spells, book SCMO_0003 (first fill to last fill; 20.8 bps rule returns; parent = hold-the-parent at 0 bps)
+ #      first  weeks    from      to parent GOLDBEES  cash 80-par 80-orig 80-half 80-all par-orig
+ 1 2014-10-17      7      IN      IN 14.99%   -3.10% 0.72% 14.89%  -1.02%   5.72%  6.71%   +15.91
+ 2 2014-12-12      6      IN OUT-BUY  7.72%    3.05% 0.65%  8.09%   1.34%   5.59%  6.33%    +6.75
+ 3 2015-03-27      7      IN OUT-BUY  8.07%    4.99% 0.70%  7.29%   1.70%   6.33% -0.31%    +5.58
+ 4 2015-07-10      1 OUT-BUY      IN  7.35%   -2.10% 0.09%  7.03%  -0.13%   2.71%  1.83%    +7.16
+ 5 2015-11-13     11 OUT-BUY OUT-BUY  5.27%    4.39% 0.95%  5.03%   1.58%   4.70% -2.51%    +3.45
+ 6 2016-11-04     11      IN OUT-BUY  2.05%   -3.49% 0.83%  1.08%  -0.30%  -0.94% -0.54%    +1.38
+ 7 2018-06-29      9 OUT-BUY      IN  6.05%   -0.97% 0.71%  5.87%  -0.24%   2.15%  6.50%    +6.10
+ 8 2018-11-22      2 OUT-BUY OUT-BUY -4.63%    2.96% 0.16% -4.55%   0.88%  -0.84% -2.07%    -5.43
+-- W1 2014-09-01 -> 2019-01-02 (rebuilt parents): OUT-BUY spells, book SCMO_0003 (the only weeks where 80-par differs from holding the parent)
+ #      first  weeks     from         to  parent GOLDBEES 80-par par-hold
+ 1 2015-01-23      3 OUT-SELL         IN   4.58%   -2.01% -1.49%    -6.08
+ 2 2015-05-15      8 OUT-SELL   OUT-SELL  16.42%   -5.87% -4.10%   -20.52
+ 3 2015-08-28     11       IN   OUT-SELL   8.92%   -4.14% -3.15%   -12.06
+ 4 2016-01-29     12 OUT-SELL         IN   5.10%    8.67%  6.67%    +1.57
+ 5 2017-01-20      1 OUT-SELL         IN   0.93%   -2.23% -1.97%    -2.91
+ 6 2017-08-11     11       IN         IN  19.27%    0.94%  1.05%   -18.22
+ 7 2018-02-02     21       IN   OUT-SELL -23.09%   -0.15% -0.75%   +22.34
+ 8 2018-09-21      9       IN   OUT-SELL  -5.33%   -0.19% -0.56%    +4.77
+ 9 2018-12-07      5 OUT-SELL window end   6.71%    0.67%  0.59%    -6.13
+-- W1 sums per book (pp, simple sums of span returns): over the OUT-SELL spells 80-par minus 80-orig; over the OUT-BUY spells 80-par minus hold_parent
+     book  OUT-SELL spells sum par-orig  spells par > orig  OUT-BUY spells sum par-hold  spells par > hold
+SCMO_0003                8       +40.91                  7               9       -37.23                  3
+SCMO_0007                8       +36.03                  4               9       -20.19                  3
+SCMO_0010                8       +25.43                  6               9       -33.57                  4
+SCMO_0029                8       +25.09                  4               9       -30.98                  3
+
+-- W2 2019-01-02 -> 2026-11-20 (published-NAV calendar): OUT-SELL spells, book SCMO_0003 (first fill to last fill; 20.8 bps rule returns; parent = hold-the-parent at 0 bps)
+ #      first  weeks    from         to parent GOLDBEES  cash 80-par 80-orig 80-half 80-all par-orig
+ 1 2019-03-08      1 OUT-BUY         IN -0.03%   -1.36% 0.08% -0.05%  -0.73%  -0.89%  0.41%    +0.68
+ 2 2019-05-10      4      IN    OUT-BUY  7.36%    1.89% 0.29%  6.84%   0.38%   4.35%  4.54%    +6.46
+ 3 2021-01-29     10      IN    OUT-BUY 11.27%   -4.37% 0.34% 12.89%  -0.63%   4.26%  5.88%   +13.52
+ 4 2021-10-29      2      IN    OUT-BUY  3.08%    3.32% 0.10%  3.96%   0.63%   3.84%  1.81%    +3.33
+ 5 2022-05-13     12 OUT-BUY         IN -4.86%    3.43% 0.90% -4.86%   1.19%  -0.74%  6.37%    -6.05
+ 6 2024-11-14     11 OUT-BUY    OUT-BUY -5.60%   10.72% 1.25% -5.19%   3.11%   2.76% -1.82%    -8.30
+ 7 2026-03-20      4 OUT-BUY         IN 15.06%   12.90% 0.34% 15.04%   2.10%  13.55%  9.02%   +12.94
+ 8 2026-10-23      5 OUT-BUY window end  6.32%  -11.99% 0.39%  6.44%  -2.09%  -2.75%  7.80%    +8.53
+-- W2 2019-01-02 -> 2026-11-20 (published-NAV calendar): OUT-BUY spells, book SCMO_0003 (the only weeks where 80-par differs from holding the parent)
+ #      first  weeks     from       to  parent GOLDBEES 80-par par-hold
+ 1 2019-01-02     10    start OUT-SELL  -3.87%    0.75%  1.53%    +5.41
+ 2 2019-06-07     25 OUT-SELL       IN -11.00%   16.02% 12.85%   +23.85
+ 3 2020-02-28     15       IN       IN -16.65%   11.83%  9.60%   +26.24
+ 4 2021-04-09      6 OUT-SELL       IN  11.09%    4.22%  4.02%    -7.08
+ 5 2021-11-12     26 OUT-SELL OUT-SELL -11.14%    1.15%  1.21%   +12.35
+ 6 2022-12-23     18       IN       IN   4.13%    9.90%  8.72%    +4.59
+ 7 2023-10-27      5       IN       IN   9.10%    3.27%  3.18%    -5.92
+ 8 2024-10-18      4       IN OUT-SELL  -6.42%   -4.39% -3.97%    +2.45
+ 9 2025-02-01     15 OUT-SELL       IN   1.82%   12.46% 10.15%    +8.33
+10 2025-08-01     33       IN OUT-SELL  -8.96%   33.03% 26.97%   +35.94
+11 2026-09-11      6       IN OUT-SELL  -4.94%   -6.06% -4.42%    +0.52
+-- W2 sums per book (pp, simple sums of span returns): over the OUT-SELL spells 80-par minus 80-orig; over the OUT-BUY spells 80-par minus hold_parent
+     book  OUT-SELL spells sum par-orig  spells par > orig  OUT-BUY spells sum par-hold  spells par > hold
+SCMO_0003                8       +31.12                  6              11      +106.69                  9
+SCMO_0007                8       +35.72                  6              11      +105.32                  9
+SCMO_0010                8       +41.76                  6              11       +78.69                  8
+SCMO_0029                8       +48.22                  6              11       +63.48                  7
+
+
+====================================================================================================
+4.4 Robustness R1-R4 (R4: leave one OUT-SELL spell out)
+====================================================================================================
+Books (of 4) with the stated sign; P = pass (>= 3), f = fail
+window                run P1 P2 P3 P4 P5 P6 P7 P8 flips vs headline
+    w1           R1 0 bps 4P 3P 4P 0f 4P 1f 0f 3P                 -
+    w1          R1 50 bps 4P 3P 4P 0f 4P 2f 0f 3P                 -
+    w1      R2 LIQUIDCASE 4P 3P 4P 0f 4P 1f 0f 3P                 -
+    w1     R3 later start 4P 1f 3P 0f 4P 1f 0f 3P                P2
+    w1 R4 without spell 1 4P 3P 2f 0f 3P 1f 0f 3P                P3
+    w1 R4 without spell 2 4P 3P 4P 0f 4P 1f 0f 3P                 -
+    w1 R4 without spell 3 4P 3P 4P 1f 4P 2f 0f 4P                 -
+    w1 R4 without spell 4 4P 1f 4P 0f 4P 0f 0f 3P                P2
+    w1 R4 without spell 5 4P 3P 4P 2f 4P 2f 0f 4P                 -
+    w1 R4 without spell 6 4P 3P 4P 0f 4P 1f 0f 3P                 -
+    w1 R4 without spell 7 4P 2f 4P 0f 4P 1f 0f 3P                P2
+    w1 R4 without spell 8 4P 4P 4P 0f 4P 1f 0f 3P                 -
+    w2           R1 0 bps 4P 1f 4P 2f 3P 0f 4P 4P                 -
+    w2          R1 50 bps 4P 1f 4P 2f 3P 0f 4P 4P                 -
+    w2      R2 LIQUIDCASE 4P 1f 4P 2f 3P 0f 4P 4P                 -
+    w2     R3 later start 4P 1f 3P 2f 1f 0f 4P 4P                P5
+    w2 R4 without spell 1 4P 1f 4P 2f 3P 0f 4P 4P                 -
+    w2 R4 without spell 2 4P 1f 4P 2f 3P 0f 4P 4P                 -
+    w2 R4 without spell 3 4P 1f 1f 2f 1f 0f 4P 4P            P3, P5
+    w2 R4 without spell 4 4P 1f 4P 2f 3P 0f 4P 4P                 -
+    w2 R4 without spell 5 4P 1f 4P 3P 4P 0f 4P 4P                P4
+    w2 R4 without spell 6 4P 1f 4P 2f 4P 0f 4P 4P                 -
+    w2 R4 without spell 7 4P 1f 3P 1f 2f 1f 4P 4P                P5
+    w2 R4 without spell 8 4P 1f 4P 2f 2f 0f 4P 4P                P5
+  w1 R3 window for SCMO_0003: 989 sessions
+  w1 R4 spells: 1 = 2014-10-17 (7 wk); 2 = 2014-12-12 (6 wk); 3 = 2015-03-27 (7 wk); 4 = 2015-07-10 (1 wk); 5 = 2015-11-13 (11 wk); 6 = 2016-11-04 (11 wk); 7 = 2018-06-29 (9 wk); 8 = 2018-11-22 (2 wk)
+  w2 R3 window for SCMO_0003: 1247 sessions
+  w2 R4 spells: 1 = 2019-03-08 (1 wk); 2 = 2019-05-10 (4 wk); 3 = 2021-01-29 (10 wk); 4 = 2021-10-29 (2 wk); 5 = 2022-05-13 (12 wk); 6 = 2024-11-14 (11 wk); 7 = 2026-03-20 (4 wk); 8 = 2026-10-23 (5 wk)
+
+====================================================================================================
+4.5 Outcome map (T16_rev1.md 2.5), applied mechanically
+====================================================================================================
+-- W1
+  P1 passes: holding the parent in the regime earned more than the original sleeve on this window; PROVISIONAL (seen, post-hoc, no null)
+  P2 passes: the worst fall was no deeper than the original's in >= 3 books
+  P3 passes: the parent earned more than the GOLDBEES half of 80-half in the regime
+  P5 passes: the parent did better than the three indices + cash in the regime
+  P7 fails and P8 passes: stepping aside into 80/20 in the OUT-BUY weeks cost return but cut the worst fall against holding the parent
+  R4: P3 flips to FAIL R4 without spell 1; P2 flips to FAIL R4 without spell 4; P2 flips to FAIL R4 without spell 7 -> the result rests on that spell
+  R3 (from 2015-01-02): disagrees with the full window on P2
+-- W2
+  P1 passes: holding the parent in the regime earned more than the original sleeve on this window; PROVISIONAL (seen, post-hoc, no null)
+  P2 fails: holding the parent in the regime deepened the worst fall against the original sleeve
+  P3 passes: the parent earned more than the GOLDBEES half of 80-half in the regime
+  P5 passes: the parent did better than the three indices + cash in the regime
+  P7 passes: the OUT-BUY step-aside earned more than holding the parent on this window
+  R4: P3 flips to FAIL R4 without spell 3; P5 flips to FAIL R4 without spell 3; P5 flips to FAIL R4 without spell 7; P5 flips to FAIL R4 without spell 8 -> the result rests on that spell
+  R3 (live): disagrees with the full window on P5
+-- the two windows disagree on P2, P7: report both; no general statement; 2019-2026 is the window the live product traded
+
+
+wrote C:\Users\manur\Repos\wm-AA\AA\tests\T16\evidence\rev1\analysis.log
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "c:\Users\manur\Repos\wm-AA\AA\tests\T16\rev1\fill_writeup.py", line 21, in <module>
+    from analyse import TITLES  # noqa: E402   the block titles only (no numbers)
+  File "C:\Users\manur\Repos\wm-AA\AA\tests\T16\rev1\analyse.py", line 22, in <module>
+    import pandas as pd
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 58, in <module>
+    from pandas.core.api import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\api.py", line 27, in <module>
+    from pandas.core.arrays import Categorical
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\__init__.py", line 1, in <module>
+    from pandas.core.arrays.arrow import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\__init__.py", line 5, in <module>
+    from pandas.core.arrays.arrow.array import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\array.py", line 83, in <module>
+    from pandas.core import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arraylike.py", line 25, in <module>
+    from pandas.core.ops.common import unpack_zerodim_and_defer
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\__init__.py", line 9, in <module>
+    from pandas.core.ops.array_ops import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\array_ops.py", line 55, in <module>
+    from pandas.core.computation import expressions
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\expressions.py", line 22, in <module>
+    from pandas.core.computation.check import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\check.py", line 16, in <module>
+    ne = import_optional_dependency("numexpr", errors="warn")
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\_optional.py", line 158, in import_optional_dependency
+    module = importlib.import_module(name)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\numexpr\__init__.py", line 24, in <module>
+    from numexpr.interpreter import MAX_THREADS, use_vml, __BLOCK_SIZE1__
+AttributeError: _ARRAY_API not found
+filled section 4 of T16_rev1.md from tests\T16\evidence\rev1\analysis.log; sections 1-3 and 5-8 unchanged (frozen hash bbda5b86cf245516)
+OK   bbda5b86cf24551615e66b514bcde945a45ba539b70b7b2847f9cd6ed663707a recorded bbda5b86cf24551615e66b514bcde945a45ba539b70b7b2847f9cd6ed663707a
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "c:\Users\manur\Repos\wm-AA\AA\tests\T16\rev1\report.py", line 35, in <module>
+    import pandas as pd
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 58, in <module>
+    from pandas.core.api import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\api.py", line 27, in <module>
+    from pandas.core.arrays import Categorical
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\__init__.py", line 1, in <module>
+    from pandas.core.arrays.arrow import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\__init__.py", line 5, in <module>
+    from pandas.core.arrays.arrow.array import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\array.py", line 83, in <module>
+    from pandas.core import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arraylike.py", line 25, in <module>
+    from pandas.core.ops.common import unpack_zerodim_and_defer
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\__init__.py", line 9, in <module>
+    from pandas.core.ops.array_ops import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\array_ops.py", line 55, in <module>
+    from pandas.core.computation import expressions
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\expressions.py", line 22, in <module>
+    from pandas.core.computation.check import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\check.py", line 16, in <module>
+    ne = import_optional_dependency("numexpr", errors="warn")
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\_optional.py", line 158, in import_optional_dependency
+    module = importlib.import_module(name)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\numexpr\__init__.py", line 24, in <module>
+    from numexpr.interpreter import MAX_THREADS, use_vml, __BLOCK_SIZE1__
+AttributeError: _ARRAY_API not found
+wrote C:\Users\manur\Repos\wm-AA\AA\tests\T16\evidence\rev1\report.html (0.78 MB)
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "c:\Users\manur\Repos\wm-AA\AA\tests\T16\rev1\check_page.py", line 20, in <module>
+    import pandas as pd
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 58, in <module>
+    from pandas.core.api import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\api.py", line 27, in <module>
+    from pandas.core.arrays import Categorical
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\__init__.py", line 1, in <module>
+    from pandas.core.arrays.arrow import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\__init__.py", line 5, in <module>
+    from pandas.core.arrays.arrow.array import ArrowExtensionArray
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\array.py", line 83, in <module>
+    from pandas.core import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arraylike.py", line 25, in <module>
+    from pandas.core.ops.common import unpack_zerodim_and_defer
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\__init__.py", line 9, in <module>
+    from pandas.core.ops.array_ops import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\ops\array_ops.py", line 55, in <module>
+    from pandas.core.computation import expressions
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\expressions.py", line 22, in <module>
+    from pandas.core.computation.check import (
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\computation\check.py", line 16, in <module>
+    ne = import_optional_dependency("numexpr", errors="warn")
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\_optional.py", line 158, in import_optional_dependency
+    module = importlib.import_module(name)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "C:\Users\manur\AppData\Local\Programs\Python\Python311\Lib\site-packages\numexpr\__init__.py", line 24, in <module>
+    from numexpr.interpreter import MAX_THREADS, use_vml, __BLOCK_SIZE1__
+AttributeError: _ARRAY_API not found
+checked 2228 numbers, 619 strings, 40 date ranges, 40 chart series
+C:\Users\manur\Repos\wm-AA\AA\tests\T16\evidence\rev1\report.html: 2979 checks, 0 failures
+checked 2228 numbers, 619 strings, 40 date ranges, 40 chart series
+  self-test, a number changed: caught (1 failures)
+checked 2228 numbers, 619 strings, 40 date ranges, 40 chart series
+  self-test, a PASS made FAIL: caught (1 failures)
+checked 2228 numbers, 619 strings, 40 date ranges, 40 chart series
+  self-test, a date changed: caught (1 failures)
+checked 2228 numbers, 619 strings, 40 date ranges, 40 chart series
+  self-test, a chart point changed: caught (1 failures)
+checked 2228 numbers, 619 strings, 40 date ranges, 40 chart series
+  self-test, a rule id before the rules table: caught (1 failures)
+checked 2228 numbers, 619 strings, 40 date ranges, 40 chart series
+  self-test, a ledger string changed: caught (1 failures)
+self-test: every tampered copy failed
+OK   bbda5b86cf24551615e66b514bcde945a45ba539b70b7b2847f9cd6ed663707a recorded bbda5b86cf24551615e66b514bcde945a45ba539b70b7b2847f9cd6ed663707a
+OK   eda7321d73b71455f1df8442e99989f4bbb376912e8ee22a80cc4c08862f1ebc recorded eda7321d73b71455f1df8442e99989f4bbb376912e8ee22a80cc4c08862f1ebc
