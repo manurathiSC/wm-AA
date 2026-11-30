@@ -16,6 +16,20 @@ Status values: `NOT_STARTED` → `IN_PROGRESS` → `DONE` (or `DONE_WITH_NOTES`)
 | 5 Run and gate | DONE | — | Claude / 2026-11-26 | `bash tests/T16/run.sh` exit 0 in 2 min 51 s, headline run `evidence/headline/{w1,w2}`: V1 (737,400 W1 / 1,174,789 W2 comparisons, 0 failures, corruptions all detected), V2-V5, step-1 counts, window ends all PASS; `check_page.py` 19,903 checks 0 failures; T16.md §4 filled, §1-§3 hash unchanged. `logs/step_5_run.log`, `logs/step_5_runsh.log` |
 | 6 Analyse, report, write-up | DONE | — | Claude / 2026-11-26 | `T16.md` §4 generated, §5-§8 written (F-AA-S?? and F-AA-M?? IDs pending), `evidence/METHODS.md`, `evidence/report.html` (check_page 19,903 checks, 0 failures), `AA/CLAUDE.md` completed-test line. **19 of 24 comparisons pass**; C4 fails W1, passes W2 resting on spells 7-8; C2/C6 fail or tie on W2. |
 
+## Revision 1: `80-par` (parent in OUT-SELL, 80/20 base), started 2026-11-30
+
+Plan `PLAN_rev1.md` (Manu 2026-11-30: "go ahead, execute"); frozen design `T16_rev1.md` §1-§3; evidence `evidence/rev1/`. T16's own files are not edited.
+
+| Step | Status | Blocked by | Agent / Date | Output summary |
+|---|---|---|---|---|
+| 0 Plan | DONE | — | Claude / 2026-11-30 | `PLAN_rev1.md` written directly; Manu: 100% parent in OUT-SELL, drift, IN <-> OUT-SELL untraded, 80/20 only, kept in T16 |
+| 1 Pre-registration | DONE | — | Claude / 2026-11-30 | `rev1/spell_counts.py` -> `logs/rev1/step_1_spell_counts.json` (regime counts equal T16 Step 1; `80-par` trades W1 17 / W2 21, 7 / 6 untraded IN<->OS transitions, 3 rebalances per book inside OUT-SELL); `T16_rev1.md` §1-§3 frozen, sha256 `bbda5b86…`; `AA/CLAUDE.md` glossary + T16 line |
+| 2 Engine | NOT_STARTED | 1 | | `analysis/t16_rev1_engine.py` |
+| 3 Independent verifier | NOT_STARTED | 2 (spec) | | `analysis/verify_t16_rev1.py` |
+| 4 Test scripts | NOT_STARTED | 2 | | `rev1/{analyse,fill_writeup,report,check_page}.py`, `run_rev1.sh` |
+| 5 Run and gate | NOT_STARTED | 2-4 | | `evidence/rev1/{w1,w2}` |
+| 6 Write-up | NOT_STARTED | 5 | | `T16_rev1.md` §4-§8, page, METHODS |
+
 ## Files created or modified
 
 ### Step 0
