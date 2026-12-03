@@ -13,6 +13,7 @@
   --band-sell: rgba(25,25,25,0.085); --band-buy: rgba(25,25,25,0.035);
   --good: #0aac23; --good-ink: #006c10; --bad: #dc3c3d; --bad-ink: #b42526; --warn: #fbb315; --warn-ink: #8a5a00;
   --chip-good: #e6f6e8; --chip-bad: #fdeaea; --chip-warn: #fff4d6; --focus-row: #eef5fd;
+  --rg-in: #d9d9d9; --rg-ob: #a6a6a6; --rg-os: #4d4d4d;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -23,6 +24,7 @@
     --band-sell: rgba(255,255,255,0.09); --band-buy: rgba(255,255,255,0.035);
     --good-ink: #53c556; --bad-ink: #eb6263; --warn-ink: #fbb315;
     --chip-good: #13301a; --chip-bad: #3a1717; --chip-warn: #3a2d0c; --focus-row: #16263a;
+    --rg-in: #3a3a3a; --rg-ob: #6e6e6e; --rg-os: #c8c8c8;
   }
 }
 :root[data-theme="dark"] {
@@ -33,6 +35,7 @@
   --band-sell: rgba(255,255,255,0.09); --band-buy: rgba(255,255,255,0.035);
   --good-ink: #53c556; --bad-ink: #eb6263; --warn-ink: #fbb315;
   --chip-good: #13301a; --chip-bad: #3a1717; --chip-warn: #3a2d0c; --focus-row: #16263a;
+  --rg-in: #3a3a3a; --rg-ob: #6e6e6e; --rg-os: #c8c8c8;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink);
@@ -126,7 +129,7 @@ footer { margin-top: 48px; font-size: 12px; color: var(--ink-3); }
   <p class="lead">Across four books on two windows, four inferences matter for the decision. Each card states how well the result held up when costs, the cash leg or the start date were changed, or when one OUT-SELL spell was left out.</p>
   <div class="cards" id="cards"></div>
   <div class="card bottomline">
-    <p><b>Bottom line.</b> In OUT-SELL weeks the book should not sit in 80% cash. Every equity-holding option beat that, and holding <b>the parent itself</b> (<code>80-par</code>) is the strongest, simplest choice on these seen weeks: the highest return of the OUT-SELL options on 2014-18, level with the three indices + cash on 2019-26, and no extra instrument or trade between IN and OUT-SELL. The cost is equity risk inside OUT-SELL: its worst fall inside those weeks is close to the parent's own, against a few percent for the cash sleeve. The gold step-aside in OUT-BUY weeks is what separates the whole rule from just holding the parent.</p>
+    <p><b>Bottom line.</b> In OUT-SELL weeks the book should not sit in 80% cash: every equity-holding option beat that. The real choice is between <b>the parent itself</b> (<code>80-par</code>) and <b>the three indices + cash</b> (<code>80-all</code>). <code>80-par</code> earned the most on 2014-18 and is the simplest to run, with no extra instrument and no trade between IN and OUT-SELL. On 2019-26 the two earned about the same, but <code>80-all</code> took the smoother path: it earned more per unit of drawdown pain in most books, and <code>80-par</code> has been losing ground to it since 2021-25 in every book (section 6). The cost of <code>80-par</code> is equity risk inside OUT-SELL: its worst fall inside those weeks is close to the parent's own, against a few percent for the cash sleeve. The gold step-aside in OUT-BUY weeks is what separates the whole rule from just holding the parent.</p>
     <p class="small">Read as a description of seen weeks, not as a forecast: the variant was proposed after T16 had printed the parent's return in every OUT-SELL spell, no chance benchmark was run, and there is no hold-out period.</p>
   </div>
 </section>
@@ -173,7 +176,40 @@ footer { margin-top: 48px; font-size: 12px; color: var(--ink-3); }
 </section>
 
 <section>
-  <h2>6 · OUT-SELL spell by spell</h2>
+  <h2>6 · Drawdown profile: depth, duration, and the regime that caused it</h2>
+  <p class="lead">Max drawdown is a single day. This section uses the whole path: how deep and how long the falls were, which regime <i>created</i> them and which regime the book was in while it <i>felt</i> them, how far <code>80-par</code> fell behind each alternative, and how it behaved inside OUT-SELL weeks.</p>
+
+  <h3>6a · Whole-window drawdown profile</h3>
+  <p class="note" id="ddp-lead" style="margin-top:0"></p>
+  <div class="tw card" style="padding:6px 10px"><table id="ddp-table"></table></div>
+  <p class="note"><b>Ulcer index</b>: root-mean-square of the daily drawdown (%), so depth and duration both count. <b>Martin ratio</b>: CAGR (%) ÷ Ulcer, the return earned per unit of drawdown pain. <b>CDaR 5%</b>: the average drawdown on the worst 5% of days. <b>Under water</b>: the longest run of sessions below a previous peak; "+" means it had not recovered by the window end, so the true length is longer.</p>
+
+  <h3>6b · Created vs felt: which regime makes the drawdown, and where it is suffered</h3>
+  <p class="note" id="cf-lead" style="margin-top:0"></p>
+  <div class="grid2">
+    <div class="card"><div class="small" style="margin-bottom:8px"><b style="color:var(--ink)">Created</b> · every step deeper below the peak, summed by the regime it happened in (pp of log loss)</div><div id="cf-created"></div></div>
+    <div class="card"><div class="small" style="margin-bottom:8px"><b style="color:var(--ink)">Felt</b> · share of drawdown pain (squared drawdown, Ulcer²) by the regime held that day</div><div id="cf-felt"></div></div>
+  </div>
+  <div class="legend" id="cf-legend"></div>
+
+  <h3>6c · Regret drawdown: how far <code>80-par</code> fell behind each alternative</h3>
+  <p class="note" id="rg-lead" style="margin-top:0"></p>
+  <div class="legend" id="rg-legend"></div>
+  <div class="card"><div class="chart" id="rg-chart"></div></div>
+  <div class="tw card" style="padding:6px 10px;margin-top:12px"><table id="rg-table"></table></div>
+
+  <h3>6d · Inside OUT-SELL weeks</h3>
+  <p class="note" id="in-lead" style="margin-top:0"></p>
+  <div class="tw card" style="padding:6px 10px"><table id="in-table"></table></div>
+  <p class="note"><b>Capture</b>: the rule's summed daily returns on the parent's down (up) days inside OUT-SELL, divided by the parent's own. 1.00 means it moves exactly with the parent, 0 means it ignores it. <b>Worst fall inside a spell</b>: the deepest peak-to-trough drop within any single OUT-SELL spell, which is what an investor lives through. <b>Downside deviation</b>: the annualised root-mean-square of the negative daily returns inside OUT-SELL.</p>
+
+  <h3>6e · The three deepest falls of each rule</h3>
+  <div class="tw card" style="padding:6px 10px"><table id="ep-table"></table></div>
+  <p class="note">"Made in" splits each fall from peak to trough by the regime held on each day (pp of log loss; the parts sum to the fall). A rule's fall that sits mostly in OUT-BUY is the gold sleeve, which every <code>80-</code> rule shares.</p>
+</section>
+
+<section>
+  <h2>7 · OUT-SELL spell by spell</h2>
   <p class="lead" id="spell-lead"></p>
   <div class="legend" id="spell-legend"></div>
   <div class="card"><div class="chart" id="spell-chart"></div></div>
@@ -181,13 +217,13 @@ footer { margin-top: 48px; font-size: 12px; color: var(--ink-3); }
 </section>
 
 <section>
-  <h2>7 · How sure: does each conclusion survive?</h2>
+  <h2>8 · How sure: does each conclusion survive?</h2>
   <p class="lead">Books (of 4) in which <code>80-par</code> beats the comparator. A comparison passes at 3 of 4 books or more. The checks are: other costs (R1), LIQUIDCASE as the cash leg (R2), a later start (R3: W1 from 2015-01-02, W2 from the live date 2021-11-01), and leaving each OUT-SELL spell out in turn (R4, where the weakest of the eight is shown).</p>
   <div id="robust"></div>
 </section>
 
 <section>
-  <h2>8 · What this does not tell us</h2>
+  <h2>9 · What this does not tell us</h2>
   <ul class="tight">
     <li><b>Nothing about chance.</b> No null or random benchmark was run, and the four books are one market seen four times.</li>
     <li><b>Nothing out of sample.</b> Both windows were seen before the rule was proposed; T16's ledger had already shown the parent's return in every OUT-SELL spell. The only clean test is a pre-registered <code>80-par</code> run on new weeks.</li>
@@ -228,7 +264,7 @@ const col = k => css(SER[k] ? SER[k].c : "--ink-3");
 const pct = (x, d = 1) => (x == null || isNaN(x)) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
 const pctU = (x, d = 1) => (x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
 const pp = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + " pp";
-const rng = (a, f) => { const lo = Math.min(...a), hi = Math.max(...a); return lo === hi ? f(lo) : f(lo) + " to " + f(hi); };
+const rng = (a, f) => { const lo = f(Math.min(...a)), hi = f(Math.max(...a)); return lo === hi ? lo : lo + " to " + hi; };
 const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; return e; };
 const NS = "http://www.w3.org/2000/svg";
 const S = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
@@ -266,10 +302,21 @@ function cards() {
     },
     {
       tag: chip("warn", "Windows disagree"),
-      claim: "Against simply holding the parent, the gold step-aside in OUT-BUY weeks is the whole difference: it always cut the worst fall, but it paid in return only on 2019-26.",
+      claim: "Against simply holding the parent, the gold step-aside in OUT-BUY weeks is the whole difference: it cut the worst fall in most books of both windows, but it paid in return only on 2019-26.",
       big: `${rng(C.w1.P7.diffs, x => pp(x))} / ${rng(C.w2.P7.diffs, x => pp(x))}`,
       sub: `CAGR vs holding the parent, W1 / W2. Worst fall shallower in ${C.w1.P8.n}/4 (W1) and ${C.w2.P8.n}/4 (W2) books, by up to ${pp(Math.max(...C.w2.P8.diffs))} on W2. This repeats T08/T11's finding on the equity switch; it is not new.`,
     },
+    (() => {
+      const m = (w, k) => BOOKS.filter(b => { const p = P.windows[w].books[b].dd.profile; return p["80-par"].martin > p[k].martin; }).length;
+      const open = BOOKS.filter(b => !P.windows.w2.books[b].dd.regret["80-all"].rec).length;
+      const lag = rng(BOOKS.map(b => P.windows.w2.books[b].dd.regret["80-all"].depth), pctU);
+      return {
+        tag: chip("warn", "Shifts the 2019-26 call"),
+        claim: "Judged on the whole drawdown path, not just the worst day, 80-all looks at least as good as the parent on 2019-26.",
+        big: `${m("w1", "80-all")}/4 · ${m("w2", "80-all")}/4`,
+        sub: `Books in which 80-par has the better Martin ratio (CAGR ÷ Ulcer) than 80-all, W1 · W2. On W2, 80-par's worst lag behind 80-all is ${lag}, still not recovered at the window end in ${open}/4 books: since 2021-25, 80-par has not regained its lead over 80-all. Against 80-orig, 80-par has the better Martin ratio in ${m("w1", "80-orig")}/4 · ${m("w2", "80-orig")}/4 books.`,
+      };
+    })(),
   ];
   const host = document.getElementById("cards");
   list.forEach(c => host.appendChild(el("div", { class: "card" }, `${c.tag}<p class="claim">${c.claim}</p><div class="big">${c.big}</div><p class="small">${c.sub}</p>`)));
@@ -288,7 +335,7 @@ function rulesTable() {
   ["w1", "w2"].forEach(w => {
     const R = P.windows[w].books.SCMO_0003.regimes;
     const tot = R.IN.weeks + R["OUT-BUY"].weeks + R["OUT-SELL"].weeks;
-    const seg = [["IN", R.IN.weeks, "var(--axis)"], ["OUT-BUY", R["OUT-BUY"].weeks, "var(--s4)"], ["OUT-SELL", R["OUT-SELL"].weeks, "var(--s1)"]];
+    const seg = [["IN", R.IN.weeks, "var(--rg-in)"], ["OUT-BUY", R["OUT-BUY"].weeks, "var(--rg-ob)"], ["OUT-SELL", R["OUT-SELL"].weeks, "var(--rg-os)"]];
     const bar = seg.map(([g, n, c]) => `<span title="${g}: ${n} weeks" style="flex:${n};background:${c};height:14px;border-radius:3px"></span>`).join("");
     const lab = seg.map(([g, n, c]) => `<span class="key"><span class="swbox" style="background:${c}"></span>${g} <b>${n}</b> wk (${Math.round(100 * n / tot)}%)</span>`).join("");
     host.appendChild(el("div", { class: "card" }, `<div class="small" style="margin-bottom:8px"><b style="color:var(--ink)">${WIN_SHORT[w]}</b> · ${tot} weekly decisions (SCMO_0003)</div><div style="display:flex;gap:2px">${bar}</div><div class="legend" style="margin-top:8px">${lab}</div>`));
@@ -311,7 +358,6 @@ function controls() {
 }
 
 /* ---------- 3. equity + drawdown ---------- */
-let hoverFns = [];
 function regimeAt(bands, dIdx, i) {
   for (const [a, z, g] of bands) if (i >= dIdx[a] && i <= dIdx[z]) return g;
   return "IN";
@@ -372,8 +418,9 @@ function lineChart(host, opt) {
     tip.style.top = "8px";
   };
   const idxFrom = ev => { const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) * W / r.width; return Math.max(0, Math.min(n - 1, Math.round((px - m.l) / iw * (n - 1)))); };
-  overlay.addEventListener("mousemove", ev => hoverFns.forEach(f => f(idxFrom(ev))));
-  overlay.addEventListener("mouseleave", () => hoverFns.forEach(f => f(null)));
+  const grp = opt.sync || [];
+  overlay.addEventListener("mousemove", ev => (grp.length ? grp : [show]).forEach(f => f(idxFrom(ev))));
+  overlay.addEventListener("mouseleave", () => (grp.length ? grp : [show]).forEach(f => f(null)));
   return show;
 }
 function logTicks(lo, hi) {
@@ -393,10 +440,10 @@ function equity() {
   const ddMin = Math.min(...dd.flatMap(s => s.v.filter(v => v != null)));
   const ddLo = Math.floor(ddMin * 10) / 10 - 0.02;
   const ddT = []; for (let t = 0; t >= ddLo; t -= (ddMin < -0.4 ? 0.2 : 0.1)) ddT.push(+t.toFixed(2));
-  hoverFns = [];
-  const common = { dates: Wd.dates, dIdx, bands: B.bands };
-  hoverFns.push(lineChart(document.getElementById("eq-chart"), { ...common, series, log: true, domain: [lo, hi], ticks: logTicks(lo, hi), base: 1, yFmt: v => v + "×", tipFmt: v => v.toFixed(2) + "×", height: 340, aria: "Equity curves, growth of 1" }));
-  hoverFns.push(lineChart(document.getElementById("dd-chart"), { ...common, series: dd, log: false, domain: [ddLo, 0], ticks: ddT, base: 0, yFmt: v => Math.round(v * 100) + "%", tipFmt: v => pctU(v), height: 170, aria: "Drawdown from running peak" }));
+  const grp = [];
+  const common = { dates: Wd.dates, dIdx, bands: B.bands, sync: grp };
+  grp.push(lineChart(document.getElementById("eq-chart"), { ...common, series, log: true, domain: [lo, hi], ticks: logTicks(lo, hi), base: 1, yFmt: v => v + "×", tipFmt: v => v.toFixed(2) + "×", height: 340, aria: "Equity curves, growth of 1" }));
+  grp.push(lineChart(document.getElementById("dd-chart"), { ...common, series: dd, log: false, domain: [ddLo, 0], ticks: ddT, base: 0, yFmt: v => Math.round(v * 100) + "%", tipFmt: v => pctU(v), height: 170, aria: "Drawdown from running peak" }));
   const end = k => B.curves[k].filter(v => v != null).slice(-1)[0];
   document.getElementById("eq-lead").innerHTML = `${Wd.label}, book ${state.b}. Growth of 1 on a log scale after 20.8 bps; hover for values. Shading marks the regime held: <span class="key"><span class="swbox" style="background:var(--band-sell)"></span>OUT-SELL</span> (where the rules differ) and <span class="key"><span class="swbox" style="background:var(--band-buy)"></span>OUT-BUY</span>; unshaded weeks are IN. Ending value: 80-par ${end("80-par").toFixed(2)}×, 80-all ${end("80-all").toFixed(2)}×, 80-orig ${end("80-orig").toFixed(2)}×, holding the parent ${end("hold_parent").toFixed(2)}×.`;
 }
@@ -523,7 +570,88 @@ function robust() {
   host.appendChild(el("p", { class: "note" }, "Reading it: a row that is ✓ across the board is a robust description of these weeks. A ✓ that turns ✗ in one column rests on that choice; the spell names show which single spell a pass depends on. Recomputed from the evidence files and checked against T16_rev1.md §4.4 at build time."));
 }
 
-function renderAll() { equity(); statsTable(); regimeTable(); spells(); }
+/* ---------- 6. drawdown profile ---------- */
+const DD_RULES = ["80-par", "80-all", "80-half", "80-orig", "hold_parent"];
+const RG = [["IN", "var(--rg-in)", "var(--ink)"], ["OUT-BUY", "var(--rg-ob)", "#0b0b0b"], ["OUT-SELL", "var(--rg-os)", "var(--surface)"]];
+const ruleKey = r => `<span class="key">${keyDot(r)}${SER[r].name}</span>`;
+const sess = (n, open) => `${n}${open ? "+" : ""}`;
+const fmtRec = x => x.rec ? x.rec : "not by window end";
+const ddRange = (f, fmt) => rng(BOOKS.map(b => f(P.windows[state.w].books[b].dd)), fmt);
+function ddProfile() {
+  const D = P.windows[state.w].books[state.b].dd, pr = D.profile;
+  const best = DD_RULES.reduce((a, r) => pr[r].martin > pr[a].martin ? r : a, DD_RULES[0]);
+  let h = `<thead><tr><th>Rule</th><th>CAGR</th><th>Max DD</th><th>Ulcer</th><th>Martin</th><th>CDaR 5%</th><th>Days &gt;10%<br>below peak</th><th>Longest under<br>water (sessions)</th><th>Falls<br>&gt;10%</th><th>Martin,<br>all 4 books</th></tr></thead><tbody>`;
+  DD_RULES.forEach(r => {
+    const x = pr[r];
+    h += `<tr class="${r === "80-par" ? "focus" : ""}"><td>${ruleKey(r)}</td><td>${pct(x.cagr)}</td><td>${pctU(x.max_dd)}</td><td>${x.ulcer.toFixed(2)}</td><td>${x.martin.toFixed(2)}${r === best ? " ★" : ""}</td><td>${pctU(x.cdar5)}</td><td>${x.below10}</td><td title="from ${x.longest_from}">${sess(x.longest, x.longest_open)}</td><td>${x.n10}</td><td>${ddRange(d => d.profile[r].martin, v => v.toFixed(2))}</td></tr>`;
+  });
+  document.getElementById("ddp-table").innerHTML = h + "</tbody>";
+  const wins = k => BOOKS.filter(b => { const p = P.windows[state.w].books[b].dd.profile; return p["80-par"].martin > p[k].martin; }).length;
+  document.getElementById("ddp-lead").innerHTML = `${P.windows[state.w].label}, book ${state.b}. ★ marks the best Martin ratio in this book. Across the four books, 80-par has the higher Martin ratio against 80-orig in <b>${wins("80-orig")}/4</b>, against 80-half in <b>${wins("80-half")}/4</b>, against 80-all in <b>${wins("80-all")}/4</b> and against holding the parent in <b>${wins("hold_parent")}/4</b>.`;
+}
+function hbars(host, rows, max, fmt, title) {
+  host.innerHTML = rows.map(([r, parts]) => {
+    const tot = parts.reduce((a, p) => a + p, 0);
+    const segs = parts.map((v, i) => { const w = v / max * 100; return w <= 0 ? "" : `<span title="${RG[i][0]}: ${fmt(v)}" style="width:${w}%;background:${RG[i][1]};color:${RG[i][2]};height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;overflow:hidden;border-radius:2px">${w > 9 ? fmt(v) : ""}</span>`; }).join("");
+    return `<div style="display:grid;grid-template-columns:110px 1fr 52px;align-items:center;gap:8px;margin:5px 0"><span class="small">${ruleKey(r)}</span><span style="display:flex;gap:2px">${segs}</span><span class="small" style="text-align:right;font-variant-numeric:tabular-nums">${title(tot)}</span></div>`;
+  }).join("");
+}
+function createdFelt() {
+  const D = P.windows[state.w].books[state.b].dd.regime;
+  const cr = DD_RULES.map(r => [r, RG.map(([g]) => D[r][g].created * 100)]);
+  const max = Math.max(...cr.map(([, p]) => p.reduce((a, b) => a + b, 0)));
+  hbars(document.getElementById("cf-created"), cr, max, v => v.toFixed(0), t => t.toFixed(0));
+  hbars(document.getElementById("cf-felt"), DD_RULES.map(r => [r, RG.map(([g]) => D[r][g].felt * 100)]), 100, v => v.toFixed(0) + "%", () => "");
+  document.getElementById("cf-legend").innerHTML = RG.map(([g, c]) => `<span class="key"><span class="swbox" style="background:${c}"></span>${g}</span>`).join("");
+  const os = r => D[r]["OUT-SELL"].created * 100;
+  const rngOS = r => ddRange(d => d.regime[r]["OUT-SELL"].created * 100, v => v.toFixed(0));
+  document.getElementById("cf-lead").innerHTML = `${P.windows[state.w].label}, book ${state.b}. The <code>80-</code> rules create almost the same drawdown in IN and OUT-BUY weeks, because they hold the same things there; <b>the difference is made in OUT-SELL</b>. There 80-par created ${os("80-par").toFixed(0)} pp (4 books: ${rngOS("80-par")}), against ${os("80-all").toFixed(0)} for 80-all (${rngOS("80-all")}), ${os("80-half").toFixed(0)} for 80-half and ${os("80-orig").toFixed(0)} for 80-orig (${rngOS("80-orig")}). The felt shares differ less, because a fall made in OUT-SELL is still felt in the IN and OUT-BUY weeks that follow, before it is recovered.`;
+}
+const REGRET_VS = ["80-orig", "80-half", "80-all", "hold_parent"];
+function regret() {
+  const Wd = P.windows[state.w], B = Wd.books[state.b], D = B.dd.regret;
+  const dIdx = {}; Wd.dates.forEach((d, i) => dIdx[d] = i);
+  const par = B.curves["80-par"];
+  const series = REGRET_VS.filter(c => c !== "hold_parent").map(c => ({ key: c, color: col(c), dash: !!SER[c].dash, v: par.map((v, i) => v == null || B.curves[c][i] == null ? null : v / B.curves[c][i] - 1) }));
+  const all = series.flatMap(s => s.v.filter(v => v != null));
+  const lo = Math.min(0, ...all), hi = Math.max(0, ...all);
+  const span = hi - lo, step = span > 1.2 ? 0.5 : span > 0.6 ? 0.2 : 0.1;
+  const ticks = []; for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) ticks.push(+t.toFixed(2));
+  const show = lineChart(document.getElementById("rg-chart"), { dates: Wd.dates, dIdx, bands: B.bands, series, log: false, domain: [lo - span * 0.04, hi + span * 0.04], ticks, base: 0, yFmt: v => (v > 0 ? "+" : "") + Math.round(v * 100) + "%", tipFmt: v => pct(v), height: 260, aria: "80-par relative to each comparator" });
+  document.getElementById("rg-legend").innerHTML = REGRET_VS.filter(c => c !== "hold_parent").map(c => `<span class="key"><span class="sw ${SER[c].dash ? "dash" : ""}" style="background:${col(c)}"></span>80-par vs <b style="color:var(--ink);font-weight:600">${SER[c].name}</b></span>`).join("");
+  let h = `<thead><tr><th>80-par vs</th><th>Worst lag</th><th>From</th><th>To (trough)</th><th>Recovered</th><th>Sessions</th><th>Made in IN</th><th>OUT-BUY</th><th class="os">OUT-SELL</th><th>Worst lag,<br>all 4 books</th><th>Ahead at<br>window end</th></tr></thead><tbody>`;
+  REGRET_VS.forEach(c => {
+    const x = D[c];
+    h += `<tr><td>${ruleKey(c)}</td><td>${pctU(x.depth)}</td><td>${x.peak}</td><td>${x.trough}</td><td>${fmtRec(x)}</td><td>${sess(x.len, !x.rec)}</td>${["IN", "OUT-BUY", "OUT-SELL"].map(g => `<td${g === "OUT-SELL" ? ' class="os"' : ""}>${pp(x.split[g])}</td>`).join("")}<td>${ddRange(d => d.regret[c].depth, pctU)}</td><td>${pct(x.end)}</td></tr>`;
+  });
+  document.getElementById("rg-table").innerHTML = h + "</tbody>";
+  const open = c => BOOKS.filter(b => !Wd.books[b].dd.regret[c].rec).length;
+  document.getElementById("rg-lead").innerHTML = `${Wd.label}, book ${state.b}. Each line is 80-par's value divided by the comparator's, minus 1: above 0 means 80-par is ahead. A fall in a line is a stretch where choosing 80-par cost you against that alternative. The lines move only in OUT-SELL weeks (shaded dark), the only weeks in which these rules differ. The comparison with holding the parent, which moves only in OUT-BUY weeks and runs to +200% or more, is in the table only. Worst lag against 80-all: ${ddRange(d => d.regret["80-all"].depth, pctU)} across the four books, <b>not recovered by the window end in ${open("80-all")}/4</b>; against 80-orig: ${ddRange(d => d.regret["80-orig"].depth, pctU)}, not recovered in ${open("80-orig")}/4.`;
+}
+function insideOS() {
+  const D = P.windows[state.w].books[state.b].dd.inside, rules = ["80-par", "80-all", "80-half", "80-orig"];
+  let h = `<thead><tr><th>Rule</th><th>Down capture</th><th>Up capture</th><th>Worst fall<br>inside a spell</th><th>Losing spells<br>(of 8)</th><th>Worst week</th><th>Downside<br>deviation</th><th>Worst fall inside a spell,<br>all 4 books</th></tr></thead><tbody>`;
+  rules.forEach(r => {
+    const x = D[r];
+    h += `<tr class="${r === "80-par" ? "focus" : ""}"><td>${ruleKey(r)}</td><td>${x.down_cap.toFixed(2)}</td><td>${x.up_cap.toFixed(2)}</td><td>${pctU(x.worst_spell_dd)}</td><td>${x.losing_spells}</td><td>${pctU(x.worst_week)}</td><td>${pctU(x.downdev)}</td><td>${ddRange(d => d.inside[r].worst_spell_dd, pctU)}</td></tr>`;
+  });
+  document.getElementById("in-table").innerHTML = h + "</tbody>";
+  const asym = r => BOOKS.filter(b => { const x = P.windows[state.w].books[b].dd.inside[r]; return x.up_cap > x.down_cap + 0.03; }).length;
+  document.getElementById("in-lead").innerHTML = `${P.windows[state.w].label}, book ${state.b}, ${D["80-par"].weeks} OUT-SELL weeks. 80-par takes the parent's moves one for one, both ways. 80-all and 80-half take about half. A rule that captures more of the up days than the down days has a better shape: 80-all does so (by more than 0.03) in <b>${asym("80-all")}/4</b> books and 80-par in <b>${asym("80-par")}/4</b>.`;
+}
+function episodes() {
+  const E = P.windows[state.w].books[state.b].dd.episodes;
+  let h = `<thead><tr><th>Rule</th><th>#</th><th>Fall</th><th>Peak</th><th>Trough</th><th>Recovered</th><th>Sessions</th><th>Made in IN</th><th>OUT-BUY</th><th class="os">OUT-SELL</th><th style="min-width:120px">Split</th></tr></thead><tbody>`;
+  DD_RULES.forEach(r => E[r].forEach((x, i) => {
+    const neg = ["IN", "OUT-BUY", "OUT-SELL"].map(g => Math.max(0, -x.split[g])), tot = neg.reduce((a, b) => a + b, 0) || 1;
+    const bar = neg.map((v, k) => `<span style="width:${v / tot * 100}%;background:${RG[k][1]};height:10px;display:inline-block"></span>`).join("");
+    h += `<tr class="${r === "80-par" ? "focus" : ""}"${i === 0 ? ' style="border-top:2px solid var(--axis)"' : ""}><td>${i === 0 ? ruleKey(r) : ""}</td><td>${i + 1}</td><td>${pctU(x.depth)}</td><td>${x.peak}</td><td>${x.trough}</td><td>${fmtRec(x)}</td><td>${sess(x.len, !x.rec)}</td>${["IN", "OUT-BUY", "OUT-SELL"].map(g => `<td${g === "OUT-SELL" ? ' class="os"' : ""}>${pp(x.split[g])}</td>`).join("")}<td><span style="display:flex;width:120px;gap:1px">${bar}</span></td></tr>`;
+  }));
+  document.getElementById("ep-table").innerHTML = h + "</tbody>";
+}
+function ddSection() { ddProfile(); createdFelt(); regret(); insideOS(); episodes(); }
+
+function renderAll() { equity(); statsTable(); regimeTable(); ddSection(); spells(); }
 cards(); rulesTable(); controls(); eqLegend(); spellLegend(); robust(); renderAll();
 let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { document.getElementById("eq-legend").innerHTML = ""; eqLegend(); spellLegend(); renderAll(); });

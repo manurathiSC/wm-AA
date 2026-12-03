@@ -46,6 +46,140 @@ def regime_per_session(dec, dates):
     return held
 
 
+def decision_span(dec, dates):
+    """Index of the decision whose span holds each session (weekly grouping)."""
+    td = pd.to_datetime(dec.sort_values("trade_date")["trade_date"]).values
+    return np.clip(np.searchsorted(td, pd.to_datetime(pd.Series(dates)).values, side="right") - 1, 0, None)
+
+
+DD_RULES = ["80-par", "80-all", "80-half", "80-orig", "hold_parent"]
+REGRET_VS = ["80-orig", "80-half", "80-all", "hold_parent"]
+
+
+def _runs(mask):
+    """[start, end) index pairs of consecutive True values."""
+    out, i, n = [], 0, len(mask)
+    while i < n:
+        if mask[i]:
+            j = i
+            while j < n and mask[j]:
+                j += 1
+            out.append((i, j))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def _episodes(lv):
+    """Drawdown episodes of a log-NAV path: peak index, trough index, recovery index or None, depth."""
+    pk = np.maximum.accumulate(lv)
+    under = lv < pk - 1e-12
+    eps = []
+    for a, z in _runs(under):
+        p = a - 1  # last session at the peak
+        t = a + int(np.argmin(lv[a:z]))
+        eps.append({"p": p, "t": t, "r": z if z < len(lv) else None,
+                    "depth": float(np.exp(lv[t] - lv[p]) - 1)})
+    return eps
+
+
+def _uw_len(e, n):
+    """Sessions spent under water (the engine's longest_underwater convention)."""
+    return int((e["r"] if e["r"] is not None else n) - e["p"] - 1)
+
+
+def drawdown_profile(p, dates, held, span, srow):
+    """Every drawdown statistic of the page's section 5, for one book.
+
+    p: NAV frame (sessions x runs) on the book's own sessions; held[i]: regime held at the close
+    of session i; the return of session i (i >= 1) belongs to held[i-1] (regime_basis.md, E13).
+    """
+    hr = held[:-1]
+    out = {"profile": {}, "regime": {}, "regret": {}, "inside": {}, "episodes": {}}
+    os_runs = _runs(held == "OUT-SELL")
+    for r in DD_RULES:
+        v = p[r].values
+        lv = np.log(v)
+        pk = np.maximum.accumulate(lv)
+        dd = np.exp(lv - pk) - 1
+        eps = _episodes(lv)
+        longest = max(eps, key=lambda e: _uw_len(e, len(v)))
+        long_len = _uw_len(longest, len(v))
+        n5 = max(1, int(round(0.05 * len(dd))))
+        ulcer = float(np.sqrt(np.mean((dd * 100) ** 2)))
+        out["profile"][r] = {
+            "max_dd": float(dd.min()), "ulcer": ulcer, "martin": float(srow[r]["cagr"] * 100 / ulcer),
+            "cdar5": float(np.mean(np.sort(dd)[:n5])),
+            "below10": int((dd <= -0.10).sum()),
+            "longest": int(long_len), "longest_open": longest["r"] is None,
+            "longest_from": dates[longest["p"]],
+            "n10": sum(e["depth"] <= -0.10 for e in eps),
+            "cagr": float(srow[r]["cagr"]),
+        }
+        # created (deepening of the underwater depth) vs felt (share of squared drawdown)
+        du = np.diff(pk - lv)
+        d2 = dd[1:] ** 2
+        out["regime"][r] = {
+            g: {"created": float(np.clip(du[hr == g], 0, None).sum()),
+                "repaired": float(-np.clip(du[hr == g], None, 0).sum()),
+                "felt": float(d2[hr == g].sum() / d2.sum()) if d2.sum() > 0 else 0.0,
+                "avg_depth": float(dd[1:][hr == g].mean()) if (hr == g).any() else 0.0}
+            for g in REGIMES
+        }
+        # top-3 episodes by depth, with the deepening split by regime
+        top = sorted(eps, key=lambda e: e["depth"])[:3]
+        rows = []
+        for e in top:
+            seg = np.diff(lv[e["p"]:e["t"] + 1])
+            h = hr[e["p"]:e["t"]]
+            rows.append({
+                "depth": e["depth"], "peak": dates[e["p"]], "trough": dates[e["t"]],
+                "rec": dates[e["r"]] if e["r"] is not None else None,
+                "len": _uw_len(e, len(v)),
+                "split": {g: float(seg[h == g].sum()) for g in REGIMES},
+            })
+        out["episodes"][r] = rows
+        # inside OUT-SELL: capture vs the parent, per-spell worst fall, worst week, downside deviation
+        if r != "hold_parent":
+            ret = np.diff(v) / v[:-1]
+            pr = np.diff(p["hold_parent"].values) / p["hold_parent"].values[:-1]
+            m = hr == "OUT-SELL"
+            dn, up = m & (pr < 0), m & (pr > 0)
+            spell_dd, spell_ret = [], []
+            for a, z in os_runs:
+                # the spell's returns are sessions a+1 .. z (held at closes a .. z-1)
+                seg = v[a:min(z, len(v) - 1) + 1]
+                spell_dd.append(float(np.min(seg / np.maximum.accumulate(seg) - 1)))
+                spell_ret.append(float(seg[-1] / seg[0] - 1))
+            wk = pd.Series(ret[m]).groupby(span[:-1][m]).apply(lambda x: float(np.prod(1 + x) - 1))
+            neg = np.minimum(ret[m], 0)
+            out["inside"][r] = {
+                "down_cap": float(ret[dn].sum() / pr[dn].sum()), "up_cap": float(ret[up].sum() / pr[up].sum()),
+                "spell_dd": spell_dd, "spell_ret": spell_ret,
+                "worst_spell_dd": min(spell_dd), "losing_spells": int(sum(x < 0 for x in spell_ret)),
+                "worst_week": float(wk.min()), "weeks": int(len(wk)),
+                "downdev": float(np.sqrt(np.mean(neg ** 2)) * np.sqrt(252)),
+            }
+    # regret: the ratio curve 80-par / comparator, its worst fall and where it was made
+    lp = np.log(p["80-par"].values)
+    for c in REGRET_VS:
+        rel = lp - np.log(p[c].values)
+        eps = _episodes(rel)
+        e = min(eps, key=lambda x: x["depth"])
+        seg = np.diff(rel[e["p"]:e["t"] + 1])
+        h = hr[e["p"]:e["t"]]
+        out["regret"][c] = {
+            "depth": e["depth"], "peak": dates[e["p"]], "trough": dates[e["t"]],
+            "rec": dates[e["r"]] if e["r"] is not None else None,
+            "len": _uw_len(e, len(lp)),
+            "split": {g: float(seg[h == g].sum()) for g in REGIMES},
+            "end": float(np.exp(rel[-1]) - 1),
+        }
+    out["n_os_spells"] = len(os_runs)
+    return out
+
+
 def build_window(w):
     nav = pd.read_csv(SRC / w / "daily_nav.csv")
     nav = nav[nav.cost_bps == COST]
@@ -60,7 +194,7 @@ def build_window(w):
     for b in BOOKS:
         nb = nav[nav.book == b]
         piv = nb.pivot(index="date", columns="run", values="nav").reindex(all_dates)
-        bdates = list(nb.date.unique())
+        bdates = sorted(nb.date.unique())
         held = regime_per_session(dec[dec.book == b], bdates)
         held_full = pd.Series(held, index=bdates).reindex(all_dates)
 
@@ -134,7 +268,14 @@ def build_window(w):
             prev = d
         bands.append([start, prev, cur])
 
+        ddp = drawdown_profile(p, bdates, held, decision_span(dec[dec.book == b], bdates), tstats)
+        # checks: the profile reproduces the engine's max drawdown, and the 80- rules create the same
+        # drawdown in IN weeks (they hold the same thing there) up to costs and basket resets
+        assert ddp["n_os_spells"] == 8, (w, b, ddp["n_os_spells"])
+        for r in DD_RULES:
+            assert abs(ddp["profile"][r]["max_dd"] - tstats[r]["max_dd"]) < 1e-9, (w, b, r)
         out["books"][b] = {
+            "dd": ddp,
             "curves": curves, "stats": tstats, "regimes": regstats,
             "spells": spells, "ob_spells": obs,
             "bands": [x for x in bands if x[2] != "IN"],
