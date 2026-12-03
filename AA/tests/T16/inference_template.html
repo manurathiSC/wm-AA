@@ -182,7 +182,7 @@ footer { margin-top: 48px; font-size: 12px; color: var(--ink-3); }
   <h3>6a · Whole-window drawdown profile</h3>
   <p class="note" id="ddp-lead" style="margin-top:0"></p>
   <div class="tw card" style="padding:6px 10px"><table id="ddp-table"></table></div>
-  <p class="note"><b>Ulcer index</b>: root-mean-square of the daily drawdown (%), so depth and duration both count. <b>Martin ratio</b>: CAGR (%) ÷ Ulcer, the return earned per unit of drawdown pain. <b>CDaR 5%</b>: the average drawdown on the worst 5% of days. <b>Under water</b>: the longest run of sessions below a previous peak; "+" means it had not recovered by the window end, so the true length is longer.</p>
+  <p class="note"><b>Ulcer index</b>: root-mean-square of the daily drawdown (%), so depth and duration both count. <b>Martin ratio</b>: CAGR (%) ÷ Ulcer, the return earned per unit of drawdown pain. <b>CDaR 5%</b>: the average drawdown on the worst 5% of days. <b>Under water</b>: the longest run of sessions below a previous peak; "+" means it had not recovered by the window end, so the true length is longer. <b>80-par higher Martin, same book</b>: in how many of the four books 80-par's Martin beats that rule's Martin in the same book; a min–max range per rule is not used because its two ends can come from different books.</p>
 
   <h3>6b · Created vs felt: which regime makes the drawdown, and where it is suffered</h3>
   <p class="note" id="cf-lead" style="margin-top:0"></p>
@@ -580,14 +580,23 @@ const ddRange = (f, fmt) => rng(BOOKS.map(b => f(P.windows[state.w].books[b].dd)
 function ddProfile() {
   const D = P.windows[state.w].books[state.b].dd, pr = D.profile;
   const best = DD_RULES.reduce((a, r) => pr[r].martin > pr[a].martin ? r : a, DD_RULES[0]);
-  let h = `<thead><tr><th>Rule</th><th>CAGR</th><th>Max DD</th><th>Ulcer</th><th>Martin</th><th>CDaR 5%</th><th>Days &gt;10%<br>below peak</th><th>Longest under<br>water (sessions)</th><th>Falls<br>&gt;10%</th><th>Martin,<br>all 4 books</th></tr></thead><tbody>`;
+  let h = `<thead><tr><th>Rule</th><th>CAGR</th><th>Max DD</th><th>Ulcer</th><th>Martin</th><th>CDaR 5%</th><th>Days &gt;10%<br>below peak</th><th>Longest under<br>water (sessions)</th><th>Falls<br>&gt;10%</th><th>80-par higher Martin,<br>same book</th></tr></thead><tbody>`;
+  const bm = (b, r) => P.windows[state.w].books[b].dd.profile[r].martin;
+  const short = b => b.replace("SCMO_", "");
   DD_RULES.forEach(r => {
     const x = pr[r];
-    h += `<tr class="${r === "80-par" ? "focus" : ""}"><td>${ruleKey(r)}</td><td>${pct(x.cagr)}</td><td>${pctU(x.max_dd)}</td><td>${x.ulcer.toFixed(2)}</td><td>${x.martin.toFixed(2)}${r === best ? " ★" : ""}</td><td>${pctU(x.cdar5)}</td><td>${x.below10}</td><td title="from ${x.longest_from}">${sess(x.longest, x.longest_open)}</td><td>${x.n10}</td><td>${ddRange(d => d.profile[r].martin, v => v.toFixed(2))}</td></tr>`;
+    let paired;
+    if (r === "80-par") {
+      paired = `<span class="small">${BOOKS.map((b, i) => `${short(b)}: ${bm(b, r).toFixed(2)}${i === 1 ? "<br>" : i < 3 ? " · " : ""}`).join("")}</span>`;
+    } else {
+      const behind = BOOKS.filter(b => !(bm(b, "80-par") > bm(b, r)));
+      const tip = BOOKS.map(b => `${short(b)}: 80-par ${bm(b, "80-par").toFixed(2)} vs ${bm(b, r).toFixed(2)}`).join("\n");
+      paired = `<span title="${tip}"><b>${BOOKS.length - behind.length}/4</b>${behind.length && behind.length < 4 ? ` <span class="small">(behind in ${behind.map(short).join(", ")})</span>` : ""}</span>`;
+    }
+    h += `<tr class="${r === "80-par" ? "focus" : ""}"><td>${ruleKey(r)}</td><td>${pct(x.cagr)}</td><td>${pctU(x.max_dd)}</td><td>${x.ulcer.toFixed(2)}</td><td>${x.martin.toFixed(2)}${r === best ? " ★" : ""}</td><td>${pctU(x.cdar5)}</td><td>${x.below10}</td><td title="from ${x.longest_from}">${sess(x.longest, x.longest_open)}</td><td>${x.n10}</td><td>${paired}</td></tr>`;
   });
   document.getElementById("ddp-table").innerHTML = h + "</tbody>";
-  const wins = k => BOOKS.filter(b => { const p = P.windows[state.w].books[b].dd.profile; return p["80-par"].martin > p[k].martin; }).length;
-  document.getElementById("ddp-lead").innerHTML = `${P.windows[state.w].label}, book ${state.b}. ★ marks the best Martin ratio in this book. Across the four books, 80-par has the higher Martin ratio against 80-orig in <b>${wins("80-orig")}/4</b>, against 80-half in <b>${wins("80-half")}/4</b>, against 80-all in <b>${wins("80-all")}/4</b> and against holding the parent in <b>${wins("hold_parent")}/4</b>.`;
+  document.getElementById("ddp-lead").innerHTML = `${P.windows[state.w].label}, book ${state.b}. ★ marks the best Martin ratio in this book. The last column compares 80-par with each rule <b>book by book</b> across all four books (the 80-par row lists its own Martin in each book); hover a count for the per-book values.`;
 }
 function hbars(host, rows, max, fmt, title) {
   host.innerHTML = rows.map(([r, parts]) => {
