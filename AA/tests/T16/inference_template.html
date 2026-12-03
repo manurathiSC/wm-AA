@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T16 OUT-SELL Inference</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666; --ink-3: #8a8a8a;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --bench: #8a8a8a;
+  --band-sell: rgba(25,25,25,0.085); --band-buy: rgba(25,25,25,0.035);
+  --good: #0aac23; --good-ink: #006c10; --bad: #dc3c3d; --bad-ink: #b42526; --warn: #fbb315; --warn-ink: #8a5a00;
+  --chip-good: #e6f6e8; --chip-bad: #fdeaea; --chip-warn: #fff4d6; --focus-row: #eef5fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --ink-3: #7a7a7a;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --bench: #9c9c9c;
+    --band-sell: rgba(255,255,255,0.09); --band-buy: rgba(255,255,255,0.035);
+    --good-ink: #53c556; --bad-ink: #eb6263; --warn-ink: #fbb315;
+    --chip-good: #13301a; --chip-bad: #3a1717; --chip-warn: #3a2d0c; --focus-row: #16263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --ink-3: #7a7a7a;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --bench: #9c9c9c;
+  --band-sell: rgba(255,255,255,0.09); --band-buy: rgba(255,255,255,0.035);
+  --good-ink: #53c556; --bad-ink: #eb6263; --warn-ink: #fbb315;
+  --chip-good: #13301a; --chip-bad: #3a1717; --chip-warn: #3a2d0c; --focus-row: #16263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 16px 64px; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 44px 0 4px; }
+h3 { font-size: 15px; margin: 18px 0 6px; }
+p { margin: 6px 0; }
+a { color: var(--s1); }
+.sub { color: var(--ink-2); margin: 0 0 4px; }
+.lead { color: var(--ink-2); margin: 0 0 14px; max-width: 78ch; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 0; font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 16px 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 14px; }
+.claim { font-weight: 600; margin: 8px 0 6px; line-height: 1.35; }
+.big { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
+.small { font-size: 13px; color: var(--ink-2); }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600;
+  border-radius: 999px; padding: 2px 9px; }
+.chip.good { background: var(--chip-good); color: var(--good-ink); }
+.chip.bad { background: var(--chip-bad); color: var(--bad-ink); }
+.chip.warn { background: var(--chip-warn); color: var(--warn-ink); }
+.bottomline { margin-top: 12px; border-left: 3px solid var(--s1); }
+.controls { position: sticky; top: 0; z-index: 5; background: var(--page); padding: 10px 0;
+  display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; border-bottom: 1px solid var(--ring); }
+.seg { display: inline-flex; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; color: var(--ink-2); font: inherit; font-size: 13px;
+  padding: 6px 11px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--ring); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.ctl-label { font-size: 12px; color: var(--ink-2); margin-right: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ink-2); margin: 8px 0 4px; }
+.legend button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: inherit;
+  font: inherit; cursor: pointer; padding: 2px 0; }
+.legend button[aria-pressed="false"] { opacity: .4; }
+.sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.sw.dash { background: repeating-linear-gradient(90deg, var(--bench) 0 4px, transparent 4px 7px) !important; }
+.swbox { width: 14px; height: 12px; border-radius: 2px; display: inline-block; border: 1px solid var(--ring); }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--ring);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  white-space: nowrap; display: none; z-index: 3; }
+.tip .row { display: flex; justify-content: space-between; gap: 14px; }
+.tip .k { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.tip .v { font-variant-numeric: tabular-nums; color: var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--ink-2); font-weight: 600; font-size: 12px; vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; }
+td { font-variant-numeric: tabular-nums; }
+tr.focus td { background: var(--focus-row); font-weight: 600; }
+tr.muted td { color: var(--ink-3); }
+.tw { overflow-x: auto; }
+.key { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.bench { background: none; border: 2px dashed var(--bench); width: 10px; height: 10px; }
+.bar { position: relative; height: 8px; background: transparent; margin-top: 3px; }
+.bar i { position: absolute; top: 0; height: 8px; border-radius: 2px; background: var(--ink-3); opacity: .55; }
+.bar b { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--axis); }
+td.os { background: rgba(37,125,224,0.05); }
+.pass { color: var(--good-ink); font-weight: 600; }
+.fail { color: var(--bad-ink); font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+.note { font-size: 13px; color: var(--ink-2); margin-top: 8px; max-width: 90ch; }
+ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+.flag { color: var(--warn-ink); font-weight: 600; }
+footer { margin-top: 48px; font-size: 12px; color: var(--ink-3); }
+@media (max-width: 640px) { h1 { font-size: 22px; } .big { font-size: 19px; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>What should the book hold in OUT-SELL weeks?</h1>
+  <p class="sub">T16 and T16 revision 1 in one page · 80/20 base · four parents · after 20.8 bps round trip</p>
+  <p class="lead">An inference-first summary. The full results, with every rule, run, gate and check, stay in the original reports linked below; this page only reads their evidence files (<code>evidence/rev1/</code>, which re-runs all of T16's rules unchanged alongside <code>80-par</code>).</p>
+  <div class="links">
+    <a href="report.html">T16 full results page (report.html)</a>
+    <a href="rev1/report.html">T16 rev1 full results page (rev1/report.html)</a>
+    <a href="../T16.md">T16 write-up</a>
+    <a href="../T16_rev1.md">T16 rev1 write-up</a>
+  </div>
+</header>
+
+<section>
+  <h2>1 · The answer</h2>
+  <p class="lead">Across four books on two windows, four inferences matter for the decision. Each card states how well the result held up when costs, the cash leg or the start date were changed, or when one OUT-SELL spell was left out.</p>
+  <div class="cards" id="cards"></div>
+  <div class="card bottomline">
+    <p><b>Bottom line.</b> In OUT-SELL weeks the book should not sit in 80% cash. Every equity-holding option beat that, and holding <b>the parent itself</b> (<code>80-par</code>) is the strongest, simplest choice on these seen weeks: the highest return of the OUT-SELL options on 2014-18, level with the three indices + cash on 2019-26, and no extra instrument or trade between IN and OUT-SELL. The cost is equity risk inside OUT-SELL: its worst fall inside those weeks is close to the parent's own, against a few percent for the cash sleeve. The gold step-aside in OUT-BUY weeks is what separates the whole rule from just holding the parent.</p>
+    <p class="small">Read as a description of seen weeks, not as a forecast: the variant was proposed after T16 had printed the parent's return in every OUT-SELL spell, no chance benchmark was run, and there is no hold-out period.</p>
+  </div>
+</section>
+
+<section>
+  <h2>2 · The rules, regime by regime</h2>
+  <p class="lead">Every Friday the book is in one of three regimes. In IN weeks every rule holds the parent, and in OUT-BUY weeks every <code>80-</code> rule holds the same gold sleeve. <b>The rules differ only in OUT-SELL weeks</b>, so the comparisons between them are about those weeks. Holding the parent throughout is the benchmark.</p>
+  <div class="tw card" style="padding:6px 10px">
+  <table>
+    <thead><tr><th>Rule</th><th style="text-align:left">IN<br><span class="small">all three index signals BUY</span></th><th style="text-align:left">OUT-BUY<br><span class="small">switch out, gold BUY</span></th><th style="text-align:left">OUT-SELL<br><span class="small">switch out, gold SELL</span></th><th style="text-align:left">From</th></tr></thead>
+    <tbody id="rules-body"></tbody>
+  </table>
+  </div>
+  <h3>Time spent in each regime (weekly decisions)</h3>
+  <div class="grid2" id="regime-share"></div>
+</section>
+
+<div class="controls" role="group" aria-label="Choose window and book">
+  <span><span class="ctl-label">Window</span><span class="seg" id="seg-win"></span></span>
+  <span><span class="ctl-label">Book</span><span class="seg" id="seg-book"></span></span>
+</div>
+
+<section>
+  <h2>3 · Equity curves</h2>
+  <p class="lead" id="eq-lead"></p>
+  <div class="legend" id="eq-legend"></div>
+  <div class="card"><div class="chart" id="eq-chart"></div></div>
+  <h3>Drawdown from the running peak</h3>
+  <div class="card"><div class="chart" id="dd-chart"></div></div>
+</section>
+
+<section>
+  <h2>4 · Whole-window statistics</h2>
+  <p class="lead" id="stats-lead"></p>
+  <div class="tw card" style="padding:6px 10px"><table id="stats-table"></table></div>
+  <p class="note"><code>80-idx</code> (cash + only the indices on BUY, T15) and <code>80-liq</code> (100% liquid ETF, T14) are shown greyed: both were already beaten in T14-T16 and are kept only for reference. The 50/50 base gives the same ordering for the T16 rules (see the full T16 page).</p>
+</section>
+
+<section>
+  <h2>5 · Regime by regime: where the difference is made</h2>
+  <p class="lead" id="reg-lead"></p>
+  <div class="tw card" style="padding:6px 10px"><table id="reg-table"></table></div>
+  <p class="note">Each regime's return compounds the daily returns of the weeks the book spent in it; annualised = growth<sup>252/sessions</sup> − 1 (same convention as <code>regime_basis.md</code>). "Worst fall inside OUT-SELL" chains the OUT-SELL weeks together and measures the deepest drop of that chained curve. Small IN differences between the <code>80-</code> rules come from costs and from the basket being bought back at its listed weights on each re-entry.</p>
+</section>
+
+<section>
+  <h2>6 · OUT-SELL spell by spell</h2>
+  <p class="lead" id="spell-lead"></p>
+  <div class="legend" id="spell-legend"></div>
+  <div class="card"><div class="chart" id="spell-chart"></div></div>
+  <div class="tw card" style="padding:6px 10px; margin-top:12px"><table id="spell-table"></table></div>
+</section>
+
+<section>
+  <h2>7 · How sure: does each conclusion survive?</h2>
+  <p class="lead">Books (of 4) in which <code>80-par</code> beats the comparator. A comparison passes at 3 of 4 books or more. The checks are: other costs (R1), LIQUIDCASE as the cash leg (R2), a later start (R3: W1 from 2015-01-02, W2 from the live date 2021-11-01), and leaving each OUT-SELL spell out in turn (R4, where the weakest of the eight is shown).</p>
+  <div id="robust"></div>
+</section>
+
+<section>
+  <h2>8 · What this does not tell us</h2>
+  <ul class="tight">
+    <li><b>Nothing about chance.</b> No null or random benchmark was run, and the four books are one market seen four times.</li>
+    <li><b>Nothing out of sample.</b> Both windows were seen before the rule was proposed; T16's ledger had already shown the parent's return in every OUT-SELL spell. The only clean test is a pre-registered <code>80-par</code> run on new weeks.</li>
+    <li><b>Small sample in the regime that matters.</b> Only 8 OUT-SELL spells per window (54 and 49 weeks); single spells move the 80-all and 80-half comparisons.</li>
+    <li><b>Price returns only.</b> No dividends, fund costs or tax. The 2014-18 parents are rebuilt from baskets, as no published NAV exists before 2019.</li>
+  </ul>
+</section>
+
+<footer id="foot"></footer>
+</main>
+
+<script>
+const P = /*__DATA__*/null;
+const BOOKS = ["SCMO_0003", "SCMO_0007", "SCMO_0010", "SCMO_0029"];
+const SER = {
+  "80-par": { c: "--s1", name: "80-par", desc: "parent (new, rev1)" },
+  "80-orig": { c: "--s2", name: "80-orig", desc: "20% gold / 80% cash" },
+  "80-all": { c: "--s3", name: "80-all", desc: "3 indices + cash, 25% each" },
+  "80-half": { c: "--s4", name: "80-half", desc: "½ parent + ½ gold" },
+  "hold_parent": { c: "--bench", name: "hold parent", desc: "benchmark", dash: true },
+};
+const CURVE_ORDER = ["80-par", "80-all", "80-half", "80-orig", "hold_parent"];
+const TABLE_ORDER = ["80-par", "80-all", "80-half", "80-idx", "80-liq", "80-orig", "hold_parent"];
+const RULE_DEF = {
+  "80-par": ["parent", "80% gold / 20% cash", "<b>100% parent, left to drift</b>; traded only at parent rebalances", "T16 rev1 (new)"],
+  "80-all": ["parent", "80% gold / 20% cash", "Nifty 100, Midcap 100, Smallcap 100, liquid ETF, 25% each, drift", "T16"],
+  "80-half": ["parent", "80% gold / 20% cash", "50% parent + 50% GOLDBEES", "T14"],
+  "80-idx": ["parent", "80% gold / 20% cash", "liquid ETF + each index whose own signal is BUY, equal parts", "T15"],
+  "80-liq": ["parent", "80% gold / 20% cash", "100% liquid ETF", "T14"],
+  "80-orig": ["parent", "80% gold / 20% cash", "20% GOLDBEES / 80% cash (the original sleeve)", "T08 / T11"],
+  "hold_parent": ["parent", "parent", "parent", "benchmark"],
+};
+const WIN_SHORT = { w1: "W1 2014-18", w2: "W2 2019-26" };
+const state = { w: "w2", b: "SCMO_0003", hidden: new Set() };
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col = k => css(SER[k] ? SER[k].c : "--ink-3");
+const pct = (x, d = 1) => (x == null || isNaN(x)) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
+const pctU = (x, d = 1) => (x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
+const pp = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + " pp";
+const rng = (a, f) => { const lo = Math.min(...a), hi = Math.max(...a); return lo === hi ? f(lo) : f(lo) + " to " + f(hi); };
+const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; return e; };
+const NS = "http://www.w3.org/2000/svg";
+const S = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const chip = (kind, text) => `<span class="chip ${kind}">${kind === "good" ? "✓" : kind === "bad" ? "✗" : "!"} ${text}</span>`;
+const keyDot = k => SER[k] && SER[k].dash ? `<span class="dot bench"></span>` : `<span class="dot" style="background:${col(k)}"></span>`;
+
+/* ---------- 1. answer cards (numbers computed from the evidence) ---------- */
+function cards() {
+  const C = P.comparisons, R = P.robust;
+  const minOf = (w, pi, keys) => Math.min(...keys.map(k => R[w][k][pi]));
+  const allKeys = w => Object.keys(R[w]);
+  const r4Flips = (w, pi) => Object.keys(R[w]).filter(k => k.startsWith("r4_") && R[w][k][pi] < 3).map(k => k.slice(4));
+  const osDD = (w, r) => BOOKS.map(b => P.windows[w].books[b].regimes["OUT-SELL"].rules[r].dd);
+  const robustP1 = ["w1", "w2"].every(w => minOf(w, 0, allKeys(w)) >= 3) && ["w1", "w2"].every(w => minOf(w, 2, allKeys(w).filter(k => !k.startsWith("r4_"))) >= 3);
+  const p3flip = ["w1", "w2"].map(w => r4Flips(w, 2).map(s => `${WIN_SHORT[w].slice(0, 2)} spell ${s}`)).flat();
+  const p5flip = r4Flips("w2", 4).join(", ");
+  const list = [
+    {
+      tag: robustP1 ? chip("good", "Holds in both windows") : chip("warn", "Mostly holds"),
+      claim: "Holding the parent in OUT-SELL beat the cash-heavy original and the half-gold version in every book of both windows.",
+      big: `${rng(C.w1.P1.diffs, x => pp(x))} / ${rng(C.w2.P1.diffs, x => pp(x))}`,
+      sub: `CAGR vs 80-orig, W1 / W2. Against 80-half: ${rng(C.w1.P3.diffs, x => pp(x))} (W1), ${rng(C.w2.P3.diffs, x => pp(x))} (W2). The lead over 80-orig survives every robustness run. The lead over 80-half drops below 3 of 4 books only when one spell is left out (${p3flip.join("; ")}).`,
+    },
+    {
+      tag: chip("warn", "Thin on 2019-26"),
+      claim: "Against T16's three indices + cash, the parent was clearly ahead on 2014-18 but only level on 2019-26.",
+      big: `${rng(C.w1.P5.diffs, x => pp(x))} / ${rng(C.w2.P5.diffs, x => pp(x))}`,
+      sub: `CAGR vs 80-all, W1 (${C.w1.P5.n}/4 books) / W2 (${C.w2.P5.n}/4). On W2 it falls to ${P.robust.w2.r3[4]}/4 books in the live window from 2021-11-01, and below 3 of 4 when spell ${p5flip} is left out. Treat the two as roughly equal on recent data.`,
+    },
+    {
+      tag: chip("bad", "The price"),
+      claim: "The cost is equity risk inside OUT-SELL weeks, and on 2019-26 a somewhat deeper worst fall overall.",
+      big: `${rng(osDD("w2", "80-par"), pctU)}`,
+      sub: `Worst fall of 80-par inside the OUT-SELL weeks (chained), W2, against ${rng(osDD("w2", "80-orig"), pctU)} for 80-orig and ${rng(osDD("w2", "80-all"), pctU)} for 80-all. Whole-window worst fall vs 80-orig: no deeper in ${C.w1.P2.n}/4 books on W1 (fragile), ${C.w2.P2.n}/4 on W2 (up to ${pp(Math.min(...C.w2.P2.diffs))}).`,
+    },
+    {
+      tag: chip("warn", "Windows disagree"),
+      claim: "Against simply holding the parent, the gold step-aside in OUT-BUY weeks is the whole difference: it always cut the worst fall, but it paid in return only on 2019-26.",
+      big: `${rng(C.w1.P7.diffs, x => pp(x))} / ${rng(C.w2.P7.diffs, x => pp(x))}`,
+      sub: `CAGR vs holding the parent, W1 / W2. Worst fall shallower in ${C.w1.P8.n}/4 (W1) and ${C.w2.P8.n}/4 (W2) books, by up to ${pp(Math.max(...C.w2.P8.diffs))} on W2. This repeats T08/T11's finding on the equity switch; it is not new.`,
+    },
+  ];
+  const host = document.getElementById("cards");
+  list.forEach(c => host.appendChild(el("div", { class: "card" }, `${c.tag}<p class="claim">${c.claim}</p><div class="big">${c.big}</div><p class="small">${c.sub}</p>`)));
+}
+
+/* ---------- 2. rules + regime share ---------- */
+function rulesTable() {
+  const tb = document.getElementById("rules-body");
+  TABLE_ORDER.forEach(r => {
+    const d = RULE_DEF[r];
+    const cls = r === "80-par" ? "focus" : (r === "80-idx" || r === "80-liq") ? "muted" : "";
+    const key = SER[r] ? `<span class="key">${keyDot(r)}<code>${SER[r].name}</code></span>` : `<span class="key"><span class="dot" style="background:transparent"></span><code>${r}</code></span>`;
+    tb.appendChild(el("tr", { class: cls }, `<td>${key}</td><td style="text-align:left">${d[0]}</td><td style="text-align:left">${d[1]}</td><td style="text-align:left;white-space:normal;min-width:260px" class="os">${d[2]}</td><td style="text-align:left">${d[3]}</td>`));
+  });
+  const host = document.getElementById("regime-share");
+  ["w1", "w2"].forEach(w => {
+    const R = P.windows[w].books.SCMO_0003.regimes;
+    const tot = R.IN.weeks + R["OUT-BUY"].weeks + R["OUT-SELL"].weeks;
+    const seg = [["IN", R.IN.weeks, "var(--axis)"], ["OUT-BUY", R["OUT-BUY"].weeks, "var(--s4)"], ["OUT-SELL", R["OUT-SELL"].weeks, "var(--s1)"]];
+    const bar = seg.map(([g, n, c]) => `<span title="${g}: ${n} weeks" style="flex:${n};background:${c};height:14px;border-radius:3px"></span>`).join("");
+    const lab = seg.map(([g, n, c]) => `<span class="key"><span class="swbox" style="background:${c}"></span>${g} <b>${n}</b> wk (${Math.round(100 * n / tot)}%)</span>`).join("");
+    host.appendChild(el("div", { class: "card" }, `<div class="small" style="margin-bottom:8px"><b style="color:var(--ink)">${WIN_SHORT[w]}</b> · ${tot} weekly decisions (SCMO_0003)</div><div style="display:flex;gap:2px">${bar}</div><div class="legend" style="margin-top:8px">${lab}</div>`));
+  });
+}
+
+/* ---------- controls ---------- */
+function controls() {
+  const sw = document.getElementById("seg-win"), sb = document.getElementById("seg-book");
+  [["w1", WIN_SHORT.w1], ["w2", WIN_SHORT.w2]].forEach(([k, t]) => {
+    const b = el("button", { type: "button", "aria-pressed": String(state.w === k) }, t);
+    b.onclick = () => { state.w = k; [...sw.children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderAll(); };
+    sw.appendChild(b);
+  });
+  BOOKS.forEach(k => {
+    const b = el("button", { type: "button", "aria-pressed": String(state.b === k) }, k.replace("SCMO_", ""));
+    b.onclick = () => { state.b = k; [...sb.children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderAll(); };
+    sb.appendChild(b);
+  });
+}
+
+/* ---------- 3. equity + drawdown ---------- */
+let hoverFns = [];
+function regimeAt(bands, dIdx, i) {
+  for (const [a, z, g] of bands) if (i >= dIdx[a] && i <= dIdx[z]) return g;
+  return "IN";
+}
+function lineChart(host, opt) {
+  host.innerHTML = "";
+  const W = Math.max(320, host.clientWidth), H = opt.height, m = { l: 48, r: 14, t: 10, b: 24 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, n = opt.dates.length;
+  const x = i => m.l + (n <= 1 ? 0 : i / (n - 1) * iw);
+  const tf = opt.log ? Math.log : (v => v), [lo, hi] = opt.domain;
+  const y = v => m.t + ih - (tf(v) - tf(lo)) / (tf(hi) - tf(lo)) * ih;
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": opt.aria });
+  // regime bands
+  for (const [a, z, g] of opt.bands) {
+    const xa = x(opt.dIdx[a]), xz = x(opt.dIdx[z]);
+    svg.appendChild(S("rect", { x: xa, y: m.t, width: Math.max(1, xz - xa), height: ih, fill: g === "OUT-SELL" ? "var(--band-sell)" : "var(--band-buy)" }));
+  }
+  // grid + y ticks
+  for (const t of opt.ticks) {
+    svg.appendChild(S("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t === opt.base ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
+    const tx = S("text", { x: m.l - 6, y: y(t) + 3.5, "text-anchor": "end" }); tx.textContent = opt.yFmt(t); svg.appendChild(tx);
+  }
+  // x ticks: first session of each year
+  let prevY = null;
+  opt.dates.forEach((d, i) => {
+    const yr = d.slice(0, 4);
+    if (yr !== prevY) {
+      prevY = yr;
+      if (i > 0 || d.slice(5, 7) === "01") {
+        const tx = S("text", { x: x(i), y: H - 6, "text-anchor": "middle" }); tx.textContent = yr; svg.appendChild(tx);
+        svg.appendChild(S("line", { x1: x(i), x2: x(i), y1: m.t + ih, y2: m.t + ih + 4, stroke: "var(--axis)" }));
+      }
+    }
+  });
+  // series
+  for (const s of opt.series) {
+    let dstr = "", pen = false;
+    s.v.forEach((v, i) => { if (v == null) { pen = false; return; } dstr += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); pen = true; });
+    svg.appendChild(S("path", { d: dstr, fill: "none", stroke: s.color, "stroke-width": s.key === "80-par" ? 2.4 : 1.6, "stroke-dasharray": s.dash ? "5 4" : "none", "stroke-linejoin": "round" }));
+  }
+  const cross = S("line", { y1: m.t, y2: m.t + ih, stroke: "var(--ink-3)", "stroke-width": 1, visibility: "hidden" });
+  svg.appendChild(cross);
+  const dots = opt.series.map(s => { const c = S("circle", { r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" }); svg.appendChild(c); return c; });
+  const overlay = S("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" });
+  svg.appendChild(overlay);
+  host.appendChild(svg);
+  const tip = el("div", { class: "tip" }); host.appendChild(tip);
+  const show = i => {
+    if (i == null) { cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); tip.style.display = "none"; return; }
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    opt.series.forEach((s, k) => { const v = s.v[i]; if (v == null) { dots[k].setAttribute("visibility", "hidden"); return; } dots[k].setAttribute("cx", x(i)); dots[k].setAttribute("cy", y(v)); dots[k].setAttribute("visibility", "visible"); });
+    const rows = opt.series.map(s => ({ s, v: s.v[i] })).filter(o => o.v != null).sort((a, b) => b.v - a.v)
+      .map(o => `<div class="row"><span class="k">${keyDot(o.s.key)}${SER[o.s.key].name}</span><span class="v">${opt.tipFmt(o.v)}</span></div>`).join("");
+    tip.innerHTML = `<div style="margin-bottom:4px"><b>${opt.dates[i]}</b> · <span class="small">${regimeAt(opt.bands, opt.dIdx, i)}</span></div>${rows}`;
+    tip.style.display = "block";
+    const px = x(i) * host.clientWidth / W, tw = tip.offsetWidth;
+    tip.style.left = (px + 14 + tw > host.clientWidth ? px - tw - 14 : px + 14) + "px";
+    tip.style.top = "8px";
+  };
+  const idxFrom = ev => { const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) * W / r.width; return Math.max(0, Math.min(n - 1, Math.round((px - m.l) / iw * (n - 1)))); };
+  overlay.addEventListener("mousemove", ev => hoverFns.forEach(f => f(idxFrom(ev))));
+  overlay.addEventListener("mouseleave", () => hoverFns.forEach(f => f(null)));
+  return show;
+}
+function logTicks(lo, hi) {
+  const c = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30];
+  let t = c.filter(v => v >= lo && v <= hi);
+  while (t.length > 7) t = t.filter((_, i) => i % 2 === 0 || t[i] === 1);
+  return t;
+}
+function equity() {
+  const Wd = P.windows[state.w], B = Wd.books[state.b];
+  const dIdx = {}; Wd.dates.forEach((d, i) => dIdx[d] = i);
+  const keys = CURVE_ORDER.filter(k => !state.hidden.has(k));
+  const series = keys.map(k => ({ key: k, color: col(k), dash: !!SER[k].dash, v: B.curves[k] }));
+  const all = series.flatMap(s => s.v.filter(v => v != null));
+  const lo = Math.min(1, ...all) * 0.97, hi = Math.max(...all) * 1.03;
+  const dd = series.map(s => { let pk = -Infinity; return { ...s, v: s.v.map(v => { if (v == null) return null; pk = Math.max(pk, v); return v / pk - 1; }) }; });
+  const ddMin = Math.min(...dd.flatMap(s => s.v.filter(v => v != null)));
+  const ddLo = Math.floor(ddMin * 10) / 10 - 0.02;
+  const ddT = []; for (let t = 0; t >= ddLo; t -= (ddMin < -0.4 ? 0.2 : 0.1)) ddT.push(+t.toFixed(2));
+  hoverFns = [];
+  const common = { dates: Wd.dates, dIdx, bands: B.bands };
+  hoverFns.push(lineChart(document.getElementById("eq-chart"), { ...common, series, log: true, domain: [lo, hi], ticks: logTicks(lo, hi), base: 1, yFmt: v => v + "×", tipFmt: v => v.toFixed(2) + "×", height: 340, aria: "Equity curves, growth of 1" }));
+  hoverFns.push(lineChart(document.getElementById("dd-chart"), { ...common, series: dd, log: false, domain: [ddLo, 0], ticks: ddT, base: 0, yFmt: v => Math.round(v * 100) + "%", tipFmt: v => pctU(v), height: 170, aria: "Drawdown from running peak" }));
+  const end = k => B.curves[k].filter(v => v != null).slice(-1)[0];
+  document.getElementById("eq-lead").innerHTML = `${Wd.label}, book ${state.b}. Growth of 1 on a log scale after 20.8 bps; hover for values. Shading marks the regime held: <span class="key"><span class="swbox" style="background:var(--band-sell)"></span>OUT-SELL</span> (where the rules differ) and <span class="key"><span class="swbox" style="background:var(--band-buy)"></span>OUT-BUY</span>; unshaded weeks are IN. Ending value: 80-par ${end("80-par").toFixed(2)}×, 80-all ${end("80-all").toFixed(2)}×, 80-orig ${end("80-orig").toFixed(2)}×, holding the parent ${end("hold_parent").toFixed(2)}×.`;
+}
+function eqLegend() {
+  const host = document.getElementById("eq-legend");
+  CURVE_ORDER.forEach(k => {
+    const b = el("button", { type: "button", "aria-pressed": "true", title: "Show or hide" }, `<span class="sw ${SER[k].dash ? "dash" : ""}" style="background:${col(k)}"></span><span><b style="color:var(--ink);font-weight:600">${SER[k].name}</b> · ${SER[k].desc}</span>`);
+    b.onclick = () => { if (state.hidden.has(k)) state.hidden.delete(k); else state.hidden.add(k); b.setAttribute("aria-pressed", String(!state.hidden.has(k))); equity(); };
+    host.appendChild(b);
+  });
+}
+
+/* ---------- 4. stats ---------- */
+function statsTable() {
+  const Wd = P.windows[state.w], st = r => Wd.books[state.b].stats[r];
+  const range = (r, f, fmt) => rng(BOOKS.map(b => f(Wd.books[b].stats[r])), fmt);
+  const t = document.getElementById("stats-table");
+  let h = `<thead><tr><th>Rule</th><th>CAGR</th><th>vs 80-orig</th><th>Worst fall</th><th>Calmar</th><th>Volatility</th><th>Trades</th><th>CAGR, all 4 books</th><th>Worst fall, all 4 books</th></tr></thead><tbody>`;
+  TABLE_ORDER.forEach(r => {
+    const s = st(r), cls = r === "80-par" ? "focus" : (r === "80-idx" || r === "80-liq") ? "muted" : "";
+    const key = SER[r] ? `<span class="key">${keyDot(r)}${SER[r].name}</span>` : `<span class="key"><span class="dot" style="background:transparent"></span>${r}</span>`;
+    const d = r === "80-orig" ? "–" : pp(s.cagr - st("80-orig").cagr);
+    h += `<tr class="${cls}"><td>${key}</td><td>${pct(s.cagr)}</td><td>${d}</td><td>${pctU(s.max_dd)}</td><td>${s.calmar.toFixed(2)}</td><td>${pctU(s.vol)}</td><td>${s.trades}</td><td>${range(r, z => z.cagr, x => pct(x))}</td><td>${range(r, z => z.max_dd, x => pctU(x))}</td></tr>`;
+  });
+  t.innerHTML = h + "</tbody>";
+  const s = st("80-par"), o = st("80-orig"), a = st("80-all"), hp = st("hold_parent");
+  document.getElementById("stats-lead").innerHTML = `${Wd.label}, book ${state.b}, after 20.8 bps. Here 80-par earned ${pct(s.cagr)} a year against ${pct(o.cagr)} for the original sleeve, ${pct(a.cagr)} for 80-all and ${pct(hp.cagr)} for holding the parent. Its worst fall was ${pctU(s.max_dd)} (80-orig ${pctU(o.max_dd)}, parent ${pctU(hp.max_dd)}). The last two columns give the range over all four books.`;
+}
+
+/* ---------- 5. regime table ---------- */
+function regimeTable() {
+  const B = P.windows[state.w].books[state.b], R = B.regimes;
+  const groups = ["IN", "OUT-BUY", "OUT-SELL"];
+  const vals = TABLE_ORDER.flatMap(r => groups.map(g => R[g].rules[r].ann));
+  const mx = Math.max(...vals.map(Math.abs), 0.01);
+  const barCell = (v, os) => {
+    const w = Math.abs(v) / mx * 50, left = v >= 0 ? 50 : 50 - w;
+    return `<td${os ? ' class="os"' : ""}>${pct(v)}<div class="bar"><b style="left:50%"></b><i style="left:${left}%;width:${w}%;${os ? "background:var(--s1);opacity:.8" : ""}"></i></div></td>`;
+  };
+  let h = `<thead><tr><th>Rule</th>${groups.map(g => `<th${g === "OUT-SELL" ? ' class="os"' : ""}>${g}<br><span class="small">${R[g].weeks} wk · ${R[g].sessions} sessions</span></th>`).join("")}<th class="os">Worst fall<br>inside OUT-SELL</th><th class="os">Growth over all<br>OUT-SELL weeks</th></tr></thead><tbody>`;
+  TABLE_ORDER.forEach(r => {
+    const cls = r === "80-par" ? "focus" : (r === "80-idx" || r === "80-liq") ? "muted" : "";
+    const key = SER[r] ? `<span class="key">${keyDot(r)}${SER[r].name}</span>` : `<span class="key"><span class="dot" style="background:transparent"></span>${r}</span>`;
+    h += `<tr class="${cls}"><td>${key}</td>${groups.map(g => barCell(R[g].rules[r].ann, g === "OUT-SELL")).join("")}<td class="os">${pctU(R["OUT-SELL"].rules[r].dd)}</td><td class="os">${pct(R["OUT-SELL"].rules[r].growth)}</td></tr>`;
+  });
+  document.getElementById("reg-table").innerHTML = h + "</tbody>";
+  const os = R["OUT-SELL"].rules, ob = R["OUT-BUY"].rules;
+  document.getElementById("reg-lead").innerHTML = `${P.windows[state.w].label}, book ${state.b}. Annualised return while each regime was held. <b>OUT-SELL is where the rules part ways:</b> 80-par ran at ${pct(os["80-par"].ann)} a year there, against ${pct(os["80-all"].ann)} for 80-all, ${pct(os["80-half"].ann)} for 80-half and ${pct(os["80-orig"].ann)} for 80-orig. In OUT-BUY weeks all the 80- rules hold the same gold sleeve (${pct(ob["80-par"].ann)}), while holding the parent ran at ${pct(ob["hold_parent"].ann)}; that gap is the whole difference between the switch and buy-and-hold.`;
+}
+
+/* ---------- 6. spells ---------- */
+const SPELL_RULES = ["80-par", "80-all", "80-half", "80-orig"];
+function spellLegend() {
+  document.getElementById("spell-legend").innerHTML = SPELL_RULES.map(k => `<span class="key">${keyDot(k)}<b style="color:var(--ink);font-weight:600">${SER[k].name}</b> ${SER[k].desc}</span>`).join("") + `<span class="key"><span class="flag">⚑</span> a passing comparison fails when this spell is left out (R4)</span>`;
+}
+function spells() {
+  const w = state.w, B = P.windows[w].books[state.b], sp = B.spells;
+  const head = P.comparisons[w], R = P.robust[w];
+  const flags = sp.map(s => Object.keys(head).filter((pid, pi) => head[pid].n >= 3 && R["r4_s" + s.no] && R["r4_s" + s.no][pi] < 3));
+  const host = document.getElementById("spell-chart"); host.innerHTML = "";
+  const W = Math.max(320, host.clientWidth), H = 280, m = { l: 48, r: 10, t: 14, b: 52 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, n = sp.length, bw = iw / n;
+  const vals = sp.flatMap(s => SPELL_RULES.map(k => s[k]));
+  const lo = Math.min(0, ...vals) - 0.01, hi = Math.max(0, ...vals) + 0.01;
+  const y = v => m.t + ih - (v - lo) / (hi - lo) * ih;
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Return of each rule over each OUT-SELL spell" });
+  const step = (hi - lo) > 0.3 ? 0.1 : 0.05;
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) {
+    const tt = +t.toFixed(2);
+    svg.appendChild(S("line", { x1: m.l, x2: W - m.r, y1: y(tt), y2: y(tt), stroke: tt === 0 ? "var(--axis)" : "var(--grid)" }));
+    const tx = S("text", { x: m.l - 6, y: y(tt) + 3.5, "text-anchor": "end" }); tx.textContent = Math.round(tt * 100) + "%"; svg.appendChild(tx);
+  }
+  const tip = el("div", { class: "tip" });
+  sp.forEach((s, i) => {
+    const cx = m.l + bw * (i + 0.5);
+    if (i % 2 === 0) svg.appendChild(S("rect", { x: m.l + bw * i, y: m.t, width: bw, height: ih, fill: "var(--band-buy)" }));
+    const ys = SPELL_RULES.map(k => y(s[k]));
+    svg.appendChild(S("line", { x1: cx, x2: cx, y1: Math.min(...ys), y2: Math.max(...ys), stroke: "var(--axis)", "stroke-width": 1.5 }));
+    SPELL_RULES.slice().reverse().forEach(k => svg.appendChild(S("circle", { cx, cy: y(s[k]), r: k === "80-par" ? 6 : 5, fill: col(k), stroke: "var(--surface)", "stroke-width": 2 })));
+    const t1 = S("text", { x: cx, y: H - 34, "text-anchor": "middle" }); t1.textContent = (flags[i].length ? "⚑ " : "") + "S" + s.no; t1.setAttribute("style", "font-weight:600;fill:var(--ink)"); svg.appendChild(t1);
+    const t2 = S("text", { x: cx, y: H - 20, "text-anchor": "middle" }); t2.textContent = s.first.slice(2, 7); svg.appendChild(t2);
+    const t3 = S("text", { x: cx, y: H - 7, "text-anchor": "middle" }); t3.textContent = s.weeks + " wk"; svg.appendChild(t3);
+    const hit = S("rect", { x: m.l + bw * i, y: m.t, width: bw, height: ih, fill: "transparent" });
+    hit.addEventListener("mousemove", () => {
+      tip.innerHTML = `<div style="margin-bottom:4px"><b>Spell ${s.no}</b> · ${s.first} → ${s.last} · ${s.weeks} wk</div>` +
+        SPELL_RULES.map(k => `<div class="row"><span class="k">${keyDot(k)}${SER[k].name}</span><span class="v">${pct(s[k])}</span></div>`).join("") +
+        `<div class="row"><span class="k">parent / GOLDBEES / cash</span><span class="v">${pct(s.parent)} / ${pct(s.goldbees)} / ${pct(s.cash)}</span></div>` +
+        (flags[i].length ? `<div class="flag" style="margin-top:4px">⚑ leaving it out fails ${flags[i].join(", ")}</div>` : "");
+      tip.style.display = "block";
+      const px = cx * host.clientWidth / W, tw = tip.offsetWidth;
+      tip.style.left = (px + 16 + tw > host.clientWidth ? px - tw - 16 : px + 16) + "px"; tip.style.top = "8px";
+    });
+    hit.addEventListener("mouseleave", () => tip.style.display = "none");
+    svg.appendChild(hit);
+  });
+  host.appendChild(svg); host.appendChild(tip);
+  const wins = sp.filter(s => s["80-par"] > s["80-orig"]).length, winsAll = sp.filter(s => s["80-par"] > s["80-all"]).length;
+  document.getElementById("spell-lead").innerHTML = `${P.windows[state.w].label}, book ${state.b}. Return of each rule over each of the 8 OUT-SELL spells, from first fill to last fill. 80-par beat 80-orig in <b>${wins} of 8</b> spells and 80-all in <b>${winsAll} of 8</b>. The parent rose in most spells while the original sleeve sat in cash; the spells where it fell are where the cash sleeve wins.`;
+  let h = `<thead><tr><th>Spell</th><th>Dates</th><th>Weeks</th><th>Parent</th><th>GOLDBEES</th>${SPELL_RULES.map(k => `<th>${SER[k].name}</th>`).join("")}<th>80-par − 80-orig</th><th>80-par − 80-all</th></tr></thead><tbody>`;
+  sp.forEach((s, i) => {
+    h += `<tr><td>${flags[i].length ? '<span class="flag" title="leaving it out fails ' + flags[i].join(", ") + '">⚑</span> ' : ""}S${s.no}</td><td>${s.first} → ${s.last}</td><td>${s.weeks}</td><td>${pct(s.parent)}</td><td>${pct(s.goldbees)}</td>${SPELL_RULES.map(k => `<td>${pct(s[k])}</td>`).join("")}<td class="${s["80-par"] > s["80-orig"] ? "pass" : "fail"}">${pp(s["80-par"] - s["80-orig"])}</td><td class="${s["80-par"] > s["80-all"] ? "pass" : "fail"}">${pp(s["80-par"] - s["80-all"])}</td></tr>`;
+  });
+  document.getElementById("spell-table").innerHTML = h + "</tbody>";
+}
+
+/* ---------- 7. robustness ---------- */
+function robust() {
+  const host = document.getElementById("robust");
+  const claims = [["P1", 0, "Return above 80-orig"], ["P3", 2, "Return above 80-half"], ["P5", 4, "Return above 80-all"], ["P7", 6, "Return above holding the parent"],
+                  ["P2", 1, "Worst fall no deeper than 80-orig"], ["P4", 3, "Worst fall no deeper than 80-half"], ["P6", 5, "Worst fall no deeper than 80-all"], ["P8", 7, "Worst fall no deeper than the parent"]];
+  const cell = n => `<td class="${n >= 3 ? "pass" : "fail"}">${n}/4 ${n >= 3 ? "✓" : "✗"}</td>`;
+  const grid = el("div", { style: "display:grid;grid-template-columns:minmax(0,1fr);gap:12px" });
+  ["w1", "w2"].forEach(w => {
+    const C = P.comparisons[w], R = P.robust[w];
+    let h = `<div class="small" style="margin:4px 0 6px"><b style="color:var(--ink)">${P.windows[w].label}</b></div><div class="tw"><table><thead><tr><th>Comparison</th><th>Headline</th><th>0 bps</th><th>50 bps</th><th>LIQUID-<br>CASE</th><th>Later<br>start</th><th>Drop one spell<br>(weakest)</th></tr></thead><tbody>`;
+    claims.forEach(([pid, pi, txt], j) => {
+      const r4 = Object.keys(R).filter(k => k.startsWith("r4_")), mn = Math.min(...r4.map(k => R[k][pi]));
+      const who = r4.filter(k => R[k][pi] < 3 && C[pid].n >= 3).map(k => "S" + k.slice(4));
+      h += `<tr${j === 4 ? ' style="border-top:2px solid var(--axis)"' : ""}><td title="${pid}">${txt}</td>${cell(C[pid].n)}${cell(R.r1_0[pi])}${cell(R.r1_50[pi])}${cell(R.r2_liq[pi])}${cell(R.r3[pi])}<td class="${mn >= 3 ? "pass" : "fail"}">${mn}/4 ${mn >= 3 ? "✓" : "✗"}${who.length ? ` <span class="small">(${who.join(", ")})</span>` : ""}</td></tr>`;
+    });
+    grid.appendChild(el("div", { class: "card", style: "padding:10px 12px" }, h + "</tbody></table></div>"));
+  });
+  host.appendChild(grid);
+  host.appendChild(el("p", { class: "note" }, "Reading it: a row that is ✓ across the board is a robust description of these weeks. A ✓ that turns ✗ in one column rests on that choice; the spell names show which single spell a pass depends on. Recomputed from the evidence files and checked against T16_rev1.md §4.4 at build time."));
+}
+
+function renderAll() { equity(); statsTable(); regimeTable(); spells(); }
+cards(); rulesTable(); controls(); eqLegend(); spellLegend(); robust(); renderAll();
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { document.getElementById("eq-legend").innerHTML = ""; eqLegend(); spellLegend(); renderAll(); });
+document.getElementById("foot").innerHTML = "Generated by <code>tests/T16/build_inference_page.py</code> from <code>evidence/rev1/{w1,w2}</code> (stats.csv, daily_nav.csv, decisions.csv, regime_ledger.csv, robustness.csv). P1-P8 and the robustness counts are recomputed and asserted equal to T16_rev1.md §4.1 and §4.4 at build time. Descriptive only; findings PROVISIONAL.";
+</script>
+</body>
+</html>
