@@ -113,7 +113,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <h3>The parent's return around every OUT episode</h3>
   <p class="prose" id="q2b-text"></p>
   <div class="chart" id="episodes"></div>
-  <p class="note prose">One column per OUT episode, labelled by exit date and path (S = OUT-SELL, B = OUT-BUY). Below zero: the fall from the last IN peak, split at the exit. Above zero: the rise from the OUT low to the next IN peak, split at the re-entry, with the part before re-entry split by the regime it happened in. <span class="who"></span>, log points. Hover for dates.</p>
+  <p class="note prose">One column per OUT episode, labelled by exit date and path (S = OUT-SELL, B = OUT-BUY). Below zero: the fall from the last IN peak, split at the exit. Above zero: the rise from the OUT low to the next IN peak, split at the re-entry, with the part before re-entry split by the regime it happened in. Narrow hatched bar: the selected book's own return from exit to re-entry (T16 rev1 daily NAV, after 20.8 bps), split by OUT-BUY and OUT-SELL weeks; black tick: the parent's net move over the same weeks. <span class="who"></span>, log points. Hover for dates and the numbers.</p>
   <div class="tablebox"><table id="totals"></table></div>
 
   <h3>What the book earned while OUT, with gold counted</h3>
@@ -152,6 +152,8 @@ const ALL = {"regime_daily":[{"regime":"IN","sessions":1404.0,"ann_return":0.334
 const PICKS = [["mean", "All four", "mean"], ["SCMO_0003", "0003", "Growth at a Fair Price"], ["SCMO_0007", "0007", "Smallcap Quality & Growth"],
                ["SCMO_0010", "0010", "Value & Momentum"], ["SCMO_0029", "0029", "GEM-Q"]];
 let SEL = "mean", D = ALL.views.mean;
+let BOOKSEL = "orig";
+const BOOKNAME = { orig: "today's rule (80-orig)", par: "80-par" };
 try { const s = localStorage.getItem("lag-pick"); if (s && ALL.views[s]) { SEL = s; D = ALL.views[s]; } } catch (e) {}
 const whoText = () => SEL === "mean" ? "mean of the four parents" : `${SEL} ${PICKS.find(p => p[0] === SEL)[2]} only`;
 const $ = id => document.getElementById(id);
@@ -274,34 +276,56 @@ $("lagcards").innerHTML = [
   [`${(EC.median_trough_to_reentry_sessions / 5).toFixed(0)} wk`, "median from the OUT low to the re-entry"],
 ].map(([b, l]) => `<div class="card"><div class="big">${b}</div><div class="lbl">${l}</div></div>`).join("");
 
-$("q2b-text").innerHTML = `Each OUT episode is broken into four parts of the parent's path: the fall taken before the exit, the fall avoided after it, the rally missed before re-entry, and the rally caught after it. Over ${EC.n} episodes, the switch avoided ${lp(-TOT.fall_avoided)} log points of falls and gave up ${lp(-TOT.fall_before_exit)} before getting out. It missed ${lp(TOT.rally_missed)} of rally before getting back in: ${lp(TOT["missed_in_OUT-SELL"])} of that in OUT-SELL weeks and ${lp(TOT["missed_in_OUT-BUY"])} in OUT-BUY weeks. The parent ended ${EC.out_net_positive} of ${EC.n} OUT episodes higher than where the switch left it.`;
+$("q2b-text").innerHTML = `Each OUT episode is broken into four parts of the parent's path: the fall taken before the exit, the fall avoided after it, the rally missed before re-entry, and the rally caught after it. Over ${EC.n} episodes, the switch avoided ${lp(-TOT.fall_avoided)} log points of falls and gave up ${lp(-TOT.fall_before_exit)} before getting out. It missed ${lp(TOT.rally_missed)} of rally before getting back in: ${lp(TOT["missed_in_OUT-SELL"])} of that in OUT-SELL weeks and ${lp(TOT["missed_in_OUT-BUY"])} in OUT-BUY weeks. The parent ended ${EC.out_net_positive} of ${EC.n} OUT episodes higher than where the switch left it.<br><br>
+<b>With gold counted.</b> The narrow hatched bar beside each column is what the book actually earned over the same weeks, exit to re-entry, after costs. Its OUT-BUY part is mostly gold (80%); its OUT-SELL part is 20% gold + 80% cash for today's rule, or the parent for 80-par. The black tick is where the parent ended over those weeks: the fall avoided (grey) plus the rally before re-entry (purple + yellow). <b>Hatched bar ending above the tick: the book beat holding the parent in that episode</b> (where a part sits below zero it is subtracted; hovering gives the exact difference). Today's rule did so in ${EP.filter(e => e.orig_out > e.out_net).length} of ${EC.n} episodes, 80-par in ${EP.filter(e => e.par_out > e.out_net).length}.`;
 (function episodes() {
   const Wd = 960, H = 380, m = { l: 46, r: 10, t: 14, b: 56 };
   const parts = e => ({
     neg: [["fall before exit", "var(--lagfall)", e.fall_before_exit], ["fall avoided", "var(--avoid)", e.fall_avoided]],
     pos: [["rally before re-entry, OUT-SELL weeks", "var(--missOS)", e["missed_in_OUT-SELL"]], ["rally before re-entry, OUT-BUY weeks", "var(--missOB)", e["missed_in_OUT-BUY"]], ["rally after re-entry", "var(--caught)", e.rally_caught]],
   });
-  const ext = EP.map(e => { const p = parts(e); const all = [...p.neg, ...p.pos];
-    return [all.filter(q => q[2] < 0).reduce((s, q) => s + q[2], 0), all.filter(q => q[2] > 0).reduce((s, q) => s + q[2], 0)]; });
+  const bk = BOOKSEL;   // the book drawn beside each column: "orig" (today's rule) or "par" (80-par)
+  const bookParts = e => [["OUT-BUY weeks", "url(#hatchOB)", e[`${bk}_in_OUT-BUY`]], ["OUT-SELL weeks", "url(#hatchOS)", e[`${bk}_in_OUT-SELL`]]];
+  const ext = EP.map(e => { const p = parts(e); const all = [...p.neg, ...p.pos]; const b = bookParts(e);
+    return [Math.min(all.filter(q => q[2] < 0).reduce((s, q) => s + q[2], 0), b.filter(q => q[2] < 0).reduce((s, q) => s + q[2], 0)),
+            Math.max(all.filter(q => q[2] > 0).reduce((s, q) => s + q[2], 0), b.filter(q => q[2] > 0).reduce((s, q) => s + q[2], 0))]; });
   const lo = Math.floor(Math.min(...ext.map(v => v[0])) * 10) / 10, hi = Math.ceil(Math.max(...ext.map(v => v[1])) * 10) / 10;
   const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-  const bw = (Wd - m.l - m.r) / EP.length, x = i => m.l + bw * i + bw / 2, cw = Math.min(30, bw * 0.6);
-  let g = "";
+  const bw = (Wd - m.l - m.r) / EP.length, x = i => m.l + bw * i + bw / 2;
+  const pw = Math.min(24, bw * 0.42), kw = Math.min(13, bw * 0.24), gap = 3;
+  const px = i => x(i) - (pw + gap + kw) / 2, kx = i => px(i) + pw + gap;
+  let g = `<defs>
+    <pattern id="hatchOB" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--panel)"/><rect width="2.6" height="5" fill="var(--missOB)"/></pattern>
+    <pattern id="hatchOS" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--panel)"/><rect width="2.6" height="5" fill="var(--missOS)"/></pattern></defs>`;
   for (let v = lo; v <= hi + 1e-9; v += 0.1) g += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" ${Math.abs(v) < 1e-9 ? 'stroke-width="1.5" style="stroke:var(--muted)"' : ""}/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${lp(v)}</text>`;
   EP.forEach((e, i) => {
     const p = parts(e); let up = 0, dn = 0;
-    const tt = esc(`<b>OUT ${e.exit} → IN ${e.reentry}</b> (${e.path})<br>IN peak ${e.peak} · OUT low ${e.trough}<br>fall before exit ${lp(e.fall_before_exit)} · fall avoided ${lp(e.fall_avoided)}<br>rally before re-entry ${lp(e.rally_missed)} (OUT-SELL ${lp(e["missed_in_OUT-SELL"])}, OUT-BUY ${lp(e["missed_in_OUT-BUY"])})<br>rally after re-entry ${lp(e.rally_caught)} (to ${e.next_peak})<br>parent while OUT: ${lp(e.out_net)} log pts`);
+    const tt = esc(`<b>OUT ${e.exit} → IN ${e.reentry}</b> (${e.path})<br>IN peak ${e.peak} · OUT low ${e.trough}<br>fall before exit ${lp(e.fall_before_exit)} · fall avoided ${lp(e.fall_avoided)}<br>rally before re-entry ${lp(e.rally_missed)} (OUT-SELL ${lp(e["missed_in_OUT-SELL"])}, OUT-BUY ${lp(e["missed_in_OUT-BUY"])})<br>rally after re-entry ${lp(e.rally_caught)} (to ${e.next_peak})<br><b>parent, exit → re-entry: ${lp(e.out_net)}</b> (OUT-BUY weeks ${lp(e["out_in_OUT-BUY"])}, OUT-SELL weeks ${lp(e["out_in_OUT-SELL"])})<br><b>${BOOKNAME[bk]}, exit → re-entry: ${lp(e[`${bk}_out`])}</b> (OUT-BUY weeks ${lp(e[`${bk}_in_OUT-BUY`])}, OUT-SELL weeks ${lp(e[`${bk}_in_OUT-SELL`])})<br>book minus parent: <b>${lp(e[`${bk}_out`] - e.out_net)}</b> log pts`);
     [...p.neg, ...p.pos].forEach(([nm, c, v]) => {
       if (Math.abs(v) < 0.0005) return;
       let y0, y1; if (v > 0) { y0 = y(up + v); y1 = y(up); up += v; } else { y0 = y(dn); y1 = y(dn + v); dn += v; }
-      g += `<rect x="${x(i) - cw / 2}" y="${y0 + 1}" width="${cw}" height="${Math.max(1, y1 - y0 - 2)}" rx="2" fill="${c}" pointer-events="none"/>`;
+      g += `<rect x="${px(i)}" y="${y0 + 1}" width="${pw}" height="${Math.max(1, y1 - y0 - 2)}" rx="2" fill="${c}" pointer-events="none"/>`;
     });
+    let bu = 0, bd = 0;
+    bookParts(e).forEach(([nm, f, v]) => {
+      if (Math.abs(v) < 0.0005) return;
+      let y0, y1; if (v > 0) { y0 = y(bu + v); y1 = y(bu); bu += v; } else { y0 = y(bd); y1 = y(bd + v); bd += v; }
+      g += `<rect x="${kx(i)}" y="${y0 + 0.5}" width="${kw}" height="${Math.max(1, y1 - y0 - 1)}" fill="${f}" stroke="var(--fg)" stroke-width="0.8" pointer-events="none"/>`;
+    });
+    g += `<line x1="${kx(i) - 2}" x2="${kx(i) + kw + 2}" y1="${y(e.out_net)}" y2="${y(e.out_net)}" stroke="var(--fg)" stroke-width="2.5" pointer-events="none"/>`;
     g += `<rect x="${x(i) - bw / 2}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" fill="transparent" data-tip="${tt}"/>`;
     g += `<text x="${x(i)}" y="${H - m.b + 15}" text-anchor="middle">${e.exit.slice(0, 7)}</text>`;
     g += `<text x="${x(i)}" y="${H - m.b + 29}" text-anchor="middle" class="t-strong">${e.path.replace(/SELL/g, "S").replace(/BUY/g, "B")}</text>`;
   });
-  $("episodes").innerHTML = `<div class="legend"><span><i style="background:var(--lagfall)"></i>fall before the exit (exit lag)</span><span><i style="background:var(--avoid)"></i>fall avoided after the exit</span><span><i style="background:var(--missOS)"></i>rally before re-entry, in OUT-SELL weeks</span><span><i style="background:var(--missOB)"></i>rally before re-entry, in OUT-BUY weeks</span><span><i style="background:var(--caught)"></i>rally after re-entry</span></div><svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="Parent return around each OUT episode">${g}</svg>`;
+  $("episodes").innerHTML = `<div class="legend"><span><i style="background:var(--lagfall)"></i>fall before the exit (exit lag)</span><span><i style="background:var(--avoid)"></i>fall avoided after the exit</span><span><i style="background:var(--missOS)"></i>rally before re-entry, in OUT-SELL weeks</span><span><i style="background:var(--missOB)"></i>rally before re-entry, in OUT-BUY weeks</span><span><i style="background:var(--caught)"></i>rally after re-entry</span></div>
+    <div class="legend" style="align-items:center"><span style="color:var(--fg)">Narrow hatched bar = what the book earned, exit → re-entry:</span>
+      <span class="tabs" role="group" aria-label="Book shown">${Object.entries(BOOKNAME).map(([k, nm]) => `<button type="button" class="bookpick" data-b="${k}" aria-pressed="${k === bk}">${nm}</button>`).join("")}</span>
+      <span><i style="background:repeating-linear-gradient(45deg,var(--missOB) 0 2px,var(--panel) 2px 4px);outline:1px solid var(--fg)"></i>in OUT-BUY weeks</span>
+      <span><i style="background:repeating-linear-gradient(45deg,var(--missOS) 0 2px,var(--panel) 2px 4px);outline:1px solid var(--fg)"></i>in OUT-SELL weeks</span>
+      <span><i style="height:3px;background:var(--fg);vertical-align:3px"></i>parent's net move, exit → re-entry</span></div>
+    <svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="Parent return around each OUT episode, with the book's return while OUT">${g}</svg>`;
   bindTips($("episodes"));
+  $("episodes").querySelectorAll(".bookpick").forEach(b => b.addEventListener("click", () => { BOOKSEL = b.dataset.b; render(); }));
 })();
 $("totals").innerHTML = `<tr><th>Part of the parent's path, all ${EC.n} OUT episodes</th><th class="n">Log pts</th><th>Who gets it</th></tr>
 <tr><td>Fall from the IN peak to the exit</td><td class="n">${lp(TOT.fall_before_exit)}</td><td>Taken by every rule (exit lag)</td></tr>
