@@ -1,0 +1,1461 @@
+{
+ "rebuild_check": {
+  "decisions": 640,
+  "mismatches": 0
+ },
+ "long_overlap": {
+  "shared_weeks": 630,
+  "mismatches": 0
+ },
+ "t16": {
+  "label": "2014-09-01 -> 2026-11-20 (T16 decisions)",
+  "weeks": 640,
+  "first": "2014-09-01",
+  "last": "2026-11-20",
+  "regime_weeks": {
+   "IN": 294,
+   "OUT-BUY": 243,
+   "OUT-SELL": 103
+  },
+  "n_spells": {
+   "IN": 17,
+   "OUT-BUY": 19,
+   "OUT-SELL": 16
+  },
+  "transitions": {
+   "IN": {
+    "OUT-SELL": 7,
+    "OUT-BUY": 10
+   },
+   "OUT-SELL": {
+    "IN": 6,
+    "OUT-BUY": 9
+   },
+   "OUT-BUY": {
+    "IN": 10,
+    "OUT-SELL": 9
+   }
+  },
+  "os_exit_cause": {
+   "last index turned BUY": 6,
+   "gold turned BUY (an index also flipped)": 1,
+   "gold turned BUY": 8
+  },
+  "os_last_holdout": {
+   "SC100": 5,
+   "Nifty100": 3,
+   "MC100": 2
+  },
+  "os_entry_cause": {
+   "an index turned SELL (from IN)": 7,
+   "gold turned SELL (from OUT-BUY)": 9
+  },
+  "os_entry_exit": {
+   "IN > OUT-SELL > IN": 1,
+   "IN > OUT-SELL > OUT-BUY": 6,
+   "OUT-BUY > OUT-SELL > IN": 5,
+   "OUT-BUY > OUT-SELL > OUT-BUY": 3
+  },
+  "os_k_at_exit_to_IN": {
+   "2": 4,
+   "0": 2
+  },
+  "os_k_path_to_IN": [
+   "1-2",
+   "0",
+   "1-2",
+   "2",
+   "0-2",
+   "0"
+  ],
+  "os_path_to_IN": [
+   {
+    "first": "2014-10-17",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 7,
+    "reached_IN": true
+   },
+   {
+    "first": "2014-12-12",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 9,
+    "reached_IN": true
+   },
+   {
+    "first": "2015-03-27",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 16,
+    "reached_IN": true
+   },
+   {
+    "first": "2015-07-10",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 1,
+    "reached_IN": true
+   },
+   {
+    "first": "2015-11-13",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 23,
+    "reached_IN": true
+   },
+   {
+    "first": "2016-11-04",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 12,
+    "reached_IN": true
+   },
+   {
+    "first": "2018-06-29",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 9,
+    "reached_IN": true
+   },
+   {
+    "first": "2018-11-22",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 17,
+    "reached_IN": true
+   },
+   {
+    "first": "2019-03-08",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 1,
+    "reached_IN": true
+   },
+   {
+    "first": "2019-05-10",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 29,
+    "reached_IN": true
+   },
+   {
+    "first": "2021-01-29",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 16,
+    "reached_IN": true
+   },
+   {
+    "first": "2021-10-29",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 40,
+    "reached_IN": true
+   },
+   {
+    "first": "2022-05-13",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 12,
+    "reached_IN": true
+   },
+   {
+    "first": "2024-11-14",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 26,
+    "reached_IN": true
+   },
+   {
+    "first": "2026-03-20",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 4,
+    "reached_IN": true
+   }
+  ],
+  "os_weeks": [
+   7,
+   6,
+   7,
+   1,
+   11,
+   11,
+   9,
+   2,
+   1,
+   4,
+   10,
+   2,
+   12,
+   11,
+   4,
+   5
+  ],
+  "ob_weeks": [
+   3,
+   8,
+   11,
+   12,
+   1,
+   11,
+   21,
+   9,
+   14,
+   25,
+   15,
+   6,
+   26,
+   18,
+   5,
+   4,
+   15,
+   33,
+   6
+  ]
+ },
+ "long": {
+  "label": "2011-11-25 -> 2026-11-20 (Master + MAUc1 rebuild)",
+  "weeks": 783,
+  "first": "2011-11-25",
+  "last": "2026-11-20",
+  "regime_weeks": {
+   "IN": 373,
+   "OUT-BUY": 273,
+   "OUT-SELL": 137
+  },
+  "n_spells": {
+   "IN": 21,
+   "OUT-BUY": 23,
+   "OUT-SELL": 19
+  },
+  "transitions": {
+   "OUT-BUY": {
+    "OUT-SELL": 10,
+    "IN": 13
+   },
+   "OUT-SELL": {
+    "IN": 8,
+    "OUT-BUY": 10
+   },
+   "IN": {
+    "OUT-BUY": 12,
+    "OUT-SELL": 9
+   }
+  },
+  "os_exit_cause": {
+   "last index turned BUY": 8,
+   "gold turned BUY": 9,
+   "gold turned BUY (an index also flipped)": 1
+  },
+  "os_last_holdout": {
+   "Nifty100": 5,
+   "MC100": 3,
+   "SC100": 6
+  },
+  "os_entry_cause": {
+   "gold turned SELL (from OUT-BUY)": 10,
+   "an index turned SELL (from IN)": 9
+  },
+  "os_entry_exit": {
+   "OUT-BUY > OUT-SELL > IN": 6,
+   "IN > OUT-SELL > OUT-BUY": 7,
+   "IN > OUT-SELL > IN": 2,
+   "OUT-BUY > OUT-SELL > OUT-BUY": 3
+  },
+  "os_k_at_exit_to_IN": {
+   "2": 5,
+   "0": 3
+  },
+  "os_k_path_to_IN": [
+   "0-2",
+   "0",
+   "1-2",
+   "0",
+   "1-2",
+   "2",
+   "0-2",
+   "0"
+  ],
+  "os_path_to_IN": [
+   {
+    "first": "2011-12-16",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 6,
+    "reached_IN": true
+   },
+   {
+    "first": "2013-02-08",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 35,
+    "reached_IN": true
+   },
+   {
+    "first": "2014-02-14",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 3,
+    "reached_IN": true
+   },
+   {
+    "first": "2014-10-17",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 7,
+    "reached_IN": true
+   },
+   {
+    "first": "2014-12-12",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 9,
+    "reached_IN": true
+   },
+   {
+    "first": "2015-03-27",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 16,
+    "reached_IN": true
+   },
+   {
+    "first": "2015-07-10",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 1,
+    "reached_IN": true
+   },
+   {
+    "first": "2015-11-13",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 23,
+    "reached_IN": true
+   },
+   {
+    "first": "2016-11-04",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 12,
+    "reached_IN": true
+   },
+   {
+    "first": "2018-06-29",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 9,
+    "reached_IN": true
+   },
+   {
+    "first": "2018-11-22",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 16,
+    "reached_IN": true
+   },
+   {
+    "first": "2019-03-08",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 1,
+    "reached_IN": true
+   },
+   {
+    "first": "2019-05-10",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 29,
+    "reached_IN": true
+   },
+   {
+    "first": "2021-01-29",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 16,
+    "reached_IN": true
+   },
+   {
+    "first": "2021-10-29",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 40,
+    "reached_IN": true
+   },
+   {
+    "first": "2022-05-13",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 12,
+    "reached_IN": true
+   },
+   {
+    "first": "2024-11-14",
+    "direct": false,
+    "path": "OUT-SELL > OUT-BUY > IN",
+    "weeks_to_IN_from_entry": 26,
+    "reached_IN": true
+   },
+   {
+    "first": "2026-03-20",
+    "direct": true,
+    "path": "OUT-SELL > IN",
+    "weeks_to_IN_from_entry": 4,
+    "reached_IN": true
+   }
+  ],
+  "os_weeks": [
+   6,
+   25,
+   3,
+   7,
+   6,
+   7,
+   1,
+   11,
+   11,
+   9,
+   2,
+   1,
+   4,
+   10,
+   2,
+   12,
+   11,
+   4,
+   5
+  ],
+  "ob_weeks": [
+   3,
+   9,
+   9,
+   10,
+   3,
+   8,
+   11,
+   12,
+   1,
+   11,
+   21,
+   9,
+   13,
+   25,
+   15,
+   6,
+   26,
+   18,
+   5,
+   4,
+   15,
+   33,
+   6
+  ]
+ },
+ "drawdown_by_regime_mean": {
+  "IN": {
+   "sessions": 1404.0,
+   "log_return": 1.6013,
+   "underwater_share": 0.8584,
+   "new_low_share": 0.4284,
+   "created_dd": 5.6722,
+   "repaired_dd": 5.7287,
+   "felt_share": 0.2794,
+   "avg_depth": -0.0827,
+   "underwater_and_rising": 0.43
+  },
+  "OUT-BUY": {
+   "sessions": 1126.75,
+   "log_return": -0.0447,
+   "underwater_share": 0.9612,
+   "new_low_share": 0.4861,
+   "created_dd": 6.0715,
+   "repaired_dd": 5.6494,
+   "felt_share": 0.6094,
+   "avg_depth": -0.1668,
+   "underwater_and_rising": 0.4739
+  },
+  "OUT-SELL": {
+   "sessions": 483.0,
+   "log_return": 0.7252,
+   "underwater_share": 0.9048,
+   "new_low_share": 0.4167,
+   "created_dd": 2.2875,
+   "repaired_dd": 2.6224,
+   "felt_share": 0.1112,
+   "avg_depth": -0.1027,
+   "underwater_and_rising": 0.4881
+  }
+ },
+ "spells_mean": [
+  {
+   "spell": 1,
+   "first_decision": "2014-10-17",
+   "start": "2014-10-20",
+   "end": "2014-12-08",
+   "next_ret": -0.0197,
+   "next_sessions": 5.0,
+   "sessions": 32.0,
+   "ret": 0.139,
+   "fall_sessions": 0.0,
+   "fall": 0.0,
+   "recovery_sessions": 32.0,
+   "recovery": 0.139,
+   "dd_at_entry": -0.0689,
+   "dd_at_exit": -0.0233,
+   "deepest_dd_in_spell": -0.0753,
+   "eq3_ret": 0.0931,
+   "eq3_fall": 0.0,
+   "eq3_recovery": 0.0931,
+   "eq3_fall_sessions": 0.0,
+   "prev": "IN",
+   "next": "IN",
+   "weeks": 7,
+   "k_path": "1-2",
+   "entry_cause": "an index turned SELL (from IN)",
+   "exit_cause": "last index turned BUY",
+   "exit_index": "Smallcap 100",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.0934,
+   "entry_sells": "Nifty 100, Smallcap 100"
+  },
+  {
+   "spell": 2,
+   "first_decision": "2014-12-12",
+   "start": "2014-12-15",
+   "end": "2015-01-27",
+   "next_ret": 0.0177,
+   "next_sessions": 14.0,
+   "sessions": 29.0,
+   "ret": 0.0756,
+   "fall_sessions": 1.75,
+   "fall": -0.0495,
+   "recovery_sessions": 27.25,
+   "recovery": 0.1319,
+   "dd_at_entry": -0.0426,
+   "dd_at_exit": -0.0093,
+   "deepest_dd_in_spell": -0.0898,
+   "eq3_ret": 0.0815,
+   "eq3_fall": -0.0348,
+   "eq3_recovery": 0.1204,
+   "eq3_fall_sessions": 2.0,
+   "prev": "IN",
+   "next": "OUT-BUY",
+   "weeks": 6,
+   "k_path": "2-1",
+   "entry_cause": "an index turned SELL (from IN)",
+   "exit_cause": "gold turned BUY (an index also flipped)",
+   "exit_index": "Nifty 100",
+   "entry_binding_idx": "Nifty 100",
+   "entry_binding_gap": -0.0532,
+   "entry_sells": "Nifty 100"
+  },
+  {
+   "spell": 3,
+   "first_decision": "2015-03-27",
+   "start": "2015-03-30",
+   "end": "2015-05-18",
+   "next_ret": 0.0915,
+   "next_sessions": 40.0,
+   "sessions": 31.0,
+   "ret": 0.0316,
+   "fall_sessions": 16.25,
+   "fall": -0.0354,
+   "recovery_sessions": 14.75,
+   "recovery": 0.0692,
+   "dd_at_entry": -0.0347,
+   "dd_at_exit": -0.0524,
+   "deepest_dd_in_spell": -0.1116,
+   "eq3_ret": -0.0049,
+   "eq3_fall": -0.0498,
+   "eq3_recovery": 0.0473,
+   "eq3_fall_sessions": 24.0,
+   "prev": "IN",
+   "next": "OUT-BUY",
+   "weeks": 7,
+   "k_path": "2-0",
+   "entry_cause": "an index turned SELL (from IN)",
+   "exit_cause": "gold turned BUY",
+   "exit_index": "",
+   "entry_binding_idx": "Nifty 100",
+   "entry_binding_gap": -0.0732,
+   "entry_sells": "Nifty 100"
+  },
+  {
+   "spell": 4,
+   "first_decision": "2015-07-10",
+   "start": "2015-07-13",
+   "end": "2015-07-20",
+   "next_ret": -0.0148,
+   "next_sessions": 30.0,
+   "sessions": 5.0,
+   "ret": 0.0522,
+   "fall_sessions": 0.0,
+   "fall": 0.0,
+   "recovery_sessions": 5.0,
+   "recovery": 0.0522,
+   "dd_at_entry": -0.0179,
+   "dd_at_exit": -0.002,
+   "deepest_dd_in_spell": -0.0179,
+   "eq3_ret": 0.0224,
+   "eq3_fall": 0.0,
+   "eq3_recovery": 0.0224,
+   "eq3_fall_sessions": 0.0,
+   "prev": "OUT-BUY",
+   "next": "IN",
+   "weeks": 1,
+   "k_path": "0",
+   "entry_cause": "gold turned SELL (from OUT-BUY)",
+   "exit_cause": "last index turned BUY",
+   "exit_index": "Nifty 100, Midcap 100, Smallcap 100",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.0322,
+   "entry_sells": "Nifty 100, Midcap 100, Smallcap 100"
+  },
+  {
+   "spell": 5,
+   "first_decision": "2015-11-13",
+   "start": "2015-11-16",
+   "end": "2016-02-01",
+   "next_ret": 0.0034,
+   "next_sessions": 54.0,
+   "sessions": 52.0,
+   "ret": 0.0149,
+   "fall_sessions": 44.0,
+   "fall": -0.0633,
+   "recovery_sessions": 8.0,
+   "recovery": 0.0836,
+   "dd_at_entry": -0.0409,
+   "dd_at_exit": -0.0742,
+   "deepest_dd_in_spell": -0.1453,
+   "eq3_ret": -0.0362,
+   "eq3_fall": -0.0794,
+   "eq3_recovery": 0.0469,
+   "eq3_fall_sessions": 46.0,
+   "prev": "OUT-BUY",
+   "next": "OUT-BUY",
+   "weeks": 11,
+   "k_path": "0-1-0",
+   "entry_cause": "gold turned SELL (from OUT-BUY)",
+   "exit_cause": "gold turned BUY",
+   "exit_index": "",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.0609,
+   "entry_sells": "Nifty 100, Midcap 100, Smallcap 100"
+  },
+  {
+   "spell": 6,
+   "first_decision": "2016-11-04",
+   "start": "2016-11-07",
+   "end": "2017-01-23",
+   "next_ret": 0.0078,
+   "next_sessions": 4.0,
+   "sessions": 54.0,
+   "ret": -0.022,
+   "fall_sessions": 9.0,
+   "fall": -0.1351,
+   "recovery_sessions": 45.0,
+   "recovery": 0.133,
+   "dd_at_entry": -0.0461,
+   "dd_at_exit": -0.0669,
+   "deepest_dd_in_spell": -0.1749,
+   "eq3_ret": -0.0017,
+   "eq3_fall": -0.0949,
+   "eq3_recovery": 0.1029,
+   "eq3_fall_sessions": 34.0,
+   "prev": "IN",
+   "next": "OUT-BUY",
+   "weeks": 11,
+   "k_path": "2-0-1",
+   "entry_cause": "an index turned SELL (from IN)",
+   "exit_cause": "gold turned BUY",
+   "exit_index": "",
+   "entry_binding_idx": "Nifty 100",
+   "entry_binding_gap": -0.0663,
+   "entry_sells": "Nifty 100"
+  },
+  {
+   "spell": 7,
+   "first_decision": "2018-06-29",
+   "start": "2018-07-02",
+   "end": "2018-09-03",
+   "next_ret": -0.064,
+   "next_sessions": 13.0,
+   "sessions": 43.0,
+   "ret": 0.0981,
+   "fall_sessions": 5.75,
+   "fall": -0.0029,
+   "recovery_sessions": 37.25,
+   "recovery": 0.1011,
+   "dd_at_entry": -0.2116,
+   "dd_at_exit": -0.1481,
+   "deepest_dd_in_spell": -0.2135,
+   "eq3_ret": 0.0876,
+   "eq3_fall": -0.0051,
+   "eq3_recovery": 0.0931,
+   "eq3_fall_sessions": 10.0,
+   "prev": "OUT-BUY",
+   "next": "IN",
+   "weeks": 9,
+   "k_path": "1-2",
+   "entry_cause": "gold turned SELL (from OUT-BUY)",
+   "exit_cause": "last index turned BUY",
+   "exit_index": "Smallcap 100",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.0983,
+   "entry_sells": "Midcap 100, Smallcap 100"
+  },
+  {
+   "spell": 8,
+   "first_decision": "2018-11-22",
+   "start": "2018-11-26",
+   "end": "2018-12-10",
+   "next_ret": -0.0013,
+   "next_sessions": 62.75,
+   "sessions": 10.0,
+   "ret": -0.0307,
+   "fall_sessions": 10.0,
+   "fall": -0.0307,
+   "recovery_sessions": 0.0,
+   "recovery": 0.0,
+   "dd_at_entry": -0.2621,
+   "dd_at_exit": -0.2849,
+   "deepest_dd_in_spell": -0.2849,
+   "eq3_ret": -0.0327,
+   "eq3_fall": -0.0327,
+   "eq3_recovery": 0.0,
+   "eq3_fall_sessions": 10.0,
+   "prev": "OUT-BUY",
+   "next": "OUT-BUY",
+   "weeks": 2,
+   "k_path": "0",
+   "entry_cause": "gold turned SELL (from OUT-BUY)",
+   "exit_cause": "gold turned BUY",
+   "exit_index": "",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.0682,
+   "entry_sells": "Nifty 100, Midcap 100, Smallcap 100"
+  },
+  {
+   "spell": 9,
+   "first_decision": "2019-03-08",
+   "start": "2019-03-11",
+   "end": "2019-03-18",
+   "next_ret": -0.0485,
+   "next_sessions": 35.0,
+   "sessions": 5.0,
+   "ret": -0.0106,
+   "fall_sessions": 4.0,
+   "fall": -0.0113,
+   "recovery_sessions": 1.0,
+   "recovery": 0.0007,
+   "dd_at_entry": -0.2875,
+   "dd_at_exit": -0.2956,
+   "deepest_dd_in_spell": -0.2961,
+   "eq3_ret": 0.0109,
+   "eq3_fall": 0.0,
+   "eq3_recovery": 0.0109,
+   "eq3_fall_sessions": 0.0,
+   "prev": "OUT-BUY",
+   "next": "IN",
+   "weeks": 1,
+   "k_path": "2",
+   "entry_cause": "gold turned SELL (from OUT-BUY)",
+   "exit_cause": "last index turned BUY",
+   "exit_index": "Nifty 100",
+   "entry_binding_idx": "Nifty 100",
+   "entry_binding_gap": -0.0095,
+   "entry_sells": "Nifty 100"
+  },
+  {
+   "spell": 10,
+   "first_decision": "2019-05-10",
+   "start": "2019-05-13",
+   "end": "2019-06-10",
+   "next_ret": -0.0814,
+   "next_sessions": 116.0,
+   "sessions": 19.0,
+   "ret": 0.0721,
+   "fall_sessions": 0.5,
+   "fall": -0.0014,
+   "recovery_sessions": 18.5,
+   "recovery": 0.0735,
+   "dd_at_entry": -0.3296,
+   "dd_at_exit": -0.2835,
+   "deepest_dd_in_spell": -0.3307,
+   "eq3_ret": 0.0615,
+   "eq3_fall": -0.0022,
+   "eq3_recovery": 0.0639,
+   "eq3_fall_sessions": 2.0,
+   "prev": "IN",
+   "next": "OUT-BUY",
+   "weeks": 4,
+   "k_path": "0-1-2",
+   "entry_cause": "an index turned SELL (from IN)",
+   "exit_cause": "gold turned BUY",
+   "exit_index": "",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.0658,
+   "entry_sells": "Nifty 100, Midcap 100, Smallcap 100"
+  },
+  {
+   "spell": 11,
+   "first_decision": "2021-01-29",
+   "start": "2021-02-01",
+   "end": "2021-04-12",
+   "next_ret": 0.1477,
+   "next_sessions": 27.0,
+   "sessions": 47.0,
+   "ret": 0.1413,
+   "fall_sessions": 0.0,
+   "fall": 0.0,
+   "recovery_sessions": 47.0,
+   "recovery": 0.1413,
+   "dd_at_entry": -0.0855,
+   "dd_at_exit": -0.0493,
+   "deepest_dd_in_spell": -0.0895,
+   "eq3_ret": 0.0597,
+   "eq3_fall": 0.0,
+   "eq3_recovery": 0.0597,
+   "eq3_fall_sessions": 0.0,
+   "prev": "IN",
+   "next": "OUT-BUY",
+   "weeks": 10,
+   "k_path": "2",
+   "entry_cause": "an index turned SELL (from IN)",
+   "exit_cause": "gold turned BUY",
+   "exit_index": "",
+   "entry_binding_idx": "Nifty 100",
+   "entry_binding_gap": -0.1028,
+   "entry_sells": "Nifty 100"
+  },
+  {
+   "spell": 12,
+   "first_decision": "2021-10-29",
+   "start": "2021-11-01",
+   "end": "2021-11-15",
+   "next_ret": -0.1372,
+   "next_sessions": 123.0,
+   "sessions": 8.0,
+   "ret": 0.0271,
+   "fall_sessions": 0.0,
+   "fall": 0.0,
+   "recovery_sessions": 8.0,
+   "recovery": 0.0271,
+   "dd_at_entry": -0.0653,
+   "dd_at_exit": -0.0401,
+   "deepest_dd_in_spell": -0.0653,
+   "eq3_ret": 0.0246,
+   "eq3_fall": 0.0,
+   "eq3_recovery": 0.0246,
+   "eq3_fall_sessions": 0.0,
+   "prev": "IN",
+   "next": "OUT-BUY",
+   "weeks": 2,
+   "k_path": "2",
+   "entry_cause": "an index turned SELL (from IN)",
+   "exit_cause": "gold turned BUY",
+   "exit_index": "",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.1003,
+   "entry_sells": "Smallcap 100"
+  },
+  {
+   "spell": 13,
+   "first_decision": "2022-05-13",
+   "start": "2022-05-16",
+   "end": "2022-08-08",
+   "next_ret": -0.01,
+   "next_sessions": 93.0,
+   "sessions": 60.0,
+   "ret": 0.0171,
+   "fall_sessions": 25.0,
+   "fall": -0.1013,
+   "recovery_sessions": 35.0,
+   "recovery": 0.1324,
+   "dd_at_entry": -0.1878,
+   "dd_at_exit": -0.1742,
+   "deepest_dd_in_spell": -0.2704,
+   "eq3_ret": 0.0881,
+   "eq3_fall": -0.0727,
+   "eq3_recovery": 0.1734,
+   "eq3_fall_sessions": 25.0,
+   "prev": "OUT-BUY",
+   "next": "IN",
+   "weeks": 12,
+   "k_path": "0-2",
+   "entry_cause": "gold turned SELL (from OUT-BUY)",
+   "exit_cause": "last index turned BUY",
+   "exit_index": "Smallcap 100",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.153,
+   "entry_sells": "Nifty 100, Midcap 100, Smallcap 100"
+  },
+  {
+   "spell": 14,
+   "first_decision": "2024-11-14",
+   "start": "2024-11-18",
+   "end": "2025-02-03",
+   "next_ret": 0.0239,
+   "next_sessions": 68.0,
+   "sessions": 54.0,
+   "ret": -0.0429,
+   "fall_sessions": 49.0,
+   "fall": -0.082,
+   "recovery_sessions": 5.0,
+   "recovery": 0.0427,
+   "dd_at_entry": -0.11,
+   "dd_at_exit": -0.1714,
+   "deepest_dd_in_spell": -0.2049,
+   "eq3_ret": -0.0286,
+   "eq3_fall": -0.0555,
+   "eq3_recovery": 0.0285,
+   "eq3_fall_sessions": 49.0,
+   "prev": "OUT-BUY",
+   "next": "OUT-BUY",
+   "weeks": 11,
+   "k_path": "0-1-2-0",
+   "entry_cause": "gold turned SELL (from OUT-BUY)",
+   "exit_cause": "gold turned BUY",
+   "exit_index": "",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.1121,
+   "entry_sells": "Nifty 100, Midcap 100, Smallcap 100"
+  },
+  {
+   "spell": 15,
+   "first_decision": "2026-03-20",
+   "start": "2026-03-23",
+   "end": "2026-04-20",
+   "next_ret": 0.1649,
+   "next_sessions": 102.0,
+   "sessions": 16.0,
+   "ret": 0.1355,
+   "fall_sessions": 2.0,
+   "fall": -0.0012,
+   "recovery_sessions": 14.0,
+   "recovery": 0.1369,
+   "dd_at_entry": -0.2222,
+   "dd_at_exit": -0.117,
+   "deepest_dd_in_spell": -0.2232,
+   "eq3_ret": 0.1283,
+   "eq3_fall": -0.0013,
+   "eq3_recovery": 0.1298,
+   "eq3_fall_sessions": 4.0,
+   "prev": "OUT-BUY",
+   "next": "IN",
+   "weeks": 4,
+   "k_path": "0",
+   "entry_cause": "gold turned SELL (from OUT-BUY)",
+   "exit_cause": "last index turned BUY",
+   "exit_index": "Nifty 100, Midcap 100, Smallcap 100",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.0891,
+   "entry_sells": "Nifty 100, Midcap 100, Smallcap 100"
+  },
+  {
+   "spell": 16,
+   "first_decision": "2026-10-23",
+   "start": "2026-10-26",
+   "end": "2026-11-20",
+   "next_ret": NaN,
+   "next_sessions": 0.0,
+   "sessions": 18.0,
+   "ret": 0.0747,
+   "fall_sessions": 0.0,
+   "fall": 0.0,
+   "recovery_sessions": 18.0,
+   "recovery": 0.0747,
+   "dd_at_entry": -0.0969,
+   "dd_at_exit": -0.0302,
+   "deepest_dd_in_spell": -0.0969,
+   "eq3_ret": 0.1025,
+   "eq3_fall": 0.0,
+   "eq3_recovery": 0.1025,
+   "eq3_fall_sessions": 0.0,
+   "prev": "OUT-BUY",
+   "next": NaN,
+   "weeks": 5,
+   "k_path": "0-1-2",
+   "entry_cause": "gold turned SELL (from OUT-BUY)",
+   "exit_cause": NaN,
+   "exit_index": "",
+   "entry_binding_idx": "Smallcap 100",
+   "entry_binding_gap": -0.1229,
+   "entry_sells": "Nifty 100, Midcap 100, Smallcap 100"
+  }
+ ],
+ "spell_types": [
+  {
+   "type": "fell further inside the spell",
+   "spells": 8,
+   "weeks": 61,
+   "mean_ret": 0.0041,
+   "mean_dd_at_entry": -0.1264,
+   "mean_fall": -0.0636,
+   "mean_recovery": 0.0742,
+   "to_IN": 2,
+   "from_IN": 3
+  },
+  {
+   "type": "trough at entry (pure recovery)",
+   "spells": 8,
+   "weeks": 42,
+   "mean_ret": 0.0925,
+   "mean_dd_at_entry": -0.1372,
+   "mean_fall": -0.0007,
+   "mean_recovery": 0.0932,
+   "to_IN": 4,
+   "from_IN": 4
+  }
+ ],
+ "after_exit": [
+  {
+   "next": "IN",
+   "spells": 6,
+   "os_ret": 0.0719,
+   "next_ret": 0.0013,
+   "next_sessions": 46.3333
+  },
+  {
+   "next": "OUT-BUY",
+   "spells": 9,
+   "os_ret": 0.0297,
+   "next_ret": 0.008,
+   "next_sessions": 56.5278
+  }
+ ],
+ "trough_split_by_book": {
+  "SCMO_0003": {
+   "ret": 1.097,
+   "fall": -0.4555,
+   "rec": 2.8515,
+   "fall_sess": 158,
+   "rec_sess": 325,
+   "n": 16
+  },
+  "SCMO_0007": {
+   "ret": 1.051,
+   "fall": -0.3518,
+   "rec": 2.1642,
+   "fall_sess": 168,
+   "rec_sess": 315,
+   "n": 16
+  },
+  "SCMO_0010": {
+   "ret": 0.9913,
+   "fall": -0.4276,
+   "rec": 2.4786,
+   "fall_sess": 179,
+   "rec_sess": 304,
+   "n": 16
+  },
+  "SCMO_0029": {
+   "ret": 1.124,
+   "fall": -0.431,
+   "rec": 2.7332,
+   "fall_sess": 164,
+   "rec_sess": 319,
+   "n": 16
+  }
+ },
+ "buckets": {
+  "k": [
+   {
+    "b": "0",
+    "log_ret": 0.6446,
+    "weeks": 45.0,
+    "hit": 0.7167,
+    "per_week_pct": 1.4428,
+    "share_of_os_logret": 0.8888
+   },
+   {
+    "b": "1",
+    "log_ret": 0.0752,
+    "weeks": 21.0,
+    "hit": 0.619,
+    "per_week_pct": 0.3588,
+    "share_of_os_logret": 0.1037
+   },
+   {
+    "b": "2",
+    "log_ret": 0.0054,
+    "weeks": 36.0,
+    "hit": 0.5278,
+    "per_week_pct": 0.015,
+    "share_of_os_logret": 0.0075
+   }
+  ],
+  "binding_gap": [
+   {
+    "b": "more than 10% below band",
+    "log_ret": 0.2928,
+    "weeks": 20.0,
+    "hit": 0.725,
+    "per_week_pct": 1.4747,
+    "share_of_os_logret": 0.4037
+   },
+   {
+    "b": "5-10% below",
+    "log_ret": 0.3455,
+    "weeks": 36.0,
+    "hit": 0.6875,
+    "per_week_pct": 0.9642,
+    "share_of_os_logret": 0.4764
+   },
+   {
+    "b": "2-5% below",
+    "log_ret": 0.0875,
+    "weeks": 25.0,
+    "hit": 0.61,
+    "per_week_pct": 0.3505,
+    "share_of_os_logret": 0.1206
+   },
+   {
+    "b": "within 2%",
+    "log_ret": -0.0005,
+    "weeks": 21.0,
+    "hit": 0.4643,
+    "per_week_pct": -0.0024,
+    "share_of_os_logret": -0.0007
+   }
+  ],
+  "wk_to_exit": [
+   {
+    "b": "2nd last",
+    "log_ret": 0.1024,
+    "weeks": 14.0,
+    "hit": 0.7143,
+    "per_week_pct": 0.7344,
+    "share_of_os_logret": 0.1413
+   },
+   {
+    "b": "3rd-4th last",
+    "log_ret": 0.1799,
+    "weeks": 24.0,
+    "hit": 0.6771,
+    "per_week_pct": 0.7522,
+    "share_of_os_logret": 0.248
+   },
+   {
+    "b": "5th-8th last",
+    "log_ret": 0.1555,
+    "weeks": 33.0,
+    "hit": 0.5682,
+    "per_week_pct": 0.4724,
+    "share_of_os_logret": 0.2144
+   },
+   {
+    "b": "earlier",
+    "log_ret": 0.1991,
+    "weeks": 16.0,
+    "hit": 0.6875,
+    "per_week_pct": 1.2522,
+    "share_of_os_logret": 0.2745
+   },
+   {
+    "b": "last week",
+    "log_ret": 0.0883,
+    "weeks": 15.0,
+    "hit": 0.55,
+    "per_week_pct": 0.5904,
+    "share_of_os_logret": 0.1217
+   }
+  ],
+  "wk_in_spell": [
+   {
+    "b": "1st week",
+    "log_ret": 0.2919,
+    "weeks": 16.0,
+    "hit": 0.8438,
+    "per_week_pct": 1.8412,
+    "share_of_os_logret": 0.4025
+   },
+   {
+    "b": "2nd",
+    "log_ret": 0.2011,
+    "weeks": 14.0,
+    "hit": 0.6071,
+    "per_week_pct": 1.4468,
+    "share_of_os_logret": 0.2773
+   },
+   {
+    "b": "3rd-4th",
+    "log_ret": 0.1702,
+    "weeks": 24.0,
+    "hit": 0.5417,
+    "per_week_pct": 0.7119,
+    "share_of_os_logret": 0.2347
+   },
+   {
+    "b": "5th-8th",
+    "log_ret": 0.0317,
+    "weeks": 32.0,
+    "hit": 0.5703,
+    "per_week_pct": 0.0991,
+    "share_of_os_logret": 0.0437
+   },
+   {
+    "b": "9th+",
+    "log_ret": 0.0303,
+    "weeks": 16.0,
+    "hit": 0.6875,
+    "per_week_pct": 0.1894,
+    "share_of_os_logret": 0.0418
+   }
+  ],
+  "exit_to": [
+   {
+    "b": "IN",
+    "log_ret": 0.4059,
+    "weeks": 34.0,
+    "hit": 0.6912,
+    "per_week_pct": 1.2009,
+    "share_of_os_logret": 0.5597
+   },
+   {
+    "b": "OUT-BUY",
+    "log_ret": 0.2474,
+    "weeks": 64.0,
+    "hit": 0.5898,
+    "per_week_pct": 0.3873,
+    "share_of_os_logret": 0.3411
+   },
+   {
+    "b": "open",
+    "log_ret": 0.072,
+    "weeks": 4.0,
+    "hit": 0.75,
+    "per_week_pct": 1.8151,
+    "share_of_os_logret": 0.0992
+   }
+  ],
+  "entry_from": [
+   {
+    "b": "IN",
+    "log_ret": 0.4376,
+    "weeks": 47.0,
+    "hit": 0.6489,
+    "per_week_pct": 0.9355,
+    "share_of_os_logret": 0.6034
+   },
+   {
+    "b": "OUT-BUY",
+    "log_ret": 0.2876,
+    "weeks": 55.0,
+    "hit": 0.6136,
+    "per_week_pct": 0.5243,
+    "share_of_os_logret": 0.3966
+   }
+  ],
+  "binding_idx": [
+   {
+    "b": "MC100",
+    "log_ret": 0.2565,
+    "weeks": 8.0,
+    "hit": 0.9688,
+    "per_week_pct": 3.2583,
+    "share_of_os_logret": 0.3537
+   },
+   {
+    "b": "Nifty100",
+    "log_ret": -0.1851,
+    "weeks": 32.0,
+    "hit": 0.4531,
+    "per_week_pct": -0.5768,
+    "share_of_os_logret": -0.2552
+   },
+   {
+    "b": "SC100",
+    "log_ret": 0.6538,
+    "weeks": 62.0,
+    "hit": 0.6774,
+    "per_week_pct": 1.0601,
+    "share_of_os_logret": 0.9015
+   }
+  ],
+  "gap_moving": [
+   {
+    "b": "1st week of spell",
+    "log_ret": 0.2919,
+    "weeks": 16.0,
+    "hit": 0.8438,
+    "per_week_pct": 1.8412,
+    "share_of_os_logret": 0.4025
+   },
+   {
+    "b": "laggard fell further last week",
+    "log_ret": 0.3484,
+    "weeks": 33.0,
+    "hit": 0.7045,
+    "per_week_pct": 1.0613,
+    "share_of_os_logret": 0.4804
+   },
+   {
+    "b": "laggard rose toward band last week",
+    "log_ret": 0.0849,
+    "weeks": 53.0,
+    "hit": 0.5189,
+    "per_week_pct": 0.1604,
+    "share_of_os_logret": 0.1171
+   }
+  ],
+  "k_W1": [
+   {
+    "b": "0",
+    "log_ret": 0.2873,
+    "weeks": 21.0,
+    "hit": 0.6667,
+    "per_week_pct": 1.3777,
+    "share_of_os_logret": 0.8513
+   },
+   {
+    "b": "1",
+    "log_ret": 0.0796,
+    "weeks": 18.0,
+    "hit": 0.6528,
+    "per_week_pct": 0.4435,
+    "share_of_os_logret": 0.236
+   },
+   {
+    "b": "2",
+    "log_ret": -0.0295,
+    "weeks": 15.0,
+    "hit": 0.6167,
+    "per_week_pct": -0.1962,
+    "share_of_os_logret": -0.0873
+   }
+  ],
+  "wk_in_spell_W1": [
+   {
+    "b": "week 5+",
+    "log_ret": 0.1786,
+    "weeks": 27.0,
+    "hit": 0.6852,
+    "per_week_pct": 0.6638,
+    "share_of_os_logret": 0.5293
+   },
+   {
+    "b": "weeks 1-2",
+    "log_ret": 0.0841,
+    "weeks": 15.0,
+    "hit": 0.6667,
+    "per_week_pct": 0.5622,
+    "share_of_os_logret": 0.2491
+   },
+   {
+    "b": "weeks 3-4",
+    "log_ret": 0.0748,
+    "weeks": 12.0,
+    "hit": 0.5417,
+    "per_week_pct": 0.6252,
+    "share_of_os_logret": 0.2216
+   }
+  ],
+  "binding_gap_W1": [
+   {
+    "b": "more than 5% below band",
+    "log_ret": 0.2455,
+    "weeks": 29.0,
+    "hit": 0.6724,
+    "per_week_pct": 0.8501,
+    "share_of_os_logret": 0.7273
+   },
+   {
+    "b": "2-5% below",
+    "log_ret": 0.0612,
+    "weeks": 16.0,
+    "hit": 0.6094,
+    "per_week_pct": 0.3833,
+    "share_of_os_logret": 0.1814
+   },
+   {
+    "b": "within 2%",
+    "log_ret": 0.0308,
+    "weeks": 9.0,
+    "hit": 0.6389,
+    "per_week_pct": 0.3431,
+    "share_of_os_logret": 0.0913
+   }
+  ],
+  "k_W2": [
+   {
+    "b": "0",
+    "log_ret": 0.3573,
+    "weeks": 24.0,
+    "hit": 0.7604,
+    "per_week_pct": 1.4998,
+    "share_of_os_logret": 0.9215
+   },
+   {
+    "b": "1",
+    "log_ret": -0.0044,
+    "weeks": 3.0,
+    "hit": 0.4167,
+    "per_week_pct": -0.1479,
+    "share_of_os_logret": -0.0115
+   },
+   {
+    "b": "2",
+    "log_ret": 0.0349,
+    "weeks": 21.0,
+    "hit": 0.4643,
+    "per_week_pct": 0.1662,
+    "share_of_os_logret": 0.0899
+   }
+  ],
+  "wk_in_spell_W2": [
+   {
+    "b": "week 5+",
+    "log_ret": -0.1167,
+    "weeks": 21.0,
+    "hit": 0.5119,
+    "per_week_pct": -0.554,
+    "share_of_os_logret": -0.3009
+   },
+   {
+    "b": "weeks 1-2",
+    "log_ret": 0.4089,
+    "weeks": 15.0,
+    "hit": 0.8,
+    "per_week_pct": 2.7637,
+    "share_of_os_logret": 1.0547
+   },
+   {
+    "b": "weeks 3-4",
+    "log_ret": 0.0955,
+    "weeks": 12.0,
+    "hit": 0.5417,
+    "per_week_pct": 0.7986,
+    "share_of_os_logret": 0.2462
+   }
+  ],
+  "binding_gap_W2": [
+   {
+    "b": "more than 5% below band",
+    "log_ret": 0.3928,
+    "weeks": 27.0,
+    "hit": 0.7315,
+    "per_week_pct": 1.4654,
+    "share_of_os_logret": 1.0131
+   },
+   {
+    "b": "2-5% below",
+    "log_ret": 0.0263,
+    "weeks": 9.0,
+    "hit": 0.6111,
+    "per_week_pct": 0.2922,
+    "share_of_os_logret": 0.0677
+   },
+   {
+    "b": "within 2%",
+    "log_ret": -0.0313,
+    "weeks": 12.0,
+    "hit": 0.3333,
+    "per_week_pct": -0.2607,
+    "share_of_os_logret": -0.0808
+   }
+  ]
+ }
+}

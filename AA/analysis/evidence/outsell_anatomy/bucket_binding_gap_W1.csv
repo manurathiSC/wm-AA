@@ -1,0 +1,4 @@
+b,log_ret,weeks,hit,per_week_pct,share_of_os_logret
+more than 5% below band,0.2455,29.0,0.6724,0.8501,0.7273
+2-5% below,0.0612,16.0,0.6094,0.3833,0.1814
+within 2%,0.0308,9.0,0.6389,0.3431,0.0913

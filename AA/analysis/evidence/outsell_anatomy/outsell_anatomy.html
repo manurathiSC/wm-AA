@@ -1,0 +1,306 @@
+<title>OUT-SELL Anatomy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~760px) for prose, charts and tables may run to 1000px; research-note register, no hero. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --fg: #1a1f2b; --muted: #5b6473; --rule: #dde1e8; --soft: #eef0f4;
+  --accent: #1f5fa8;
+  --in: #0b8a5f; --ob: #c99000; --os: #6a4ce2;
+  --rise: #257de0; --fall: #e0484a; --entry: #8a93a3;
+  --w1: #257de0; --w2: #f47230;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --panel: #1a1e26; --fg: #e8ebf0; --muted: #9aa3b2; --rule: #2c323d; --soft: #222833;
+  --accent: #6aa6ee; --in: #2fbf8a; --ob: #e0a823; --os: #9887ef;
+  --rise: #338ced; --fall: #eb6263; --entry: #7b8494; --w1: #338ced; --w2: #e76624; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --panel: #1a1e26; --fg: #e8ebf0; --muted: #9aa3b2; --rule: #2c323d; --soft: #222833;
+  --accent: #6aa6ee; --in: #2fbf8a; --ob: #e0a823; --os: #9887ef;
+  --rise: #338ced; --fall: #eb6263; --entry: #7b8494; --w1: #338ced; --w2: #e76624; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1000px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.prose { max-width: 760px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 21px; margin: 44px 0 6px; text-wrap: balance; }
+h3 { font-size: 16px; margin: 22px 0 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+p { margin: 8px 0; }
+.mono, td.n, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.answer { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
+.answer ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+.verdict { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--rule); margin-right: 6px; vertical-align: 1px; }
+.v-yes { color: var(--in); border-color: var(--in); } .v-part { color: var(--ob); border-color: var(--ob); } .v-no { color: var(--fall); border-color: var(--fall); }
+.tablebox { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; font-size: 13.5px; min-width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; white-space: nowrap; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td.mono, td.nw { white-space: nowrap; }
+tr.hl td { background: var(--soft); }
+.pill { display: inline-block; padding: 0 7px; border-radius: 9px; font-size: 12px; font-family: var(--font-mono); color: #fff; }
+.p-IN { background: var(--in); } .p-OUT-BUY { background: var(--ob); color: #1a1f2b; } .p-OUT-SELL { background: var(--os); } .p-open { background: var(--entry); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.card .big { font-family: var(--font-mono); font-size: 26px; font-weight: 500; line-height: 1.1; }
+.card .lbl { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.chart { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 12px 8px; margin: 12px 0; overflow-x: auto; position: relative; }
+.chart svg { display: block; }
+.chart text { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.chart .t-strong { fill: var(--fg); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin: 2px 4px 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.note { color: var(--muted); font-size: 13px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.grid3 .chart { margin: 0; }
+.panel-title { font-size: 13.5px; font-weight: 600; margin: 0 4px 6px; color: var(--fg); }
+#tip { position: fixed; pointer-events: none; background: var(--panel); color: var(--fg); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 7px 9px; font-size: 12.5px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,0,0,.14); z-index: 20; max-width: 300px; }
+.hit { cursor: default; }
+.hit:hover + .mark, .mark.hot { opacity: .8; }
+dl.terms { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 10px 0; font-size: 14px; }
+dl.terms dt { font-weight: 600; white-space: nowrap; } dl.terms dd { margin: 0; color: var(--fg); min-width: 0; }
+@media (max-width: 560px) { dl.terms { grid-template-columns: 1fr; } dl.terms dd { margin-bottom: 8px; } h1 { font-size: 25px; } }
+.foot { margin-top: 40px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">AA · three-index switch · ad-hoc, descriptive · 2014-09-01 → 2026-11-20</div>
+  <h1>OUT-SELL Anatomy</h1>
+  <p class="sub prose">How OUT-SELL spells start and end, where inside them the parent loses and where it earns, and how that squares the
+    <em>parent OUT decision</em> page (the parent does well in OUT-SELL) with the T16 inference page (OUT-SELL brings drawdown).</p>
+
+  <div class="answer prose" id="answer"></div>
+
+  <h2>Terms</h2>
+  <dl class="terms prose">
+    <dt>IN</dt><dd>Nifty 100, Midcap 100 and Smallcap 100 weekly supertrend signals are all BUY. The book holds the parent.</dd>
+    <dt>OUT-BUY</dt><dd>At least one index is SELL and the weekly MCX gold (MAUc1) signal is BUY.</dd>
+    <dt>OUT-SELL</dt><dd>At least one index is SELL and the gold signal is SELL.</dd>
+    <dt>Spell</dt><dd>An unbroken run of weeks in one regime. An OUT-SELL spell ends either because the last SELL index turns BUY (→ IN) or because gold turns BUY (→ OUT-BUY).</dd>
+    <dt>k</dt><dd>How many of the three indices are BUY in an OUT week: 0, 1 or 2.</dd>
+    <dt>Laggard, gap to band</dt><dd>An index on SELL turns BUY when its weekly close rises above its supertrend line (the upper band). Gap = close ÷ band − 1. The <em>laggard</em> is the SELL index with the largest gap, the one furthest from turning BUY.</dd>
+    <dt>Parent</dt><dd>The four parents SCMO_0003, 0007, 0010, 0029, held throughout (no switch), averaged. 2014-18 is the rebuilt parent, 2019-26 the published NAV. Windows W1 = 2014-09-01 → 2019-01-02, W2 = 2019-01-02 → 2026-11-20.</dd>
+    <dt>Below peak</dt><dd>How far the parent is under its highest close so far (its drawdown).</dd>
+    <dt>Created / repaired</dt><dd>Each day the drawdown deepens it is <em>created</em>, each day it shrinks it is <em>repaired</em>; summed in the regime held that day (log points). <em>Felt</em> = the regime's share of all squared drawdown, i.e. where the pain is sat through.</dd>
+    <dt>80-par, 80-all</dt><dd>T16 rules on the 80/20 base. OUT-SELL weeks: <b>80-par</b> holds the parent; <b>80-all</b> holds Nifty 100, Midcap 100, Smallcap 100 and the liquid ETF, 25% each. IN: parent. OUT-BUY: 80% GOLDBEES + 20% cash.</dd>
+  </dl>
+
+  <h2>1 · What follows an OUT-SELL spell</h2>
+  <p class="prose" id="q1-text"></p>
+  <div class="cards" id="q1-cards"></div>
+  <h3>Where each regime goes next (completed spells)</h3>
+  <div class="tablebox"><table id="trans"></table></div>
+  <p class="note prose" id="trans-note"></p>
+  <h3>How OUT-SELL spells end</h3>
+  <div class="tablebox"><table id="exits"></table></div>
+
+  <h2>2 · Where the drawdown sits</h2>
+  <p class="prose" id="q2-text"></p>
+  <div class="chart" id="spellchart"></div>
+  <p class="note prose">Mean of the four parents. Each column is one OUT-SELL spell, measured against the parent's running peak. Dot = where the parent stood on entry; red = the fall to the spell's lowest point; blue = the climb from that low to the exit. Columns with no red leg are spells whose low was the entry week. Hover for details.</p>
+  <div class="cards" id="types"></div>
+  <h3>Created vs repaired vs felt, by regime</h3>
+  <div class="tablebox"><table id="ddtab"></table></div>
+  <p class="note prose" id="dd-note"></p>
+
+  <h2>3 · Which part of OUT-SELL earns the return</h2>
+  <p class="prose" id="q3-text"></p>
+  <div class="legend"><span><i style="background:var(--w1)"></i>W1 2014-18</span><span><i style="background:var(--w2)"></i>W2 2019-26</span></div>
+  <div class="grid3">
+    <div class="chart"><div class="panel-title">By k (indices already BUY)</div><div id="b-k"></div></div>
+    <div class="chart"><div class="panel-title">By the laggard's gap to its band</div><div id="b-gap"></div></div>
+    <div class="chart"><div class="panel-title">By week of the spell</div><div id="b-wk"></div></div>
+  </div>
+  <p class="note prose">Parent's average weekly return in OUT-SELL weeks, mean of the four parents. A week is the span from one decision's trade to the next (T16's convention, so no look-ahead). Labels give the number of weeks.</p>
+  <h3>Whole period, 2014-26: share of the parent's OUT-SELL return</h3>
+  <div class="tablebox"><table id="shares"></table></div>
+
+  <h2>4 · Every OUT-SELL spell</h2>
+  <div class="tablebox"><table id="spelltab"></table></div>
+  <p class="note prose">Returns are the mean of the four parents (W1 rebuilt, W2 published). "After" = the parent over the next regime spell. The 2026-10-23 spell was still open on 2026-11-20.</p>
+
+  <h2>5 · Your two-phase reading, checked</h2>
+  <div class="prose" id="verdicts"></div>
+
+  <h2>What this does not tell us</h2>
+  <ul class="prose">
+    <li>Small sample: 16 OUT-SELL spells in 2014-26 (19 since 2011-11). One or two spells move every bucket.</li>
+    <li>Seen data, post-hoc reading, no null, no chance claim. The bucket splits were chosen after T14-T16 had printed the spell returns.</li>
+    <li>Which week a spell's low falls in is known only afterwards. Section 2's split is a description, not something the book could act on.</li>
+    <li>The four parents share one market, so they are one observation seen four times.</li>
+  </ul>
+
+  <div class="foot" id="foot"></div>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = {"t16":{"label":"2014-09-01 -> 2026-11-20 (T16 decisions)","weeks":640,"first":"2014-09-01","last":"2026-11-20","regime_weeks":{"IN":294,"OUT-BUY":243,"OUT-SELL":103},"n_spells":{"IN":17,"OUT-BUY":19,"OUT-SELL":16},"transitions":{"IN":{"OUT-SELL":7,"OUT-BUY":10},"OUT-SELL":{"IN":6,"OUT-BUY":9},"OUT-BUY":{"IN":10,"OUT-SELL":9}},"os_exit_cause":{"last index turned BUY":6,"gold turned BUY (an index also flipped)":1,"gold turned BUY":8},"os_last_holdout":{"SC100":5,"Nifty100":3,"MC100":2},"os_entry_cause":{"an index turned SELL (from IN)":7,"gold turned SELL (from OUT-BUY)":9},"os_entry_exit":{"IN > OUT-SELL > IN":1,"IN > OUT-SELL > OUT-BUY":6,"OUT-BUY > OUT-SELL > IN":5,"OUT-BUY > OUT-SELL > OUT-BUY":3},"os_k_at_exit_to_IN":{"2":4,"0":2},"os_k_path_to_IN":["1-2","0","1-2","2","0-2","0"],"os_path_to_IN":[{"first":"2014-10-17","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":7,"reached_IN":true},{"first":"2014-12-12","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":9,"reached_IN":true},{"first":"2015-03-27","direct":false,"path":"OUT-SELL > OUT-BUY > OUT-SELL > IN","weeks_to_IN_from_entry":16,"reached_IN":true},{"first":"2015-07-10","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":1,"reached_IN":true},{"first":"2015-11-13","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":23,"reached_IN":true},{"first":"2016-11-04","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":12,"reached_IN":true},{"first":"2018-06-29","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":9,"reached_IN":true},{"first":"2018-11-22","direct":false,"path":"OUT-SELL > OUT-BUY > OUT-SELL > IN","weeks_to_IN_from_entry":17,"reached_IN":true},{"first":"2019-03-08","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":1,"reached_IN":true},{"first":"2019-05-10","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":29,"reached_IN":true},{"first":"2021-01-29","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":16,"reached_IN":true},{"first":"2021-10-29","direct":false,"path":"OUT-SELL > OUT-BUY > OUT-SELL > IN","weeks_to_IN_from_entry":40,"reached_IN":true},{"first":"2022-05-13","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":12,"reached_IN":true},{"first":"2024-11-14","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":26,"reached_IN":true},{"first":"2026-03-20","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":4,"reached_IN":true}],"os_weeks":[7,6,7,1,11,11,9,2,1,4,10,2,12,11,4,5],"ob_weeks":[3,8,11,12,1,11,21,9,14,25,15,6,26,18,5,4,15,33,6]},"long":{"label":"2011-11-25 -> 2026-11-20 (Master + MAUc1 rebuild)","weeks":783,"first":"2011-11-25","last":"2026-11-20","regime_weeks":{"IN":373,"OUT-BUY":273,"OUT-SELL":137},"n_spells":{"IN":21,"OUT-BUY":23,"OUT-SELL":19},"transitions":{"OUT-BUY":{"OUT-SELL":10,"IN":13},"OUT-SELL":{"IN":8,"OUT-BUY":10},"IN":{"OUT-BUY":12,"OUT-SELL":9}},"os_exit_cause":{"last index turned BUY":8,"gold turned BUY":9,"gold turned BUY (an index also flipped)":1},"os_last_holdout":{"Nifty100":5,"MC100":3,"SC100":6},"os_entry_cause":{"gold turned SELL (from OUT-BUY)":10,"an index turned SELL (from IN)":9},"os_entry_exit":{"OUT-BUY > OUT-SELL > IN":6,"IN > OUT-SELL > OUT-BUY":7,"IN > OUT-SELL > IN":2,"OUT-BUY > OUT-SELL > OUT-BUY":3},"os_k_at_exit_to_IN":{"2":5,"0":3},"os_k_path_to_IN":["0-2","0","1-2","0","1-2","2","0-2","0"],"os_path_to_IN":[{"first":"2011-12-16","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":6,"reached_IN":true},{"first":"2013-02-08","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":35,"reached_IN":true},{"first":"2014-02-14","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":3,"reached_IN":true},{"first":"2014-10-17","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":7,"reached_IN":true},{"first":"2014-12-12","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":9,"reached_IN":true},{"first":"2015-03-27","direct":false,"path":"OUT-SELL > OUT-BUY > OUT-SELL > IN","weeks_to_IN_from_entry":16,"reached_IN":true},{"first":"2015-07-10","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":1,"reached_IN":true},{"first":"2015-11-13","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":23,"reached_IN":true},{"first":"2016-11-04","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":12,"reached_IN":true},{"first":"2018-06-29","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":9,"reached_IN":true},{"first":"2018-11-22","direct":false,"path":"OUT-SELL > OUT-BUY > OUT-SELL > IN","weeks_to_IN_from_entry":16,"reached_IN":true},{"first":"2019-03-08","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":1,"reached_IN":true},{"first":"2019-05-10","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":29,"reached_IN":true},{"first":"2021-01-29","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":16,"reached_IN":true},{"first":"2021-10-29","direct":false,"path":"OUT-SELL > OUT-BUY > OUT-SELL > IN","weeks_to_IN_from_entry":40,"reached_IN":true},{"first":"2022-05-13","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":12,"reached_IN":true},{"first":"2024-11-14","direct":false,"path":"OUT-SELL > OUT-BUY > IN","weeks_to_IN_from_entry":26,"reached_IN":true},{"first":"2026-03-20","direct":true,"path":"OUT-SELL > IN","weeks_to_IN_from_entry":4,"reached_IN":true}],"os_weeks":[6,25,3,7,6,7,1,11,11,9,2,1,4,10,2,12,11,4,5],"ob_weeks":[3,9,9,10,3,8,11,12,1,11,21,9,13,25,15,6,26,18,5,4,15,33,6]},"rebuild":{"decisions":640,"mismatches":0},"long_overlap":{"shared_weeks":630,"mismatches":0},"spells":[{"spell":1,"first_decision":"2014-10-17","start":"2014-10-20","end":"2014-12-08","weeks":7,"prev":"IN","next":"IN","entry_sells":"Nifty 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.09339,"k_path":"1-2","exit_index":"Smallcap 100","dd_at_entry":-0.06889,"dd_at_exit":-0.02329,"deepest_dd_in_spell":-0.07529,"fall":0.0,"fall_sessions":0.0,"recovery":0.13895,"ret":0.13895,"next_ret":-0.01974,"next_sessions":5.0,"eq3_ret":0.09311,"type":"recovery","sessions":32.0},{"spell":2,"first_decision":"2014-12-12","start":"2014-12-15","end":"2015-01-27","weeks":6,"prev":"IN","next":"OUT-BUY","entry_sells":"Nifty 100","entry_binding_idx":"Nifty 100","entry_binding_gap":-0.05324,"k_path":"2-1","exit_index":"Nifty 100","dd_at_entry":-0.04259,"dd_at_exit":-0.00927,"deepest_dd_in_spell":-0.08975,"fall":-0.04951,"fall_sessions":1.75,"recovery":0.13189,"ret":0.07563,"next_ret":0.01773,"next_sessions":14.0,"eq3_ret":0.08146,"type":"fell","sessions":29.0},{"spell":3,"first_decision":"2015-03-27","start":"2015-03-30","end":"2015-05-18","weeks":7,"prev":"IN","next":"OUT-BUY","entry_sells":"Nifty 100","entry_binding_idx":"Nifty 100","entry_binding_gap":-0.07319,"k_path":"2-0","exit_index":null,"dd_at_entry":-0.03469,"dd_at_exit":-0.05238,"deepest_dd_in_spell":-0.11164,"fall":-0.03545,"fall_sessions":16.25,"recovery":0.06923,"ret":0.03158,"next_ret":0.09154,"next_sessions":40.0,"eq3_ret":-0.00487,"type":"fell","sessions":31.0},{"spell":4,"first_decision":"2015-07-10","start":"2015-07-13","end":"2015-07-20","weeks":1,"prev":"OUT-BUY","next":"IN","entry_sells":"Nifty 100, Midcap 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.0322,"k_path":"0","exit_index":"Nifty 100, Midcap 100, Smallcap 100","dd_at_entry":-0.01785,"dd_at_exit":-0.00199,"deepest_dd_in_spell":-0.01785,"fall":0.0,"fall_sessions":0.0,"recovery":0.05223,"ret":0.05223,"next_ret":-0.01483,"next_sessions":30.0,"eq3_ret":0.02244,"type":"recovery","sessions":5.0},{"spell":5,"first_decision":"2015-11-13","start":"2015-11-16","end":"2016-02-01","weeks":11,"prev":"OUT-BUY","next":"OUT-BUY","entry_sells":"Nifty 100, Midcap 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.06089,"k_path":"0-1-0","exit_index":null,"dd_at_entry":-0.04091,"dd_at_exit":-0.07418,"deepest_dd_in_spell":-0.14525,"fall":-0.06327,"fall_sessions":44.0,"recovery":0.08359,"ret":0.01491,"next_ret":0.00344,"next_sessions":54.0,"eq3_ret":-0.03622,"type":"fell","sessions":52.0},{"spell":6,"first_decision":"2016-11-04","start":"2016-11-07","end":"2017-01-23","weeks":11,"prev":"IN","next":"OUT-BUY","entry_sells":"Nifty 100","entry_binding_idx":"Nifty 100","entry_binding_gap":-0.06628,"k_path":"2-0-1","exit_index":null,"dd_at_entry":-0.04607,"dd_at_exit":-0.06693,"deepest_dd_in_spell":-0.17488,"fall":-0.13509,"fall_sessions":9.0,"recovery":0.133,"ret":-0.02198,"next_ret":0.00781,"next_sessions":4.0,"eq3_ret":-0.00173,"type":"fell","sessions":54.0},{"spell":7,"first_decision":"2018-06-29","start":"2018-07-02","end":"2018-09-03","weeks":9,"prev":"OUT-BUY","next":"IN","entry_sells":"Midcap 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.09831,"k_path":"1-2","exit_index":"Smallcap 100","dd_at_entry":-0.21156,"dd_at_exit":-0.14815,"deepest_dd_in_spell":-0.21355,"fall":-0.00286,"fall_sessions":5.75,"recovery":0.10113,"ret":0.09806,"next_ret":-0.06399,"next_sessions":13.0,"eq3_ret":0.08758,"type":"recovery","sessions":43.0},{"spell":8,"first_decision":"2018-11-22","start":"2018-11-26","end":"2018-12-10","weeks":2,"prev":"OUT-BUY","next":"OUT-BUY","entry_sells":"Nifty 100, Midcap 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.06824,"k_path":"0","exit_index":null,"dd_at_entry":-0.26207,"dd_at_exit":-0.28495,"deepest_dd_in_spell":-0.28495,"fall":-0.0307,"fall_sessions":10.0,"recovery":0.0,"ret":-0.0307,"next_ret":-0.00134,"next_sessions":62.75,"eq3_ret":-0.03273,"type":"fell","sessions":10.0},{"spell":9,"first_decision":"2019-03-08","start":"2019-03-11","end":"2019-03-18","weeks":1,"prev":"OUT-BUY","next":"IN","entry_sells":"Nifty 100","entry_binding_idx":"Nifty 100","entry_binding_gap":-0.00947,"k_path":"2","exit_index":"Nifty 100","dd_at_entry":-0.28747,"dd_at_exit":-0.2956,"deepest_dd_in_spell":-0.29608,"fall":-0.01125,"fall_sessions":4.0,"recovery":0.0007,"ret":-0.01057,"next_ret":-0.04846,"next_sessions":35.0,"eq3_ret":0.01088,"type":"fell","sessions":5.0},{"spell":10,"first_decision":"2019-05-10","start":"2019-05-13","end":"2019-06-10","weeks":4,"prev":"IN","next":"OUT-BUY","entry_sells":"Nifty 100, Midcap 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.06577,"k_path":"0-1-2","exit_index":null,"dd_at_entry":-0.32961,"dd_at_exit":-0.28349,"deepest_dd_in_spell":-0.33073,"fall":-0.00142,"fall_sessions":0.5,"recovery":0.0735,"ret":0.07205,"next_ret":-0.0814,"next_sessions":116.0,"eq3_ret":0.06152,"type":"recovery","sessions":19.0},{"spell":11,"first_decision":"2021-01-29","start":"2021-02-01","end":"2021-04-12","weeks":10,"prev":"IN","next":"OUT-BUY","entry_sells":"Nifty 100","entry_binding_idx":"Nifty 100","entry_binding_gap":-0.10284,"k_path":"2","exit_index":null,"dd_at_entry":-0.08546,"dd_at_exit":-0.0493,"deepest_dd_in_spell":-0.08952,"fall":0.0,"fall_sessions":0.0,"recovery":0.14131,"ret":0.14131,"next_ret":0.1477,"next_sessions":27.0,"eq3_ret":0.05969,"type":"recovery","sessions":47.0},{"spell":12,"first_decision":"2021-10-29","start":"2021-11-01","end":"2021-11-15","weeks":2,"prev":"IN","next":"OUT-BUY","entry_sells":"Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.10027,"k_path":"2","exit_index":null,"dd_at_entry":-0.06528,"dd_at_exit":-0.0401,"deepest_dd_in_spell":-0.06528,"fall":0.0,"fall_sessions":0.0,"recovery":0.02713,"ret":0.02713,"next_ret":-0.13722,"next_sessions":123.0,"eq3_ret":0.02457,"type":"recovery","sessions":8.0},{"spell":13,"first_decision":"2022-05-13","start":"2022-05-16","end":"2022-08-08","weeks":12,"prev":"OUT-BUY","next":"IN","entry_sells":"Nifty 100, Midcap 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.15305,"k_path":"0-2","exit_index":"Smallcap 100","dd_at_entry":-0.18775,"dd_at_exit":-0.17417,"deepest_dd_in_spell":-0.27039,"fall":-0.10128,"fall_sessions":25.0,"recovery":0.1324,"ret":0.0171,"next_ret":-0.00997,"next_sessions":93.0,"eq3_ret":0.0881,"type":"fell","sessions":60.0},{"spell":14,"first_decision":"2024-11-14","start":"2024-11-18","end":"2025-02-03","weeks":11,"prev":"OUT-BUY","next":"OUT-BUY","entry_sells":"Nifty 100, Midcap 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.11214,"k_path":"0-1-2-0","exit_index":null,"dd_at_entry":-0.10999,"dd_at_exit":-0.17143,"deepest_dd_in_spell":-0.20492,"fall":-0.08197,"fall_sessions":49.0,"recovery":0.04266,"ret":-0.04291,"next_ret":0.02385,"next_sessions":68.0,"eq3_ret":-0.02861,"type":"fell","sessions":54.0},{"spell":15,"first_decision":"2026-03-20","start":"2026-03-23","end":"2026-04-20","weeks":4,"prev":"OUT-BUY","next":"IN","entry_sells":"Nifty 100, Midcap 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.08911,"k_path":"0","exit_index":"Nifty 100, Midcap 100, Smallcap 100","dd_at_entry":-0.22225,"dd_at_exit":-0.11699,"deepest_dd_in_spell":-0.22315,"fall":-0.00124,"fall_sessions":2.0,"recovery":0.13691,"ret":0.13549,"next_ret":0.16493,"next_sessions":102.0,"eq3_ret":0.12828,"type":"recovery","sessions":16.0},{"spell":16,"first_decision":"2026-10-23","start":"2026-10-26","end":"2026-11-20","weeks":5,"prev":"OUT-BUY","next":null,"entry_sells":"Nifty 100, Midcap 100, Smallcap 100","entry_binding_idx":"Smallcap 100","entry_binding_gap":-0.12288,"k_path":"0-1-2","exit_index":null,"dd_at_entry":-0.09689,"dd_at_exit":-0.03023,"deepest_dd_in_spell":-0.09689,"fall":0.0,"fall_sessions":0.0,"recovery":0.07474,"ret":0.07474,"next_ret":null,"next_sessions":0.0,"eq3_ret":0.10255,"type":"recovery","sessions":18.0}],"types":[{"type":"fell further inside the spell","spells":8,"weeks":61,"mean_ret":0.0041,"mean_dd_at_entry":-0.1264,"mean_fall":-0.0636,"mean_recovery":0.0742,"to_IN":2,"from_IN":3},{"type":"trough at entry (pure recovery)","spells":8,"weeks":42,"mean_ret":0.0925,"mean_dd_at_entry":-0.1372,"mean_fall":-0.0007,"mean_recovery":0.0932,"to_IN":4,"from_IN":4}],"after_exit":[{"next":"IN","spells":6,"os_ret":0.0719,"next_ret":0.0013,"next_sessions":46.3333},{"next":"OUT-BUY","spells":9,"os_ret":0.0297,"next_ret":0.008,"next_sessions":56.5278}],"buckets":{"k":[{"bucket":0,"log_ret":0.6446,"weeks":45.0,"hit":0.7167,"per_week_pct":1.4428,"share_of_os_logret":0.8888},{"bucket":1,"log_ret":0.0752,"weeks":21.0,"hit":0.619,"per_week_pct":0.3588,"share_of_os_logret":0.1037},{"bucket":2,"log_ret":0.0054,"weeks":36.0,"hit":0.5278,"per_week_pct":0.015,"share_of_os_logret":0.0075}],"binding_gap":[{"bucket":"more than 10% below band","log_ret":0.2928,"weeks":20.0,"hit":0.725,"per_week_pct":1.4747,"share_of_os_logret":0.4037},{"bucket":"5-10% below","log_ret":0.3455,"weeks":36.0,"hit":0.6875,"per_week_pct":0.9642,"share_of_os_logret":0.4764},{"bucket":"2-5% below","log_ret":0.0875,"weeks":25.0,"hit":0.61,"per_week_pct":0.3505,"share_of_os_logret":0.1206},{"bucket":"within 2%","log_ret":-0.0005,"weeks":21.0,"hit":0.4643,"per_week_pct":-0.0024,"share_of_os_logret":-0.0007}],"wk_in_spell":[{"bucket":"1st week","log_ret":0.2919,"weeks":16.0,"hit":0.8438,"per_week_pct":1.8412,"share_of_os_logret":0.4025},{"bucket":"2nd","log_ret":0.2011,"weeks":14.0,"hit":0.6071,"per_week_pct":1.4468,"share_of_os_logret":0.2773},{"bucket":"3rd-4th","log_ret":0.1702,"weeks":24.0,"hit":0.5417,"per_week_pct":0.7119,"share_of_os_logret":0.2347},{"bucket":"5th-8th","log_ret":0.0317,"weeks":32.0,"hit":0.5703,"per_week_pct":0.0991,"share_of_os_logret":0.0437},{"bucket":"9th+","log_ret":0.0303,"weeks":16.0,"hit":0.6875,"per_week_pct":0.1894,"share_of_os_logret":0.0418}],"wk_to_exit":[{"bucket":"2nd last","log_ret":0.1024,"weeks":14.0,"hit":0.7143,"per_week_pct":0.7344,"share_of_os_logret":0.1413},{"bucket":"3rd-4th last","log_ret":0.1799,"weeks":24.0,"hit":0.6771,"per_week_pct":0.7522,"share_of_os_logret":0.248},{"bucket":"5th-8th last","log_ret":0.1555,"weeks":33.0,"hit":0.5682,"per_week_pct":0.4724,"share_of_os_logret":0.2144},{"bucket":"earlier","log_ret":0.1991,"weeks":16.0,"hit":0.6875,"per_week_pct":1.2522,"share_of_os_logret":0.2745},{"bucket":"last week","log_ret":0.0883,"weeks":15.0,"hit":0.55,"per_week_pct":0.5904,"share_of_os_logret":0.1217}],"entry_from":[{"bucket":"IN","log_ret":0.4376,"weeks":47.0,"hit":0.6489,"per_week_pct":0.9355,"share_of_os_logret":0.6034},{"bucket":"OUT-BUY","log_ret":0.2876,"weeks":55.0,"hit":0.6136,"per_week_pct":0.5243,"share_of_os_logret":0.3966}],"exit_to":[{"bucket":"IN","log_ret":0.4059,"weeks":34.0,"hit":0.6912,"per_week_pct":1.2009,"share_of_os_logret":0.5597},{"bucket":"OUT-BUY","log_ret":0.2474,"weeks":64.0,"hit":0.5898,"per_week_pct":0.3873,"share_of_os_logret":0.3411},{"bucket":"open","log_ret":0.072,"weeks":4.0,"hit":0.75,"per_week_pct":1.8151,"share_of_os_logret":0.0992}],"binding_idx":[{"bucket":"MC100","log_ret":0.2565,"weeks":8.0,"hit":0.9688,"per_week_pct":3.2583,"share_of_os_logret":0.3537},{"bucket":"Nifty100","log_ret":-0.1851,"weeks":32.0,"hit":0.4531,"per_week_pct":-0.5768,"share_of_os_logret":-0.2552},{"bucket":"SC100","log_ret":0.6538,"weeks":62.0,"hit":0.6774,"per_week_pct":1.0601,"share_of_os_logret":0.9015}],"gap_moving":[{"bucket":"1st week of spell","log_ret":0.2919,"weeks":16.0,"hit":0.8438,"per_week_pct":1.8412,"share_of_os_logret":0.4025},{"bucket":"laggard fell further last week","log_ret":0.3484,"weeks":33.0,"hit":0.7045,"per_week_pct":1.0613,"share_of_os_logret":0.4804},{"bucket":"laggard rose toward band last week","log_ret":0.0849,"weeks":53.0,"hit":0.5189,"per_week_pct":0.1604,"share_of_os_logret":0.1171}],"k_W1":[{"bucket":0,"log_ret":0.2873,"weeks":21.0,"hit":0.6667,"per_week_pct":1.3777,"share_of_os_logret":0.8513},{"bucket":1,"log_ret":0.0796,"weeks":18.0,"hit":0.6528,"per_week_pct":0.4435,"share_of_os_logret":0.236},{"bucket":2,"log_ret":-0.0295,"weeks":15.0,"hit":0.6167,"per_week_pct":-0.1962,"share_of_os_logret":-0.0873}],"k_W2":[{"bucket":0,"log_ret":0.3573,"weeks":24.0,"hit":0.7604,"per_week_pct":1.4998,"share_of_os_logret":0.9215},{"bucket":1,"log_ret":-0.0044,"weeks":3.0,"hit":0.4167,"per_week_pct":-0.1479,"share_of_os_logret":-0.0115},{"bucket":2,"log_ret":0.0349,"weeks":21.0,"hit":0.4643,"per_week_pct":0.1662,"share_of_os_logret":0.0899}],"binding_gap_W1":[{"bucket":"more than 5% below band","log_ret":0.2455,"weeks":29.0,"hit":0.6724,"per_week_pct":0.8501,"share_of_os_logret":0.7273},{"bucket":"2-5% below","log_ret":0.0612,"weeks":16.0,"hit":0.6094,"per_week_pct":0.3833,"share_of_os_logret":0.1814},{"bucket":"within 2%","log_ret":0.0308,"weeks":9.0,"hit":0.6389,"per_week_pct":0.3431,"share_of_os_logret":0.0913}],"binding_gap_W2":[{"bucket":"more than 5% below band","log_ret":0.3928,"weeks":27.0,"hit":0.7315,"per_week_pct":1.4654,"share_of_os_logret":1.0131},{"bucket":"2-5% below","log_ret":0.0263,"weeks":9.0,"hit":0.6111,"per_week_pct":0.2922,"share_of_os_logret":0.0677},{"bucket":"within 2%","log_ret":-0.0313,"weeks":12.0,"hit":0.3333,"per_week_pct":-0.2607,"share_of_os_logret":-0.0808}],"wk_in_spell_W1":[{"bucket":"week 5+","log_ret":0.1786,"weeks":27.0,"hit":0.6852,"per_week_pct":0.6638,"share_of_os_logret":0.5293},{"bucket":"weeks 1-2","log_ret":0.0841,"weeks":15.0,"hit":0.6667,"per_week_pct":0.5622,"share_of_os_logret":0.2491},{"bucket":"weeks 3-4","log_ret":0.0748,"weeks":12.0,"hit":0.5417,"per_week_pct":0.6252,"share_of_os_logret":0.2216}],"wk_in_spell_W2":[{"bucket":"week 5+","log_ret":-0.1167,"weeks":21.0,"hit":0.5119,"per_week_pct":-0.554,"share_of_os_logret":-0.3009},{"bucket":"weeks 1-2","log_ret":0.4089,"weeks":15.0,"hit":0.8,"per_week_pct":2.7637,"share_of_os_logret":1.0547},{"bucket":"weeks 3-4","log_ret":0.0955,"weeks":12.0,"hit":0.5417,"per_week_pct":0.7986,"share_of_os_logret":0.2462}]},"dd":[{"regime":"IN","sessions":1404.0,"log_return":1.60127,"underwater_share":0.85844,"new_low_share":0.42842,"created_dd":5.67222,"repaired_dd":5.72872,"felt_share":0.27942,"avg_depth":-0.08268,"underwater_and_rising":0.43002,"session_share":0.46586},{"regime":"OUT-BUY","sessions":1126.75,"log_return":-0.04465,"underwater_share":0.96117,"new_low_share":0.48614,"created_dd":6.07148,"repaired_dd":5.64937,"felt_share":0.6094,"avg_depth":-0.16683,"underwater_and_rising":0.47392,"session_share":0.37387},{"regime":"OUT-SELL","sessions":483.0,"log_return":0.72523,"underwater_share":0.90476,"new_low_share":0.41667,"created_dd":2.28755,"repaired_dd":2.62241,"felt_share":0.11118,"avg_depth":-0.10271,"underwater_and_rising":0.4881,"session_share":0.16027}],"trough_split":{"SCMO_0003":{"ret":1.097,"fall":-0.4555,"rec":2.8515,"fall_sess":158,"rec_sess":325,"n":16},"SCMO_0007":{"ret":1.051,"fall":-0.3518,"rec":2.1642,"fall_sess":168,"rec_sess":315,"n":16},"SCMO_0010":{"ret":0.9913,"fall":-0.4276,"rec":2.4786,"fall_sess":179,"rec_sess":304,"n":16},"SCMO_0029":{"ret":1.124,"fall":-0.431,"rec":2.7332,"fall_sess":164,"rec_sess":319,"n":16}},"share":{"w1":{"IN":0.41402,"OUT-BUY":0.34673,"OUT-SELL":0.23925},"w2":{"IN":0.49434,"OUT-BUY":0.38889,"OUT-SELL":0.11677}},"inf":{"w1":{"80-par":{"IN":{"created":1.94062,"repaired":1.69134,"felt":0.21173},"OUT-BUY":{"created":0.80169,"repaired":0.75491,"felt":0.49763},"OUT-SELL":{"created":1.18182,"repaired":1.3195,"felt":0.29064},"os_repairs_more_books":4},"hold_parent":{"IN":{"created":1.93744,"repaired":1.5719,"felt":0.15131},"OUT-BUY":{"created":1.85202,"repaired":1.84232,"felt":0.58554},"OUT-SELL":{"created":1.18496,"repaired":1.25235,"felt":0.26315},"os_repairs_more_books":3},"80-all":{"IN":{"created":1.93621,"repaired":1.72009,"felt":0.22098},"OUT-BUY":{"created":0.79469,"repaired":0.75286,"felt":0.5146},"OUT-SELL":{"created":0.70355,"repaired":0.81097,"felt":0.26442},"os_repairs_more_books":4},"episodes_80par":[{"book":"SCMO_0003","peak":"2017-08-07","trough":"2018-12-19","depth":-0.18595,"made_in":"IN"},{"book":"SCMO_0003","peak":"2016-10-20","trough":"2016-11-21","depth":-0.18061,"made_in":"OUT-SELL"},{"book":"SCMO_0003","peak":"2016-01-01","trough":"2016-01-20","depth":-0.17353,"made_in":"OUT-SELL"},{"book":"SCMO_0007","peak":"2015-02-19","trough":"2016-01-18","depth":-0.17471,"made_in":"IN"},{"book":"SCMO_0007","peak":"2018-09-07","trough":"2018-12-19","depth":-0.11073,"made_in":"IN"},{"book":"SCMO_0007","peak":"2016-11-01","trough":"2016-11-21","depth":-0.10969,"made_in":"OUT-SELL"},{"book":"SCMO_0010","peak":"2016-11-01","trough":"2016-11-21","depth":-0.2164,"made_in":"OUT-SELL"},{"book":"SCMO_0010","peak":"2015-08-05","trough":"2016-01-18","depth":-0.19407,"made_in":"IN"},{"book":"SCMO_0010","peak":"2018-01-15","trough":"2018-12-19","depth":-0.1574,"made_in":"IN"},{"book":"SCMO_0029","peak":"2015-04-13","trough":"2016-01-20","depth":-0.21392,"made_in":"OUT-SELL"},{"book":"SCMO_0029","peak":"2018-01-23","trough":"2018-12-19","depth":-0.19936,"made_in":"IN"},{"book":"SCMO_0029","peak":"2016-10-20","trough":"2016-11-21","depth":-0.19281,"made_in":"OUT-SELL"}]},"w2":{"80-par":{"IN":{"created":3.71099,"repaired":3.48467,"felt":0.30553},"OUT-BUY":{"created":2.40663,"repaired":2.41645,"felt":0.47995},"OUT-SELL":{"created":1.08531,"repaired":1.28385,"felt":0.21452},"os_repairs_more_books":4},"hold_parent":{"IN":{"created":3.73478,"repaired":3.91543,"felt":0.25445},"OUT-BUY":{"created":4.21946,"repaired":3.79162,"felt":0.62433},"OUT-SELL":{"created":1.10259,"repaired":1.31902,"felt":0.12122},"os_repairs_more_books":4},"80-all":{"IN":{"created":3.7125,"repaired":3.46856,"felt":0.36065},"OUT-BUY":{"created":2.39952,"repaired":2.36673,"felt":0.4467},"OUT-SELL":{"created":0.65397,"repaired":0.92829,"felt":0.19265},"os_repairs_more_books":4},"episodes_80par":[{"book":"SCMO_0003","peak":"2022-04-18","trough":"2022-06-20","depth":-0.2183,"made_in":"OUT-SELL"},{"book":"SCMO_0003","peak":"2026-01-29","trough":"2026-03-30","depth":-0.21292,"made_in":"OUT-BUY"},{"book":"SCMO_0003","peak":"2020-01-17","trough":"2020-03-17","depth":-0.19823,"made_in":"IN"},{"book":"SCMO_0007","peak":"2026-01-29","trough":"2026-03-23","depth":-0.21245,"made_in":"OUT-BUY"},{"book":"SCMO_0007","peak":"2020-01-16","trough":"2020-03-17","depth":-0.20929,"made_in":"IN"},{"book":"SCMO_0007","peak":"2024-12-10","trough":"2025-01-28","depth":-0.1882,"made_in":"OUT-SELL"},{"book":"SCMO_0010","peak":"2026-01-29","trough":"2026-03-23","depth":-0.2123,"made_in":"OUT-BUY"},{"book":"SCMO_0010","peak":"2024-07-31","trough":"2025-01-28","depth":-0.15325,"made_in":"OUT-SELL"},{"book":"SCMO_0010","peak":"2020-01-24","trough":"2020-03-17","depth":-0.13875,"made_in":"IN"},{"book":"SCMO_0029","peak":"2025-01-03","trough":"2025-01-28","depth":-0.25147,"made_in":"OUT-SELL"},{"book":"SCMO_0029","peak":"2026-01-29","trough":"2026-03-30","depth":-0.21268,"made_in":"OUT-BUY"},{"book":"SCMO_0029","peak":"2024-02-19","trough":"2024-03-13","depth":-0.12732,"made_in":"IN"}]}}};
+const $ = id => document.getElementById(id);
+const pct = (x, d = 1) => x == null ? "–" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
+const pctu = (x, d = 0) => x == null ? "–" : (x * 100).toFixed(d) + "%";
+const med = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const pill = r => `<span class="pill p-${r || "open"}">${r || "open"}</span>`;
+const NM = { Nifty100: "Nifty 100", MC100: "Midcap 100", SC100: "Smallcap 100" };
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+function moveTip(e) { const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function hideTip() { tip.hidden = true; }
+function bindTips(root) { root.querySelectorAll("[data-tip]").forEach(el => {
+  el.addEventListener("mouseenter", e => showTip(e, el.dataset.tip)); el.addEventListener("mousemove", moveTip);
+  el.addEventListener("mouseleave", hideTip); }); }
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+// ---------- derived facts
+const T = D.t16, L = D.long, SP = D.spells;
+const osT = T.transitions["OUT-SELL"], osL = L.transitions["OUT-SELL"];
+const nDone = (osT.IN || 0) + (osT["OUT-BUY"] || 0), nDoneL = (osL.IN || 0) + (osL["OUT-BUY"] || 0);
+const obT = T.transitions["OUT-BUY"];
+const direct = T.os_path_to_IN.filter(x => x.direct).map(x => x.weeks_to_IN_from_entry);
+const via = T.os_path_to_IN.filter(x => !x.direct).map(x => x.weeks_to_IN_from_entry);
+const toIN = SP.filter(s => s.next === "IN");
+const holdout = {}; toIN.forEach(s => { const k = s.exit_index.split(", ").length === 3 ? "all three in the same week" : s.exit_index; holdout[k] = (holdout[k] || 0) + 1; });
+const recov = SP.filter(s => s.type === "recovery"), fell = SP.filter(s => s.type === "fell");
+const meanOf = (a, f) => a.reduce((s, x) => s + f(x), 0) / a.length;
+const ddEntry = meanOf(SP, s => s.dd_at_entry);
+const B = D.buckets;
+const bk = (name, key) => B[name].find(r => String(r.bucket) === String(key));
+const dd = Object.fromEntries(D.dd.map(r => [r.regime, r]));
+const typR = D.types.find(t => t.type.startsWith("trough")), typF = D.types.find(t => t.type.startsWith("fell"));
+const far = (bk("binding_gap", "more than 10% below band").share_of_os_logret + bk("binding_gap", "5-10% below").share_of_os_logret);
+const near = bk("binding_gap", "within 2%");
+const k0 = bk("k", 0), k2 = bk("k", 2), k1 = bk("k", 1);
+const inf = D.inf;
+const parFeltW = w => inf[w]["80-par"]["OUT-SELL"].felt, osShareW = w => D.share[w]["OUT-SELL"];
+const eps = [...inf.w1.episodes_80par, ...inf.w2.episodes_80par];
+const epsOS = eps.filter(e => e.made_in === "OUT-SELL");
+const epsMonths = [...new Set(epsOS.map(e => e.trough.slice(0, 7)))].sort();
+const bigFalls = [...fell].sort((a, b) => a.fall - b.fall).slice(0, 4).map(s => s.first_decision.slice(0, 7)).sort();
+const repBooks =inf.w1["80-par"].os_repairs_more_books + inf.w2["80-par"].os_repairs_more_books;
+const repBooksP = inf.w1.hold_parent.os_repairs_more_books + inf.w2.hold_parent.os_repairs_more_books;
+
+// ---------- answer box
+$("answer").innerHTML = `<div class="eyebrow" style="margin-bottom:6px">Short answer</div><ol>
+<li><b>OUT-SELL → IN is the less common exit.</b> ${osT.IN} of ${nDone} completed spells since 2014 went straight to IN (${osL.IN} of ${nDoneL} since 2011-11). The other ${osT["OUT-BUY"]} ended because <em>gold</em> turned BUY, not because equities recovered. Every one reached IN in the end, after a median ${med(direct)} weeks when direct and ${med(via)} weeks when routed through OUT-BUY.</li>
+<li><b>The drawdown is mostly dug before OUT-SELL starts.</b> The parent enters ${pctu(-ddEntry)} below its peak on average. In ${recov.length} of ${SP.length} spells its low was the entry week, so the spell was pure recovery (${pct(typR.mean_ret)} per spell). In the other ${fell.length} it fell a further ${pct(typF.mean_fall)} first and finished ${pct(typF.mean_ret)}. OUT-SELL is ${pctu(dd["OUT-SELL"].session_share)} of sessions but only ${pctu(dd["OUT-SELL"].felt_share)} of the parent's drawdown pain, and it repairs more drawdown than it creates.</li>
+<li><b>The return is earned early and far from the band, not in a build-up to the flip.</b> ${pctu(k0.share_of_os_logret)} of the parent's OUT-SELL return came in k = 0 weeks (all three indices still SELL). ${pctu(far)} came while the laggard was more than 5% below its band. Within 2% of the band, the parent earned ${pct(near.per_week_pct / 100, 2)} a week. The supertrend flips <em>after</em> the rebound, so when the band breaks the move has mostly happened.</li>
+<li><b>Why T16 sees OUT-SELL drawdown:</b> ${epsOS.length} of the ${eps.length} deepest falls of <code>80-par</code> (3 per book per window) were made mostly inside OUT-SELL. Their lows fall in ${epsMonths.join(", ")}, inside the few spells that kept falling, not in a phase every spell goes through.</li>
+</ol>`;
+
+// ---------- section 1
+$("q1-text").innerHTML = `Over ${T.weeks} weekly decisions (${T.first} → ${T.last}) the book was IN for ${T.regime_weeks.IN} weeks, OUT-BUY for ${T.regime_weeks["OUT-BUY"]} and OUT-SELL for ${T.regime_weeks["OUT-SELL"]}, in ${T.n_spells["OUT-SELL"]} OUT-SELL spells (median ${med(T.os_weeks)} weeks, against ${med(T.ob_weeks)} for OUT-BUY). OUT-SELL leads to IN no more often than OUT-BUY does: ${obT.IN} of ${obT.IN + obT["OUT-SELL"]} OUT-BUY spells go straight to IN. Which one comes next is set mostly by the gold signal's own clock. The regimes are rebuilt from the approved Master and MAUc1 files and match T16's on all ${D.rebuild.decisions} weeks; the longer 2011-11-25 → 2026-11-20 history agrees with T16 on all ${D.long_overlap.shared_weeks} shared weeks.`;
+$("q1-cards").innerHTML = [
+  [`${osT.IN} / ${nDone}`, "OUT-SELL spells that went straight to IN, 2014-26"],
+  [`${osL.IN} / ${nDoneL}`, "the same since 2011-11 (Smallcap 100 signal usable from 2011-11-25)"],
+  [`${med(direct)} wk`, `median from OUT-SELL entry to IN when direct (${Math.min(...direct)}-${Math.max(...direct)})`],
+  [`${med(via)} wk`, `median when gold flips first and the book waits in OUT-BUY (${Math.min(...via)}-${Math.max(...via)})`],
+].map(([b, l]) => `<div class="card"><div class="big">${b}</div><div class="lbl">${l}</div></div>`).join("");
+
+const R3 = ["IN", "OUT-BUY", "OUT-SELL"];
+function transRows(X, label) {
+  return R3.map(a => { const row = X.transitions[a] || {}; const n = R3.reduce((s, b) => s + (row[b] || 0), 0);
+    return `<tr class="${a === "OUT-SELL" ? "hl" : ""}"><td>${label}</td><td>${pill(a)}</td>${R3.map(b => a === b ? `<td class="n">–</td>` : `<td class="n">${row[b] || 0} <span class="note">(${n ? Math.round(100 * (row[b] || 0) / n) : 0}%)</span></td>`).join("")}<td class="n">${n}</td></tr>`; }).join("");
+}
+$("trans").innerHTML = `<tr><th>Period</th><th>From</th>${R3.map(r => `<th class="n">→ ${r}</th>`).join("")}<th class="n">Spells</th></tr>` + transRows(T, "2014-26") + transRows(L, "2011-26");
+$("trans-note").textContent = "A spell still open at the end (the 2026-10-23 OUT-SELL spell) has no next regime and is left out.";
+const ex = SP.filter(s => s.next);
+$("exits").innerHTML = `<tr><th>Ends in</th><th>What flipped</th><th class="n">Spells</th><th>Details</th></tr>` +
+  `<tr><td>${pill("IN")}</td><td>the last SELL index turned BUY</td><td class="n">${toIN.length}</td><td>${Object.entries(holdout).map(([k, v]) => `${k}: ${v}`).join(" · ")}. k one week before the exit: ${toIN.map(s => s.k_path.split("-").pop()).join(", ")}.</td></tr>` +
+  `<tr><td>${pill("OUT-BUY")}</td><td>gold turned BUY</td><td class="n">${ex.length - toIN.length}</td><td>Equities still had ${ex.filter(s => s.next === "OUT-BUY").map(s => 3 - +s.k_path.split("-").pop()).join(", ")} index(es) on SELL at the exit.</td></tr>` +
+  `<tr><td colspan="4" class="note">Entry: ${SP.filter(s => s.prev === "IN").length} spells began when an index turned SELL during IN; ${SP.filter(s => s.prev === "OUT-BUY").length} began when gold turned SELL while equities were already out. At entry the laggard was Smallcap 100 in ${SP.filter(s => s.entry_binding_idx === "Smallcap 100").length} spells and Nifty 100 in ${SP.filter(s => s.entry_binding_idx === "Nifty 100").length}.</td></tr>`;
+
+// ---------- section 2
+$("q2-text").innerHTML = `If OUT-SELL had a drawdown phase followed by a momentum phase, each spell should show a fall from its entry level and then a climb. The chart shows something different. The parent is already well below its peak when OUT-SELL begins (on average ${pctu(-ddEntry)}). The fall that triggered the SELL signals happened earlier, in IN or OUT-BUY weeks. Inside the spell, the parent climbs from close to its entry level in ${recov.length} of ${SP.length} spells. The days <em>feel</em> like drawdown because the parent is under water on ${pctu(dd["OUT-SELL"].underwater_share)} of OUT-SELL sessions, but on most of those days it is climbing back.`;
+(function spellChart() {
+  const W = 940, H = 300, m = { l: 46, r: 10, t: 14, b: 54 };
+  const levels = SP.map(s => ({ s, e: s.dd_at_entry, t: Math.min(s.dd_at_entry, s.deepest_dd_in_spell), x: s.dd_at_exit }));
+  const ymin = Math.floor(Math.min(...levels.map(v => v.t)) * 20) / 20 - 0.02, ymax = 0.0;
+  const y = v => m.t + (ymax - v) / (ymax - ymin) * (H - m.t - m.b);
+  const bw = (W - m.l - m.r) / SP.length, x = i => m.l + bw * i + bw / 2;
+  let g = "";
+  for (let v = 0; v >= ymin; v -= 0.05) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" stroke-width="1"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v === 0 ? "peak" : Math.round(v * 100) + "%"}</text>`;
+  levels.forEach((v, i) => {
+    const s = v.s, cx = x(i);
+    const tipHtml = esc(`<b>${s.first_decision}</b> · ${s.weeks} wk · ${s.prev} → OUT-SELL → ${s.next || "open"}<br>Entry: ${pct(s.dd_at_entry)} below peak<br>Fall inside: ${pct(s.fall)} over ${s.fall_sessions.toFixed(0)} sessions<br>Climb from low: ${pct(s.recovery)}<br>Spell return: ${pct(s.ret)}<br>Exit: ${pct(s.dd_at_exit)} below peak`);
+    g += `<rect x="${cx - bw / 2}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" fill="transparent" class="hit" data-tip="${tipHtml}"/>`;
+    if (v.t < v.e - 0.001) g += `<line x1="${cx - 4}" x2="${cx - 4}" y1="${y(v.e)}" y2="${y(v.t)}" stroke="var(--fall)" stroke-width="5" stroke-linecap="round" pointer-events="none"/>`;
+    g += `<line x1="${cx + 4}" x2="${cx + 4}" y1="${y(v.t)}" y2="${y(Math.min(0, v.x))}" stroke="var(--rise)" stroke-width="5" stroke-linecap="round" pointer-events="none"/>`;
+    g += `<circle cx="${cx}" cy="${y(v.e)}" r="4.5" fill="var(--entry)" stroke="var(--panel)" stroke-width="2" pointer-events="none"/>`;
+    g += `<text x="${cx}" y="${H - m.b + 16}" text-anchor="middle">${s.first_decision.slice(0, 7)}</text>`;
+    g += `<text x="${cx}" y="${H - m.b + 30}" text-anchor="middle" class="t-strong">${pct(s.ret, 0)}</text>`;
+  });
+  g += `<text x="${m.l}" y="${H - 6}">spell start · parent's return over the spell</text>`;
+  $("spellchart").innerHTML = `<div class="legend"><span><i style="background:var(--entry);border-radius:50%"></i>below peak at entry</span><span><i style="background:var(--fall)"></i>fall inside the spell</span><span><i style="background:var(--rise)"></i>climb from the spell's low to exit</span></div><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="OUT-SELL spells: parent level vs its running peak at entry, low and exit">${g}</svg>`;
+  bindTips($("spellchart"));
+})();
+$("types").innerHTML = [
+  [`${typR.spells} spells`, `low at entry: entered ${pctu(-typR.mean_dd_at_entry)} below peak, rose ${pct(typR.mean_ret)} on average, ${typR.to_IN} went on to IN`],
+  [`${typF.spells} spells`, `fell further first (${pct(typF.mean_fall)}) then climbed ${pct(typF.mean_recovery)}, net ${pct(typF.mean_ret)}; ${typF.to_IN} went on to IN`],
+  [`${pctu(dd["OUT-SELL"].underwater_and_rising)}`, `of OUT-SELL sessions the parent was below its peak <em>and</em> rose that day (IN: ${pctu(dd.IN.underwater_and_rising)})`],
+].map(([b, l]) => `<div class="card"><div class="big">${b}</div><div class="lbl">${l}</div></div>`).join("");
+$("ddtab").innerHTML = `<tr><th>Regime</th><th class="n">Share of sessions</th><th class="n">Felt (share of pain)</th><th class="n">Created</th><th class="n">Repaired</th><th class="n">Net</th><th class="n">Parent log return</th></tr>` +
+  R3.map(r => { const x = dd[r]; return `<tr class="${r === "OUT-SELL" ? "hl" : ""}"><td>${pill(r)}</td><td class="n">${pctu(x.session_share)}</td><td class="n">${pctu(x.felt_share)}</td><td class="n">${(x.created_dd * 100).toFixed(0)}</td><td class="n">${(x.repaired_dd * 100).toFixed(0)}</td><td class="n">${((x.repaired_dd - x.created_dd) * 100).toFixed(0)}</td><td class="n">${(x.log_return * 100).toFixed(0)}</td></tr>`; }).join("");
+$("dd-note").innerHTML = `Parent held throughout, 2014-09-01 → 2026-11-20 chained (W2 linked onto W1 at 2019-01-02), mean of the four parents; created, repaired and return in log points. ` +
+  `<b>On the T16 inference page</b> the picture for <code>80-par</code> is the same: OUT-SELL repairs more than it creates in ${repBooks} of 8 book-windows (the parent alone: ${repBooksP} of 8). Its felt share in OUT-SELL is ${pctu(parFeltW("w1"))} in W1 (OUT-SELL = ${pctu(osShareW("w1"))} of sessions) and ${pctu(parFeltW("w2"))} in W2 (${pctu(osShareW("w2"))} of sessions). The W2 share is above OUT-SELL's share of time because <code>80-par</code> sits in gold during OUT-BUY, so OUT-SELL is its only exposed stretch outside IN. Its OUT-SELL-made falls are the ones listed in the short answer.`;
+
+// ---------- section 3
+$("q3-text").innerHTML = `Your reading predicts the return should come late in the spell, as the laggard closes in on its band. It came at the other end. Splitting every OUT-SELL week by how many indices were already BUY and by how far the laggard sat below its band, the parent earned most in k = 0 weeks (${(k0.per_week_pct).toFixed(2)}% a week, ${pctu(k0.hit)} of weeks up) and in weeks when the laggard was far below its band. In k = 2 weeks, with two indices already BUY and the book waiting on the third, it earned ${(k2.per_week_pct).toFixed(2)}% a week. Both splits hold in W1 and in W2. The week-of-spell split does not: in W2 the first two weeks carry everything, in W1 the later weeks do. So timing inside a spell is not a stable pattern.`;
+function grouped(el, rowsW1, rowsW2, order, labels) {
+  const W = 300, rowH = 44, m = { l: 92, r: 54, t: 6, b: 18 }, H = m.t + m.b + rowH * order.length;
+  const vals = [...rowsW1, ...rowsW2].map(r => r.per_week_pct);
+  const mx = Math.max(1.2, ...vals.map(Math.abs)), mn = Math.min(0, ...vals);
+  const lo = Math.min(-0.6, mn), hi = Math.max(mx, 0.6);
+  const x = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+  let g = `<line x1="${x(0)}" x2="${x(0)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--muted)" stroke-width="1"/>`;
+  [lo, 0, hi].forEach(v => g += `<text x="${x(v)}" y="${H - 4}" text-anchor="middle">${v === 0 ? "0" : v.toFixed(1) + "%"}</text>`);
+  order.forEach((key, i) => {
+    const y0 = m.t + i * rowH;
+    g += `<text x="${m.l - 8}" y="${y0 + rowH / 2 + 4}" text-anchor="end" class="t-strong">${labels[i]}</text>`;
+    [[rowsW1, "w1", "W1"], [rowsW2, "w2", "W2"]].forEach(([rows, c, nm], j) => {
+      const r = rows.find(q => String(q.bucket) === String(key)); if (!r) return;
+      const v = r.per_week_pct, yy = y0 + 8 + j * 15, x0 = x(Math.min(0, v)), w = Math.max(2, Math.abs(x(v) - x(0)));
+      const tt = esc(`<b>${labels[i]}</b> · ${nm}<br>${v.toFixed(2)}% a week over ${r.weeks.toFixed(0)} weeks<br>${pctu(r.hit)} of weeks up<br>${pctu(r.share_of_os_logret)} of ${nm}'s OUT-SELL return`);
+      g += `<rect x="${x0}" y="${yy}" width="${w}" height="11" rx="2" fill="var(--${c})" data-tip="${tt}"/>`;
+      g += `<text x="${v >= 0 ? x(v) + 4 : x(v) - 4}" y="${yy + 9}" text-anchor="${v >= 0 ? "start" : "end"}">${r.weeks.toFixed(0)}w</text>`;
+    });
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img">${g}</svg>`; bindTips(el);
+}
+grouped($("b-k"), B.k_W1, B.k_W2, [0, 1, 2], ["k = 0", "k = 1", "k = 2"]);
+grouped($("b-gap"), B.binding_gap_W1, B.binding_gap_W2, ["more than 5% below band", "2-5% below", "within 2%"], [">5% below", "2-5% below", "within 2%"]);
+grouped($("b-wk"), B.wk_in_spell_W1, B.wk_in_spell_W2, ["weeks 1-2", "weeks 3-4", "week 5+"], ["weeks 1-2", "weeks 3-4", "week 5+"]);
+function shareRows(name, title, keys, labels) {
+  return keys.map((k, i) => { const r = bk(name, k); if (!r) return ""; return `<tr><td>${i === 0 ? title : ""}</td><td>${labels ? labels[i] : k}</td><td class="n">${r.weeks.toFixed(0)}</td><td class="n">${r.per_week_pct.toFixed(2)}%</td><td class="n">${pctu(r.hit)}</td><td class="n">${pctu(r.share_of_os_logret)}</td></tr>`; }).join("");
+}
+$("shares").innerHTML = `<tr><th>Split</th><th>Bucket</th><th class="n">Weeks</th><th class="n">Per week</th><th class="n">Weeks up</th><th class="n">Share of return</th></tr>` +
+  shareRows("k", "Indices already BUY", ["0", "1", "2"], ["k = 0", "k = 1", "k = 2"]) +
+  shareRows("binding_gap", "Laggard's gap to band", ["more than 10% below band", "5-10% below", "2-5% below", "within 2%"]) +
+  shareRows("gap_moving", "Laggard's previous week", ["1st week of spell", "laggard fell further last week", "laggard rose toward band last week"]) +
+  shareRows("binding_idx", "Which index is the laggard", ["SC100", "MC100", "Nifty100"], ["Smallcap 100", "Midcap 100", "Nifty 100"]) +
+  shareRows("entry_from", "Spell entered from", ["IN", "OUT-BUY"]) +
+  shareRows("exit_to", "Spell ended in", ["IN", "OUT-BUY", "open"]);
+
+// ---------- section 4
+$("spelltab").innerHTML = `<tr><th>#</th><th>First decision</th><th class="n">Weeks</th><th>From → to</th><th>SELL at entry</th><th class="n">Laggard gap</th><th>k path</th><th class="n">Below peak at entry</th><th class="n">Fall inside</th><th class="n">Climb from low</th><th class="n">Spell</th><th class="n">After</th></tr>` +
+  SP.map(s => `<tr><td class="n">${s.spell}</td><td class="mono">${s.first_decision}</td><td class="n">${s.weeks}</td><td class="nw">${pill(s.prev)} → ${pill(s.next)}</td><td>${s.entry_sells}</td><td class="n">${pct(s.entry_binding_gap)}</td><td class="mono">${s.k_path}</td><td class="n">${pct(s.dd_at_entry)}</td><td class="n">${s.fall < -0.001 ? pct(s.fall) : "–"}</td><td class="n">${pct(s.recovery)}</td><td class="n"><b>${pct(s.ret)}</b></td><td class="n">${s.next ? pct(s.next_ret) : "–"}</td></tr>`).join("");
+
+// ---------- section 5
+const nextIN = D.after_exit.find(a => a.next === "IN");
+$("verdicts").innerHTML = `
+<p><span class="verdict v-yes">holds</span><b>OUT-SELL has a phase where the parent is under water, and a phase where it recovers.</b> Both are there. The parent is below its peak on ${pctu(dd["OUT-SELL"].underwater_share)} of OUT-SELL sessions, and the recovery is where the return comes from.</p>
+<p><span class="verdict v-part">partly</span><b>The drawdown phase happens inside OUT-SELL.</b> For about half the spells it does not: the fall happened in the IN or OUT-BUY weeks before, and OUT-SELL opens at or near the low. In the other ${fell.length} spells the parent fell a further ${pct(typF.mean_fall)} on average. Those few spells (the spells starting ${bigFalls.join(", ")} fell the most) are what T16's drawdown measures pick up for <code>80-par</code>.</p>
+<p><span class="verdict v-no">does not hold</span><b>The return is made as momentum builds up to break the upper band.</b> The return arrives while all three indices are still SELL and the laggard is far below its band. Near the band, and while waiting for the last index with k = 2, the parent earns about nothing. The band break confirms a rebound that has already happened; it does not mark one about to start. Over the IN spell that follows a direct exit, the parent averaged ${pct(nextIN.next_ret)} (${nextIN.spells} spells).</p>
+<p><span class="verdict v-no">does not hold</span><b>OUT-SELL usually ends in IN.</b> ${osT.IN} of ${nDone} (2014-26) and ${osL.IN} of ${nDoneL} (2011-26) did. More often gold turns BUY first and the book waits in OUT-BUY, a median ${med(via)} weeks from OUT-SELL entry to IN. Among exits to IN, Smallcap 100 was the last index to turn BUY ${holdout["Smallcap 100"] || 0} times.</p>
+<p class="note">What would test this cleanly: a pre-registered rule on new weeks, e.g. hold the parent in OUT-SELL only while k = 0 or while the laggard is more than 5% below its band. Both are visible at the time of the decision. Any such rule is post-hoc on these 16 spells.</p>`;
+
+$("foot").innerHTML = `Built by <code>AA/analysis/outsell_anatomy.py</code> and <code>outsell_anatomy_page.py</code> from T16 rev1 evidence (decisions, daily NAVs of hold_parent and the index basket; 0007's W2 starts 2019-01-04), the approved D03 Master signals and D24c MAUc1 weekly signal to 2026-11-20, and the data block of <code>tests/T16/evidence/inference.html</code>. Evidence files in <code>AA/analysis/evidence/outsell_anatomy/</code>. Descriptive, post-hoc, seen data; no null, no chance claim, no finding ID.`;
+</script>
