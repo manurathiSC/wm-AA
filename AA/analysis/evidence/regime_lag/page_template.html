@@ -89,7 +89,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   <div class="answer prose" id="answer"></div>
 
-  <p class="note prose"><b>Terms.</b> IN = Nifty 100, Midcap 100 and Smallcap 100 weekly supertrend all BUY (book holds the parent). OUT-BUY / OUT-SELL = at least one index SELL, and the weekly MCX gold signal BUY / SELL. k = number of indices on BUY. Laggard gap = how far the SELL index furthest from flipping sits below its supertrend line. <b>OUT episode</b> = the whole run of OUT weeks between two IN spells. <b>Parent</b> = the smallcase picked above, held throughout with no switching (2014-18 rebuilt from its baskets, 2019-26 published NAV); "All four" averages SCMO_0003, 0007, 0010 and 0029 with equal weight. <b>80-par</b> = the T16 rev1 rule: parent in IN and OUT-SELL, 80% gold + 20% cash in OUT-BUY. Log points: 10 log points ≈ +10.5% or −9.5%; they add up across periods, which percentages do not.</p>
+  <p class="note prose"><b>Terms.</b> IN = Nifty 100, Midcap 100 and Smallcap 100 weekly supertrend all BUY (book holds the parent). OUT-BUY / OUT-SELL = at least one index SELL, and the weekly MCX gold signal BUY / SELL. k = number of indices on BUY. Laggard gap = how far the SELL index furthest from flipping sits below its supertrend line. <b>OUT episode</b> = the whole run of OUT weeks between two IN spells. <b>Parent</b> = the smallcase picked above, held throughout with no switching (2014-18 rebuilt from its baskets, 2019-26 published NAV); "All four" averages SCMO_0003, 0007, 0010 and 0029 with equal weight. <b>80-orig</b> = today's rule: parent in IN; 80% gold + 20% cash in OUT-BUY; 20% gold + 80% cash in OUT-SELL. <b>80-par</b> = the T16 rev1 rule: the same, except it holds the parent in OUT-SELL. Log points: 10 log points ≈ +10.5% or −9.5%; they add up across periods, which percentages do not.</p>
 
   <h2>1 · Is the parent's drawdown in OUT-SELL worse than elsewhere?</h2>
   <p class="prose" id="q1-text"></p>
@@ -116,6 +116,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <p class="note prose">One column per OUT episode, labelled by exit date and path (S = OUT-SELL, B = OUT-BUY). Below zero: the fall from the last IN peak, split at the exit. Above zero: the rise from the OUT low to the next IN peak, split at the re-entry, with the part before re-entry split by the regime it happened in. <span class="who"></span>, log points. Hover for dates.</p>
   <div class="tablebox"><table id="totals"></table></div>
 
+  <h3>What the book earned while OUT, with gold counted</h3>
+  <p class="prose" id="q2c-text"></p>
+  <div class="chart" id="bookchart"></div>
+  <p class="note prose">Each group is one OUT episode, from the exit session's close to the re-entry session's close, in log points. Rules are T16 rev1's daily NAVs after 20.8 bps round-trip costs; gold = GOLDBEES, cash = the LBES liquid ETF. <span class="who"></span>. Hover for the split by OUT-BUY and OUT-SELL weeks.</p>
+  <div class="tablebox"><table id="booktab"></table></div>
+
   <h2>3 · Can we catch the rallies earlier and cut the drawdowns?</h2>
   <p class="prose" id="q3-text"></p>
   <div class="legend"><span><i style="background:var(--os)"></i>OUT-SELL weeks</span><span><i style="background:var(--ob)"></i>OUT-BUY weeks</span></div>
@@ -134,7 +140,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <li>Seen data and post-hoc splits: 16 OUT-SELL spells and 16 OUT episodes. No null was run, so nothing here is a chance claim.</li>
     <li>Peaks and lows are found afterwards. The breakup is an accounting of what happened, not something a rule could act on.</li>
     <li>Event windows around nearby switches overlap. The four parents share one market.</li>
-    <li>The parent is shown without any sleeve. What a rule earns also depends on gold and cash in OUT weeks: in T16 rev1, 80-par beat holding the parent by 11-18 pp CAGR on 2019-26 and lost 6-11 pp on 2014-18.</li>
+    <li>Sections 1, 2 and 3 follow the parent alone. Only the "with gold counted" table measures the books, and only between exit and re-entry. Over whole windows, T16 rev1 found 80-par beat holding the parent by 11-18 pp CAGR on 2019-26 and lost 6-11 pp on 2014-18.</li>
+    <li>Rule NAVs are chained across the 2019-01-02 seam (W1 and W2 are separate runs). One episode (2018-09 → 2019-03) spans it.</li>
   </ul>
   <div class="foot" id="foot"></div>
 </div>
@@ -150,7 +157,7 @@ const whoText = () => SEL === "mean" ? "mean of the four parents" : `${SEL} ${PI
 const $ = id => document.getElementById(id);
 const pct = (x, d = 1) => x == null ? "–" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
 const pctu = (x, d = 0) => x == null ? "–" : (x * 100).toFixed(d) + "%";
-const lp = (x, d = 0) => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d);
+const lp = (x, d = 0) => { const s = Math.abs(x * 100).toFixed(d); return Number(s) === 0 ? s : (x >= 0 ? "+" : "−") + s; };
 const ab = (x, d = 0) => Math.abs(x * 100).toFixed(d);
 const pill = r => `<span class="pill p-${r}">${r}</span>`;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -191,6 +198,7 @@ $("answer").innerHTML = `<div class="eyebrow" style="margin-bottom:6px">Short an
 <li><b>OUT-SELL is bumpier than IN, but OUT-BUY is where the damage is done.</b> In OUT-SELL weeks the parent drops more than 5% in ${pctu(RW["OUT-SELL"].share_below_m5)} of weeks (IN ${pctu(RW.IN.share_below_m5)}). Its worst week is ${pct(RW["OUT-SELL"].worst_week)} (IN ${pct(RW.IN.worst_week)}, OUT-BUY ${pct(RW["OUT-BUY"].worst_week)}). Its days chained together fell at most ${pct(RD["OUT-SELL"].chained_worst_fall, 0)} (OUT-BUY ${pct(RD["OUT-BUY"].chained_worst_fall, 0)}). It earned ${pct(RD["OUT-SELL"].ann_return, 0)} a year while held${bestRet === "OUT-SELL" ? ", the most of any regime" : ` (best: ${bestRet})`}. It repaired ${RD["OUT-SELL"].repaired_per_100.toFixed(2)} log points of drawdown per day against ${RD["OUT-SELL"].created_per_100.toFixed(2)} created.</li>
 <li><b>Yes, the drawdown in OUT-SELL weeks is mostly inherited.</b> The parent enters an OUT-SELL spell ${ab(cDD)} log points below its peak on average. Of that move, ${lp(cOB)} came in OUT-BUY weeks, ${lp(cIN)} in IN weeks and ${lp(cOS)} in earlier OUT-SELL weeks. When the spell starts from OUT-BUY (gold flipping to SELL), ${pctu(fromOB.OB / fromOB.dd)} of the hole was dug in OUT-BUY.</li>
 <li><b>The switch is late in both directions.</b> Of the parent's fall from an IN peak to its low while OUT, ${pctu(EC.exit_lag_share)} happened before the switch got out (median ${(EC.median_peak_to_exit_sessions / 5).toFixed(0)} weeks from peak to exit). Of the rise from that low to the next IN peak, ${pctu(EC.reentry_lag_share)} happened before it got back in (median ${(EC.median_trough_to_reentry_sessions / 5).toFixed(0)} weeks from low to re-entry). While OUT, the parent moved ${lp(TOT.out_net)} log points net: <b>${lp(TOT["out_in_OUT-SELL"])} in OUT-SELL weeks</b> and ${lp(TOT["out_in_OUT-BUY"])} in OUT-BUY weeks.</li>
+<li><b>Counting the gold changes the OUT-BUY picture, not the OUT-SELL one.</b> In OUT-BUY weeks today's rule (80% gold) earned ${lp(TOT["orig_in_OUT-BUY"])} log points against the parent's ${lp(TOT["out_in_OUT-BUY"])}, so the rally missed there was more than paid for. In OUT-SELL weeks it earned ${lp(TOT["orig_in_OUT-SELL"])} (20% gold, 80% cash) against the parent's ${lp(TOT["out_in_OUT-SELL"])}. Even gold alone made only ${lp(TOT["gold_in_OUT-SELL"])} there. Across all OUT weeks: today's rule ${lp(TOT.orig_out)}, 80-par ${lp(TOT.par_out)}, parent ${lp(TOT.out_net)}.</li>
 <li><b>What can fix it:</b> 80-par already catches the part of the rally that is catchable, the OUT-SELL part. The rest of the missed rally sits in OUT-BUY weeks next to the crashes, and nothing in these splits tells the two apart. Cutting drawdown with a stop-loss inside OUT-SELL does not pay: the parent's growth over the 16 spells is ${pct(sl0.growth, 0)} with no stop and ${pct(Math.min(...SLs.map(s => s.growth)), 0)} to ${pct(Math.max(...SLs.map(s => s.growth)), 0)} with a 3-10% stop. The worst fall inside a spell moves from ${pct(sl0.worst)} to ${rng(SLs.map(s => s.worst))}. The remaining levers need a new pre-registered test; section 3 lists them.</li></ol>`;
 
 // ---------- section 1
@@ -299,9 +307,46 @@ $("totals").innerHTML = `<tr><th>Part of the parent's path, all ${EC.n} OUT epis
 <tr><td>Fall from the IN peak to the exit</td><td class="n">${lp(TOT.fall_before_exit)}</td><td>Taken by every rule (exit lag)</td></tr>
 <tr><td>Fall from the exit to the OUT low</td><td class="n">${lp(TOT.fall_avoided)}</td><td>Avoided by every rule; taken by holding the parent</td></tr>
 <tr><td>Rise from the OUT low to re-entry, in OUT-SELL weeks</td><td class="n">${lp(TOT["missed_in_OUT-SELL"])}</td><td>Caught by 80-par; missed by today's rule (80-orig)</td></tr>
-<tr><td>Rise from the OUT low to re-entry, in OUT-BUY weeks</td><td class="n">${lp(TOT["missed_in_OUT-BUY"])}</td><td>Missed by every switch rule (re-entry lag)</td></tr>
+<tr><td>Rise from the OUT low to re-entry, in OUT-BUY weeks</td><td class="n">${lp(TOT["missed_in_OUT-BUY"])}</td><td>Missed by every switch rule (re-entry lag); the gold sleeve earns instead (next table)</td></tr>
 <tr><td>Rise from re-entry to the next IN peak</td><td class="n">${lp(TOT.rally_caught)}</td><td>Caught by every rule</td></tr>
 <tr><td><b>Parent's net move while OUT</b> (exit → re-entry)</td><td class="n"><b>${lp(TOT.out_net)}</b></td><td>of which OUT-SELL weeks ${lp(TOT["out_in_OUT-SELL"])}, OUT-BUY weeks ${lp(TOT["out_in_OUT-BUY"])}</td></tr>`;
+
+// ---------- section 2c: the book's own return while OUT, gold included
+const HOLD = [
+  ["Parent held (no switch)", "var(--avoid)", "out", e => e["out_in_OUT-BUY"], e => e["out_in_OUT-SELL"]],
+  ["Today's rule (80-orig)", "var(--caught)", "orig", e => e["orig_in_OUT-BUY"], e => e["orig_in_OUT-SELL"]],
+  ["80-par", "var(--missOS)", "par", e => e["par_in_OUT-BUY"], e => e["par_in_OUT-SELL"]],
+  ["Gold alone (GOLDBEES)", "var(--missOB)", "gold", e => e["gold_in_OUT-BUY"], e => e["gold_in_OUT-SELL"]],
+];
+const T_ = k => TOT[k];
+const totOB = { out: T_("out_in_OUT-BUY"), orig: T_("orig_in_OUT-BUY"), par: T_("par_in_OUT-BUY"), gold: T_("gold_in_OUT-BUY"), cash: T_("cash_in_OUT-BUY") };
+const totOS = { out: T_("out_in_OUT-SELL"), orig: T_("orig_in_OUT-SELL"), par: T_("par_in_OUT-SELL"), gold: T_("gold_in_OUT-SELL"), cash: T_("cash_in_OUT-SELL") };
+const sumK = k => totOB[k] + totOS[k];
+$("q2c-text").innerHTML = `The breakup above follows the parent only. In OUT weeks the book holds gold and cash instead, so the right comparison is what the book itself earned between exit and re-entry. <b>In OUT-BUY weeks</b> today's rule (80% gold) earned ${lp(totOB.orig)} log points while the parent netted ${lp(totOB.out)}: gold more than paid for the rally the switch missed there. <b>In OUT-SELL weeks</b> today's rule (only 20% gold, 80% cash) earned ${lp(totOS.orig)} against the parent's ${lp(totOS.out)}. Gold alone would have earned ${lp(totOS.gold)} there, still ${totOS.gold < totOS.out ? "less than" : "more than"} the parent, so in OUT-SELL the parent is the better holding. 80-par, which holds the parent in OUT-SELL and gold in OUT-BUY, earned ${lp(sumK("par"))} across all OUT weeks, against ${lp(sumK("orig"))} for today's rule and ${lp(sumK("out"))} for the parent.`;
+(function bookChart() {
+  const Wd = 960, H = 330, m = { l: 46, r: 10, t: 14, b: 44 };
+  const vals = EP.flatMap(e => HOLD.map(h => h[3](e) + h[4](e)));
+  const lo = Math.floor(Math.min(0, ...vals) * 10) / 10, hi = Math.ceil(Math.max(0, ...vals) * 10) / 10;
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const gw = (Wd - m.l - m.r) / EP.length, bw = Math.min(11, (gw - 8) / HOLD.length);
+  let g = "";
+  for (let v = lo; v <= hi + 1e-9; v += 0.1) g += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" ${Math.abs(v) < 1e-9 ? 'style="stroke:var(--muted)" stroke-width="1.5"' : ""}/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${lp(v)}</text>`;
+  EP.forEach((e, i) => {
+    const x0 = m.l + gw * i + (gw - bw * HOLD.length) / 2;
+    const tt = esc(`<b>OUT ${e.exit} → IN ${e.reentry}</b> (${e.path})<br>` + HOLD.map(h => `${h[0]}: ${lp(h[3](e) + h[4](e))} (OUT-BUY ${lp(h[3](e))}, OUT-SELL ${lp(h[4](e))})`).join("<br>"));
+    HOLD.forEach((h, j) => { const v = h[3](e) + h[4](e), y0 = y(Math.max(0, v)), y1 = y(Math.min(0, v));
+      g += `<rect x="${x0 + j * bw}" y="${y0}" width="${bw - 1.5}" height="${Math.max(1, y1 - y0)}" rx="1.5" fill="${h[1]}" pointer-events="none"/>`; });
+    g += `<rect x="${m.l + gw * i}" y="${m.t}" width="${gw}" height="${H - m.t - m.b}" fill="transparent" data-tip="${tt}"/>`;
+    g += `<text x="${m.l + gw * i + gw / 2}" y="${H - m.b + 15}" text-anchor="middle">${e.exit.slice(0, 7)}</text>`;
+    g += `<text x="${m.l + gw * i + gw / 2}" y="${H - m.b + 29}" text-anchor="middle" class="t-strong">${e.path.replace(/SELL/g, "S").replace(/BUY/g, "B")}</text>`;
+  });
+  $("bookchart").innerHTML = `<div class="legend">${HOLD.map(h => `<span><i style="background:${h[1]}"></i>${h[0]}</span>`).join("")}</div><svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="Return while OUT: parent, today's rule, 80-par and gold per episode">${g}</svg>`;
+  bindTips($("bookchart"));
+})();
+$("booktab").innerHTML = `<tr><th>Holding, exit → re-entry, all ${EC.n} OUT episodes</th><th class="n">OUT-BUY weeks</th><th class="n">OUT-SELL weeks</th><th class="n">All OUT weeks</th><th class="n">vs parent</th></tr>` +
+  [["Parent held (no switch)", "out"], ["Today's rule (80-orig): 80/20 gold/cash in OUT-BUY, 20/80 in OUT-SELL", "orig"],
+   ["80-par: 80/20 gold/cash in OUT-BUY, parent in OUT-SELL", "par"], ["Gold alone (GOLDBEES)", "gold"], ["Cash alone (LBES)", "cash"]]
+  .map(([nm, k]) => `<tr${k === "par" ? ' style="font-weight:600"' : ""}><td>${nm}</td><td class="n">${lp(totOB[k])}</td><td class="n">${lp(totOS[k])}</td><td class="n">${lp(sumK(k))}</td><td class="n">${k === "out" ? "–" : lp(sumK(k) - sumK("out"))}</td></tr>`).join("");
 
 // ---------- section 3
 $("q3-text").innerHTML = `Catching the rally earlier means holding equity in OUT weeks. The question is in which OUT weeks the parent rises without crashing. In OUT-SELL the answer is clear: k = 0 weeks earn ${bkk("OUT-SELL", 0).per_week_pct.toFixed(2)}% a week and the worst week is ${pct(bkk("OUT-SELL", 0).worst_week)}. In OUT-BUY the same state earns ${bkk("OUT-BUY", 0).per_week_pct.toFixed(2)}% a week with a worst week of ${pct(bkk("OUT-BUY", 0).worst_week)}: the rebound weeks and the crash weeks look the same on these signals. That is why holding the parent in OUT-SELL works and holding it in OUT-BUY does not. It also means the gold signal is doing real work in splitting the OUT weeks.`;

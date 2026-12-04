@@ -42,6 +42,20 @@ def runs_of(arr, pred):
     return oa.runs(np.array([pred(x) for x in arr]))
 
 
+_LEVELS = {}
+
+
+def gold_cash_levels(b):
+    """GOLDBEES and cash (LBES) levels on the book's sessions, W1 then W2 (same instruments, so no rescaling)."""
+    if not _LEVELS:
+        fr = [pd.read_csv(oa.AA / "tests" / "T16" / "evidence" / "headline" / w / "regime_basis_levels.csv")
+              for w in ["w1", "w2"]]
+        x = pd.concat(fr).drop_duplicates(["book", "date"], keep="last")
+        for bb, g in x.groupby("book"):
+            _LEVELS[bb] = g.set_index("date")[["GOLDBEES", "cash"]].sort_index()
+    return _LEVELS[b]
+
+
 def per_book(b, dec):
     nav = oa.chained(b, "hold_parent")
     dates = np.array(nav.index.tolist())
@@ -107,6 +121,16 @@ def per_book(b, dec):
                                  "ret": float(path[-1] - 1),
                                  "worst": float((path / np.maximum.accumulate(path) - 1).min())})
 
+    # ---- what the books and gold did while OUT (T16 rev1 rule NAVs at 20.8 bps; GOLDBEES / cash levels
+    #      from T16's regime_basis_levels.csv; all on the parent's sessions)
+    def lvl_run(run):
+        x = oa.chained(b, run).reindex(dates).ffill().values
+        return np.log(x)
+    lvO, lvPar = lvl_run("80-orig"), lvl_run("80-par")
+    lev = gold_cash_levels(b).reindex(dates).ffill()
+    lvG, lvC = np.log(lev["GOLDBEES"].values), np.log(lev["cash"].values)
+    rO, rPar, rG, rC = np.diff(lvO), np.diff(lvPar), np.diff(lvG), np.diff(lvC)
+
     # ---- Q2: OUT episodes (maximal runs of non-IN sessions) between IN spells
     out_runs = oa.runs(reg != "IN")
     in_runs = oa.runs(reg == "IN")
@@ -136,6 +160,11 @@ def per_book(b, dec):
             "missed_in_OUT-SELL": float(reb_r[reb_h == "OUT-SELL"].sum()),
             "missed_in_OUT-BUY": float(reb_r[reb_h == "OUT-BUY"].sum()),
             "path": "-".join(pd.Series(reg[a:z]).loc[lambda s: s != s.shift()].str.replace("OUT-", "").tolist()),
+            # exit -> re-entry, log, split by the regime held: the parent (above), today's rule, 80-par, gold, cash
+            **{f"{nm}_in_{g}": float(rr[a:z][seg_h == g].sum())
+               for nm, rr in [("orig", rO), ("par", rPar), ("gold", rG), ("cash", rC)] for g in ["OUT-BUY", "OUT-SELL"]},
+            "orig_out": float(lvO[z] - lvO[a]), "par_out": float(lvPar[z] - lvPar[a]),
+            "gold_out": float(lvG[z] - lvG[a]),
         })
     return out
 
@@ -222,7 +251,9 @@ def make_view(w, dec, books, sel, write=False):
         epm[c] = ep.groupby(["exit", "reentry"])[c].agg(lambda s: s.mode().iloc[0]).values
     V["episodes"] = epm.to_dict(orient="records")
     tot = epm[["fall_before_exit", "fall_avoided", "rally_missed", "rally_caught", "out_net",
-               "out_in_OUT-SELL", "out_in_OUT-BUY", "missed_in_OUT-SELL", "missed_in_OUT-BUY"]].sum()
+               "out_in_OUT-SELL", "out_in_OUT-BUY", "missed_in_OUT-SELL", "missed_in_OUT-BUY",
+               "orig_out", "par_out", "gold_out"] +
+              [f"{nm}_in_{g}" for nm in ["orig", "par", "gold", "cash"] for g in ["OUT-BUY", "OUT-SELL"]]].sum()
     V["episode_totals"] = tot.to_dict()
     V["episode_counts"] = {"n": int(len(epm)), "out_net_positive": int((epm.out_net > 0).sum()),
                            "median_peak_to_exit_sessions": float(epm.peak_to_exit_sessions.median()),

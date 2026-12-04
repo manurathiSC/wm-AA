@@ -14,6 +14,22 @@ Descriptive, post-hoc, seen data; no null, no chance claim, no finding ID.
 
 OUT-SELL weeks' net is +61 to +68 in every parent.
 
+**Gold counted (added 2026-12-04).** Each OUT episode also records, from exit close to re-entry close and split by the regime held each day, the log return of:
+- T16 rev1's `80-orig` and `80-par` daily NAVs at 20.8 bps (chained W1 → W2 like the parent);
+- GOLDBEES and cash, from T16's `headline/{w1,w2}/regime_basis_levels.csv`.
+
+Totals over the 16 episodes, mean of the four parents (log points):
+
+| Holding | OUT-BUY weeks | OUT-SELL weeks | All OUT weeks |
+|---|---|---|---|
+| Parent | 0 | +65 | +65 |
+| `80-orig` | +64 | +10 | +74 |
+| `80-par` | +63 | +66 | +129 |
+| GOLDBEES | +76 | +30 | +106 |
+| Cash | +18 | +8 | +26 |
+
+The same pattern holds in every parent: in OUT-BUY, `80-orig` earned +63 to +66 against the parent's −26 to +22; in OUT-SELL, gold earned +30 against the parent's +61 to +68.
+
 **Inputs.** As `outsell_anatomy` (T16 rev1 decisions and `hold_parent` daily NAVs; approved D03 / D24c signals to 2026-11-20), plus its `weekly_spans.csv`.
 
 **Method.**
