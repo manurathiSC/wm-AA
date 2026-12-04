@@ -149,7 +149,7 @@ def event_paths(w, dec, kind):
     else:
         ev = [i for i in range(1, len(reg)) if reg[i] == "IN" and reg[i - 1] != "IN"]
     piv = w.pivot(index="span", columns="book", values="r").sort_index()
-    mean_r = piv.mean(axis=1).values            # mean of the four parents' weekly log returns
+    mean_r = piv.mean(axis=1).values            # mean of the selected parents' weekly log returns
     rows = []
     for e in ev:
         lo, hi = e - EVENT_W, e + EVENT_W
@@ -193,80 +193,86 @@ def weekly_loss_table(w):
     return pd.DataFrame(rows)
 
 
-def main():
-    w, dec = decisions()
-    books = {b: per_book(b, dec) for b in oa.BOOKS}
+def make_view(w, dec, books, sel, write=False):
+    """Every page figure for the parents in `sel` (all four -> their mean; one -> that parent)."""
+    V = {}
+    wv = w[w.book.isin(sel)]
+    bs = {b: books[b] for b in sel}
 
-    reg = pd.DataFrame([x for b in books.values() for x in b["regime"]])
-    reg.to_csv(EV / "regime_daily_by_book.csv", index=False)
+    reg = pd.DataFrame([x for b in bs.values() for x in b["regime"]])
     reg_m = reg.groupby("regime").mean(numeric_only=True)
-    ch = pd.DataFrame({b: v["chained"] for b, v in books.items()}).T
-    reg_m["chained_worst_fall"] = ch.mean()
-    wl = weekly_loss_table(w)
-    wl.to_csv(EV / "regime_weekly_by_book.csv", index=False)
+    reg_m["chained_worst_fall"] = pd.DataFrame({b: v["chained"] for b, v in bs.items()}).T.mean()
+    wl = weekly_loss_table(wv)
     wl_m = wl.groupby("regime").mean(numeric_only=True)
-    R["regime_daily"] = reg_m.reset_index().to_dict(orient="records")
-    R["regime_weekly"] = wl_m.reset_index().to_dict(orient="records")
-    print("== per-regime daily (mean of books)\n", reg_m.round(4).to_string())
-    print("\n== per-regime weekly (mean of books)\n", wl_m.round(4).to_string())
+    V["regime_daily"] = reg_m.reset_index().to_dict(orient="records")
+    V["regime_weekly"] = wl_m.reset_index().to_dict(orient="records")
 
-    es = pd.DataFrame([x for b in books.values() for x in b["entry_split"]])
-    es.to_csv(EV / "entry_dd_split_by_book.csv", index=False)
+    es = pd.DataFrame([x for b in bs.values() for x in b["entry_split"]])
     esm = es.groupby(["regime", "entry"]).mean(numeric_only=True).reset_index()
     esm["prev"] = es.groupby(["regime", "entry"])["prev"].first().values
-    esm.to_csv(EV / "entry_dd_split.csv", index=False)
     agg = esm.groupby(["regime", "prev"]).agg(spells=("entry", "size"), dd=("dd_at_entry_log", "mean"),
                                               IN=("made_in_IN", "mean"), OB=("made_in_OUT-BUY", "mean"),
                                               OS=("made_in_OUT-SELL", "mean")).reset_index()
-    R["entry_split"] = agg.to_dict(orient="records")
-    R["entry_split_spells"] = esm[esm.regime == "OUT-SELL"].to_dict(orient="records")
-    print("\n== drawdown carried into each spell, by where it was made (log, mean of spells)\n", agg.round(4).to_string())
+    V["entry_split"] = agg.to_dict(orient="records")
 
-    ep = pd.DataFrame([x for b in books.values() for x in b["episodes"]])
-    ep.to_csv(EV / "out_episodes_by_book.csv", index=False)
+    ep = pd.DataFrame([x for b in bs.values() for x in b["episodes"]])
     epm = ep.groupby(["exit", "reentry"]).mean(numeric_only=True).reset_index()
     epm["path"] = ep.groupby(["exit", "reentry"])["path"].first().values
     for c in ["peak", "trough", "next_peak"]:
         epm[c] = ep.groupby(["exit", "reentry"])[c].agg(lambda s: s.mode().iloc[0]).values
-    epm.to_csv(EV / "out_episodes.csv", index=False)
-    R["episodes"] = epm.to_dict(orient="records")
+    V["episodes"] = epm.to_dict(orient="records")
     tot = epm[["fall_before_exit", "fall_avoided", "rally_missed", "rally_caught", "out_net",
                "out_in_OUT-SELL", "out_in_OUT-BUY", "missed_in_OUT-SELL", "missed_in_OUT-BUY"]].sum()
-    R["episode_totals"] = tot.to_dict()
-    R["episode_counts"] = {"n": int(len(epm)), "out_net_positive": int((epm.out_net > 0).sum()),
+    V["episode_totals"] = tot.to_dict()
+    V["episode_counts"] = {"n": int(len(epm)), "out_net_positive": int((epm.out_net > 0).sum()),
                            "median_peak_to_exit_sessions": float(epm.peak_to_exit_sessions.median()),
                            "median_trough_to_reentry_sessions": float(epm.trough_to_reentry_sessions.median()),
                            "exit_lag_share": float(tot.fall_before_exit / (tot.fall_before_exit + tot.fall_avoided)),
                            "reentry_lag_share": float(tot.rally_missed / (tot.rally_missed + tot.rally_caught))}
-    print("\n== OUT episodes (mean of books)\n", epm[["exit", "reentry", "path", "fall_before_exit", "fall_avoided", "rally_missed",
-                                                    "rally_caught", "out_net", "missed_in_OUT-SELL", "missed_in_OUT-BUY",
-                                                    "peak_to_exit_sessions", "trough_to_reentry_sessions"]].round(3).to_string())
-    print("\n== totals (log)\n", tot.round(3).to_string(), "\n", R["episode_counts"])
 
     for kind in ["exit", "reentry"]:
-        R[f"event_{kind}"] = event_paths(w, dec, kind)
-        p = np.array([x["path"] for x in R[f"event_{kind}"]])
-        print(f"\n== event {kind}: {len(p)} events; mean path at -20,-8,-4,-1,0,+4,+8,+20:",
-              np.round(p.mean(axis=0)[[0, 12, 16, 19, 20, 24, 28, 40]], 3))
+        V[f"event_{kind}"] = event_paths(wv, dec, kind)
 
-    bk = bucket_all(w)
-    for k, t in bk.items():
-        t.to_csv(EV / f"out_weeks_by_{k}.csv", index=False)
-        print(f"\n== all OUT weeks by regime x {k}\n", t.round(4).to_string())
-    R["out_buckets"] = {k: t.to_dict(orient="records") for k, t in bk.items()}
+    bk = bucket_all(wv)
+    V["out_buckets"] = {k: t.to_dict(orient="records") for k, t in bk.items()}
 
-    st = pd.DataFrame([x for b in books.values() for x in b["stops"]])
-    st.to_csv(EV / "outsell_stoploss_by_book.csv", index=False)
+    st = pd.DataFrame([x for b in bs.values() for x in b["stops"]])
     sm = st.groupby(["stop", "spell", "start"]).agg(ret=("ret", "mean"), worst=("worst", "mean"),
                                                     hit=("hit", "mean")).reset_index()
-    sm.to_csv(EV / "outsell_stoploss.csv", index=False)
     stot = st.groupby(["stop", "book"]).agg(growth=("ret", lambda x: float(np.prod(1 + x) - 1)),
                                             worst=("worst", "min"), stops=("hit", "sum")).groupby("stop").mean()
-    stot["worst_spell_mean"] = sm.groupby("stop")["worst"].min()
-    R["stoploss"] = stot.reset_index().to_dict(orient="records")
-    R["stoploss_spells"] = sm.to_dict(orient="records")
-    print("\n== stop-loss inside OUT-SELL (parent held; growth over all 16 spells, mean of books)\n", stot.round(4).to_string())
+    V["stoploss"] = stot.reset_index().to_dict(orient="records")
 
+    if write:   # the all-books CSVs (the mean view's inputs and results)
+        reg.to_csv(EV / "regime_daily_by_book.csv", index=False)
+        wl.to_csv(EV / "regime_weekly_by_book.csv", index=False)
+        es.to_csv(EV / "entry_dd_split_by_book.csv", index=False)
+        esm.to_csv(EV / "entry_dd_split.csv", index=False)
+        ep.to_csv(EV / "out_episodes_by_book.csv", index=False)
+        epm.to_csv(EV / "out_episodes.csv", index=False)
+        for k, t in bk.items():
+            t.to_csv(EV / f"out_weeks_by_{k}.csv", index=False)
+        st.to_csv(EV / "outsell_stoploss_by_book.csv", index=False)
+        sm.to_csv(EV / "outsell_stoploss.csv", index=False)
+        print("== per-regime daily\n", reg_m.round(4).to_string())
+        print("\n== per-regime weekly\n", wl_m.round(4).to_string())
+        print("\n== drawdown carried into each spell (log)\n", agg.round(4).to_string())
+        print("\n== OUT episode totals (log)\n", tot.round(3).to_string(), "\n", V["episode_counts"])
+        print("\n== stop-loss inside OUT-SELL\n", stot.round(4).to_string())
+    return V
+
+
+def main():
+    w, dec = decisions()
+    books = {b: per_book(b, dec) for b in oa.BOOKS}
+    mean_view = make_view(w, dec, books, oa.BOOKS, write=True)
+    R.update(mean_view)                     # top level = the mean of the four parents
+    R["views"] = {"mean": mean_view}
+    for b in oa.BOOKS:
+        R["views"][b] = make_view(w, dec, books, [b])
+        c = R["views"][b]["episode_counts"]
+        print(f"{b}: exit lag {c['exit_lag_share']:.2f}, re-entry lag {c['reentry_lag_share']:.2f}, "
+              f"OUT net {R['views'][b]['episode_totals']['out_net']:.2f}")
     (EV / "summary.json").write_text(json.dumps(R, indent=1, default=str))
 
 

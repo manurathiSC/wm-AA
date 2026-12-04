@@ -8,6 +8,12 @@ Descriptive, post-hoc, seen data; no null, no chance claim, no finding ID.
 
 **Reproduce.** From `AA/`: `python analysis/outsell_anatomy.py && python analysis/regime_lag.py && python analysis/regime_lag_page.py`. Page: `regime_lag.html` (from `page_template.html`), published at https://claude.ai/artifact/5pESex8idX6G15MT9o9B6U.
 
+**Per-smallcase views (added 2026-12-04).** `summary.json` holds `views` (`mean` plus one per parent: SCMO_0003, 0007, 0010, 0029), each with every page figure computed for that parent alone. The top-level keys are the `mean` view. The page has a picker, and every chart, table and sentence redraws for the chosen view. Per parent, two numbers differ from the mean:
+- OUT-BUY weeks' net while OUT: −10 / −26 / +14 / +22 log pts (0003 / 0007 / 0010 / 0029).
+- Exit lag: 34-39%.
+
+OUT-SELL weeks' net is +61 to +68 in every parent.
+
 **Inputs.** As `outsell_anatomy` (T16 rev1 decisions and `hold_parent` daily NAVs; approved D03 / D24c signals to 2026-11-20), plus its `weekly_spans.csv`.
 
 **Method.**

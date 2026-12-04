@@ -65,6 +65,14 @@ td.worst::after { content: " ▲"; color: var(--lagfall); font-size: 10px; }
 .t-yes { color: var(--in); } .t-no { color: var(--lagfall); } .t-open { color: var(--ob); }
 #tip { position: fixed; pointer-events: none; background: var(--panel); color: var(--fg); border: 1px solid var(--rule); border-radius: 6px;
   padding: 7px 9px; font-size: 12.5px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,0,0,.14); z-index: 20; max-width: 320px; }
+.picker { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding: 10px 0; margin: 8px 0 0; border-bottom: 1px solid var(--rule); }
+.picker .lbl { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 16px; border: 1px solid var(--rule); background: var(--panel); color: var(--fg); cursor: pointer; }
+.tabs button b { font-family: var(--font-mono); font-weight: 500; margin-right: 4px; }
+.tabs button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tabs button:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
 .foot { margin-top: 40px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
 @media (max-width: 560px) { h1 { font-size: 25px; } }
 </style>
@@ -74,19 +82,24 @@ td.worst::after { content: " ▲"; color: var(--lagfall); font-size: 10px; }
   <h1>Switch Lag Breakup</h1>
   <p class="sub prose">Follow-up to <a href="https://claude.ai/artifact/CiPmmMSbKF31K8DHr4rd4J" target="_blank" rel="noopener">OUT-SELL Anatomy</a>. It answers two questions. Is the parent's drawdown in OUT-SELL weeks worse than in the other regimes? Does the supertrend switch react late, and where does that leave the parent's return?</p>
 
+  <div class="picker">
+    <div class="lbl">Smallcase: every chart, table and sentence below redraws for the one picked</div>
+    <div class="tabs" id="tabs" role="group" aria-label="Pick a smallcase"></div>
+  </div>
+
   <div class="answer prose" id="answer"></div>
 
-  <p class="note prose"><b>Terms.</b> IN = Nifty 100, Midcap 100 and Smallcap 100 weekly supertrend all BUY (book holds the parent). OUT-BUY / OUT-SELL = at least one index SELL, and the weekly MCX gold signal BUY / SELL. k = number of indices on BUY. Laggard gap = how far the SELL index furthest from flipping sits below its supertrend line. <b>OUT episode</b> = the whole run of OUT weeks between two IN spells. <b>Parent</b> = SCMO_0003, 0007, 0010, 0029 held throughout, averaged (2014-18 rebuilt, 2019-26 published). <b>80-par</b> = the T16 rev1 rule: parent in IN and OUT-SELL, 80% gold + 20% cash in OUT-BUY. Log points: 10 log points ≈ +10.5% or −9.5%; they add up across periods, which percentages do not.</p>
+  <p class="note prose"><b>Terms.</b> IN = Nifty 100, Midcap 100 and Smallcap 100 weekly supertrend all BUY (book holds the parent). OUT-BUY / OUT-SELL = at least one index SELL, and the weekly MCX gold signal BUY / SELL. k = number of indices on BUY. Laggard gap = how far the SELL index furthest from flipping sits below its supertrend line. <b>OUT episode</b> = the whole run of OUT weeks between two IN spells. <b>Parent</b> = the smallcase picked above, held throughout with no switching (2014-18 rebuilt from its baskets, 2019-26 published NAV); "All four" averages SCMO_0003, 0007, 0010 and 0029 with equal weight. <b>80-par</b> = the T16 rev1 rule: parent in IN and OUT-SELL, 80% gold + 20% cash in OUT-BUY. Log points: 10 log points ≈ +10.5% or −9.5%; they add up across periods, which percentages do not.</p>
 
   <h2>1 · Is the parent's drawdown in OUT-SELL worse than elsewhere?</h2>
   <p class="prose" id="q1-text"></p>
   <div class="tablebox"><table id="score"></table></div>
-  <p class="note prose">Parent held throughout, mean of the four parents. Daily figures on sessions (return of a session belongs to the regime held at the previous close). Weekly figures on decision-to-decision weeks. ▲ marks the worst regime on that row. "Own curve" chains together only that regime's days and measures its deepest fall, so a longer regime has more room to fall.</p>
+  <p class="note prose">Parent held throughout, <span class="who"></span>. Daily figures on sessions (return of a session belongs to the regime held at the previous close). Weekly figures on decision-to-decision weeks. ▲ marks the worst regime on that row. "Own curve" chains together only that regime's days and measures its deepest fall, so a longer regime has more room to fall.</p>
 
   <h3>Where the drawdown carried into a spell was made</h3>
   <p class="prose" id="q1b-text"></p>
   <div class="chart" id="carry"></div>
-  <p class="note prose">For each spell: from the parent's last peak to the spell's first session, the parent's log return split by the regime held on each day. The parts add up to the drawdown on entry. Mean over spells and over the four parents.</p>
+  <p class="note prose">For each spell: from the parent's last peak to the spell's first session, the parent's log return split by the regime held on each day. The parts add up to the drawdown on entry (the number beside each bar). A regime that added return instead of losing it is not drawn, so a bar can run slightly past its number. Mean over spells; <span class="who"></span>.</p>
 
   <h2>2 · Does the switch react late?</h2>
   <p class="prose" id="q2-text"></p>
@@ -94,13 +107,13 @@ td.worst::after { content: " ▲"; color: var(--lagfall); font-size: 10px; }
     <div class="chart"><div class="panel-title">Parent around the switch going OUT</div><div id="ev-exit"></div></div>
     <div class="chart"><div class="panel-title">Parent around the switch coming back IN</div><div id="ev-in"></div></div>
   </div>
-  <p class="note prose">Parent level relative to the trade session of the switch (0 = the week the book acts), mean of the four parents. Thin lines are single events, the thick line their average. Weeks before 0 are what happened before the signal acted.</p>
+  <p class="note prose">Parent level relative to the trade session of the switch (0 = the week the book acts), <span class="who"></span>. Thin lines are single events, the thick line their average. Weeks before 0 are what happened before the signal acted.</p>
   <div class="cards" id="lagcards"></div>
 
   <h3>The parent's return around every OUT episode</h3>
   <p class="prose" id="q2b-text"></p>
   <div class="chart" id="episodes"></div>
-  <p class="note prose">One column per OUT episode, labelled by exit date and path (S = OUT-SELL, B = OUT-BUY). Below zero: the fall from the last IN peak, split at the exit. Above zero: the rise from the OUT low to the next IN peak, split at the re-entry, with the part before re-entry split by the regime it happened in. Mean of the four parents, log points. Hover for dates.</p>
+  <p class="note prose">One column per OUT episode, labelled by exit date and path (S = OUT-SELL, B = OUT-BUY). Below zero: the fall from the last IN peak, split at the exit. Above zero: the rise from the OUT low to the next IN peak, split at the re-entry, with the part before re-entry split by the regime it happened in. <span class="who"></span>, log points. Hover for dates.</p>
   <div class="tablebox"><table id="totals"></table></div>
 
   <h2>3 · Can we catch the rallies earlier and cut the drawdowns?</h2>
@@ -110,10 +123,10 @@ td.worst::after { content: " ▲"; color: var(--lagfall); font-size: 10px; }
     <div class="chart"><div class="panel-title">Parent per week, by k</div><div id="bk"></div></div>
     <div class="chart"><div class="panel-title">Parent per week, by the laggard's gap to its band</div><div id="bg"></div></div>
   </div>
-  <p class="note prose">Average weekly return of the parent in OUT weeks, mean of the four parents; labels give weeks and the worst single week.</p>
+  <p class="note prose">Average weekly return of the parent in OUT weeks, <span class="who"></span>; labels give weeks and the worst single week.</p>
   <h3>A stop-loss on the parent inside OUT-SELL</h3>
   <div class="tablebox"><table id="stops"></table></div>
-  <p class="note prose">The parent is held from each OUT-SELL spell's first session (as 80-par does). It is sold for the rest of that spell once it closes the stop level below its entry level. Stopped days earn 0 (cash's ~0.1% a week is ignored). Growth = all 16 spells compounded, mean of the four parents.</p>
+  <p class="note prose">The parent is held from each OUT-SELL spell's first session (as 80-par does). It is sold for the rest of that spell once it closes the stop level below its entry level. Stopped days earn 0 (cash's ~0.1% a week is ignored). Growth = all 16 spells compounded, <span class="who"></span>.</p>
   <div class="fix" id="fixes"></div>
 
   <h2>What this does not tell us</h2>
@@ -128,7 +141,12 @@ td.worst::after { content: " ▲"; color: var(--lagfall); font-size: 10px; }
 <div id="tip" hidden></div>
 
 <script>
-const D = /*DATA*/null;
+const ALL = /*DATA*/null;
+const PICKS = [["mean", "All four", "mean"], ["SCMO_0003", "0003", "Growth at a Fair Price"], ["SCMO_0007", "0007", "Smallcap Quality & Growth"],
+               ["SCMO_0010", "0010", "Value & Momentum"], ["SCMO_0029", "0029", "GEM-Q"]];
+let SEL = "mean", D = ALL.views.mean;
+try { const s = localStorage.getItem("lag-pick"); if (s && ALL.views[s]) { SEL = s; D = ALL.views[s]; } } catch (e) {}
+const whoText = () => SEL === "mean" ? "mean of the four parents" : `${SEL} ${PICKS.find(p => p[0] === SEL)[2]} only`;
 const $ = id => document.getElementById(id);
 const pct = (x, d = 1) => x == null ? "–" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
 const pctu = (x, d = 0) => x == null ? "–" : (x * 100).toFixed(d) + "%";
@@ -144,7 +162,13 @@ function bindTips(root) { root.querySelectorAll("[data-tip]").forEach(el => {
   el.addEventListener("mouseenter", e => { tip.innerHTML = el.dataset.tip; tip.hidden = false; moveTip(e); });
   el.addEventListener("mousemove", moveTip); el.addEventListener("mouseleave", () => tip.hidden = true); }); }
 const REG = ["IN", "OUT-BUY", "OUT-SELL"];
-const RD = Object.fromEntries(D.regime_daily.map(r => [r.regime, r]));
+$("tabs").innerHTML = PICKS.map(([k, short, nm]) => `<button type="button" id="pick-${k}" data-k="${k}" aria-pressed="false">${k === "mean" ? `<b>All four</b>mean` : `<b>${short}</b>${nm}`}</button>`).join("");
+$("tabs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  SEL = b.dataset.k; D = ALL.views[SEL]; try { localStorage.setItem("lag-pick", SEL); } catch (e) {} render(); }));
+function render() {
+$("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === SEL)));
+document.querySelectorAll(".who").forEach(s => s.textContent = whoText());
+const RD =Object.fromEntries(D.regime_daily.map(r => [r.regime, r]));
 const RW = Object.fromEntries(D.regime_weekly.map(r => [r.regime, r]));
 const ES = D.entry_split, EP = D.episodes, TOT = D.episode_totals, EC = D.episode_counts;
 const evMean = ev => ev[0].path.map((_, i) => ev.reduce((s, e) => s + e.path[i], 0) / ev.length);
@@ -155,19 +179,22 @@ const nOS = osCarry.reduce((s, r) => s + r.spells, 0);
 const wavg = (rows, f) => rows.reduce((s, r) => s + r.spells * f(r), 0) / rows.reduce((s, r) => s + r.spells, 0);
 const cIN = wavg(osCarry, r => r.IN), cOB = wavg(osCarry, r => r.OB), cOS = wavg(osCarry, r => r.OS), cDD = wavg(osCarry, r => r.dd);
 const fromOB = osCarry.find(r => r.prev === "OUT-BUY"), fromIN = osCarry.find(r => r.prev === "IN");
-const SL = D.stoploss, sl0 = SL.find(s => s.stop === 0);
+const bestRet = REG.reduce((a, r) => RD[r].ann_return > RD[a].ann_return ? r : a, "IN");
+const worstChain = REG.reduce((a, r) => RD[r].chained_worst_fall < RD[a].chained_worst_fall ? r : a, "IN");
+const rng = a => { const lo = pct(Math.min(...a)), hi = pct(Math.max(...a)); return lo === hi ? lo : `between ${lo} and ${hi}`; };
+const SL = D.stoploss, sl0 = SL.find(s => s.stop === 0), SLs = SL.filter(s => s.stop > 0);
 const B = D.out_buckets;
 const bkk = (reg, k) => B.k.find(r => r.regime === reg && String(r.k) === String(k));
 
 // ---------- answer
 $("answer").innerHTML = `<div class="eyebrow" style="margin-bottom:6px">Short answer</div><ol>
-<li><b>OUT-SELL is bumpier than IN, but OUT-BUY is where the damage is done.</b> In OUT-SELL weeks the parent drops more than 5% in ${pctu(RW["OUT-SELL"].share_below_m5)} of weeks (IN ${pctu(RW.IN.share_below_m5)}). Its worst week is ${pct(RW["OUT-SELL"].worst_week)}, close to IN's ${pct(RW.IN.worst_week)} and far from OUT-BUY's ${pct(RW["OUT-BUY"].worst_week)}. Its days chained together fell at most ${pct(RD["OUT-SELL"].chained_worst_fall, 0)} (OUT-BUY ${pct(RD["OUT-BUY"].chained_worst_fall, 0)}), and it earned ${pct(RD["OUT-SELL"].ann_return, 0)} a year, the most of any regime. It repairs more drawdown per day than it creates, the only regime that does by a clear margin.</li>
-<li><b>Yes, the drawdown in OUT-SELL weeks is mostly inherited.</b> The parent enters an OUT-SELL spell ${ab(cDD)} log points below its peak on average. ${ab(cOB)} of those were lost in OUT-BUY weeks, ${ab(cIN)} in IN weeks and ${ab(cOS)} in earlier OUT-SELL weeks. When the spell starts from OUT-BUY (gold flipping to SELL), ${pctu(fromOB.OB / fromOB.dd)} of the hole was dug in OUT-BUY.</li>
-<li><b>The switch is late in both directions.</b> Of the parent's fall from an IN peak to its low while OUT, ${pctu(EC.exit_lag_share)} happened before the switch got out (median ${(EC.median_peak_to_exit_sessions / 5).toFixed(0)} weeks from peak to exit). Of the rise from that low to the next IN peak, ${pctu(EC.reentry_lag_share)} happened before it got back in (median ${(EC.median_trough_to_reentry_sessions / 5).toFixed(0)} weeks from low to re-entry). While OUT, the parent gained ${lp(TOT.out_net)} log points net, and <b>all of it came in OUT-SELL weeks</b> (${lp(TOT["out_in_OUT-SELL"])}). In OUT-BUY weeks it netted ${lp(TOT["out_in_OUT-BUY"])}.</li>
-<li><b>What can fix it:</b> 80-par already catches the part of the rally that is catchable, the OUT-SELL part. The rest of the missed rally sits in OUT-BUY weeks next to the crashes, and nothing in these splits tells the two apart. Cutting drawdown with a stop-loss inside OUT-SELL backfires: the parent's growth over the spells drops from ${pct(sl0.growth, 0)} to ${pct(Math.max(...SL.filter(s => s.stop > 0).map(s => s.growth)), 0)} or less, and the worst fall hardly improves. The remaining levers need a new pre-registered test; section 3 lists them.</li></ol>`;
+<li><b>OUT-SELL is bumpier than IN, but OUT-BUY is where the damage is done.</b> In OUT-SELL weeks the parent drops more than 5% in ${pctu(RW["OUT-SELL"].share_below_m5)} of weeks (IN ${pctu(RW.IN.share_below_m5)}). Its worst week is ${pct(RW["OUT-SELL"].worst_week)} (IN ${pct(RW.IN.worst_week)}, OUT-BUY ${pct(RW["OUT-BUY"].worst_week)}). Its days chained together fell at most ${pct(RD["OUT-SELL"].chained_worst_fall, 0)} (OUT-BUY ${pct(RD["OUT-BUY"].chained_worst_fall, 0)}). It earned ${pct(RD["OUT-SELL"].ann_return, 0)} a year while held${bestRet === "OUT-SELL" ? ", the most of any regime" : ` (best: ${bestRet})`}. It repaired ${RD["OUT-SELL"].repaired_per_100.toFixed(2)} log points of drawdown per day against ${RD["OUT-SELL"].created_per_100.toFixed(2)} created.</li>
+<li><b>Yes, the drawdown in OUT-SELL weeks is mostly inherited.</b> The parent enters an OUT-SELL spell ${ab(cDD)} log points below its peak on average. Of that move, ${lp(cOB)} came in OUT-BUY weeks, ${lp(cIN)} in IN weeks and ${lp(cOS)} in earlier OUT-SELL weeks. When the spell starts from OUT-BUY (gold flipping to SELL), ${pctu(fromOB.OB / fromOB.dd)} of the hole was dug in OUT-BUY.</li>
+<li><b>The switch is late in both directions.</b> Of the parent's fall from an IN peak to its low while OUT, ${pctu(EC.exit_lag_share)} happened before the switch got out (median ${(EC.median_peak_to_exit_sessions / 5).toFixed(0)} weeks from peak to exit). Of the rise from that low to the next IN peak, ${pctu(EC.reentry_lag_share)} happened before it got back in (median ${(EC.median_trough_to_reentry_sessions / 5).toFixed(0)} weeks from low to re-entry). While OUT, the parent moved ${lp(TOT.out_net)} log points net: <b>${lp(TOT["out_in_OUT-SELL"])} in OUT-SELL weeks</b> and ${lp(TOT["out_in_OUT-BUY"])} in OUT-BUY weeks.</li>
+<li><b>What can fix it:</b> 80-par already catches the part of the rally that is catchable, the OUT-SELL part. The rest of the missed rally sits in OUT-BUY weeks next to the crashes, and nothing in these splits tells the two apart. Cutting drawdown with a stop-loss inside OUT-SELL does not pay: the parent's growth over the 16 spells is ${pct(sl0.growth, 0)} with no stop and ${pct(Math.min(...SLs.map(s => s.growth)), 0)} to ${pct(Math.max(...SLs.map(s => s.growth)), 0)} with a 3-10% stop. The worst fall inside a spell moves from ${pct(sl0.worst)} to ${rng(SLs.map(s => s.worst))}. The remaining levers need a new pre-registered test; section 3 lists them.</li></ol>`;
 
 // ---------- section 1
-$("q1-text").innerHTML = `Comparing the regimes per day and per week, so that their different lengths do not distort the picture. OUT-SELL has more bad days and weeks than IN, about as many as OUT-BUY. But its losses are smaller at the extreme and it earns the most. OUT-BUY is the regime with the deep falls and no net return.`;
+$("q1-text").innerHTML = `Comparing the regimes per day and per week, so that their different lengths do not distort the picture. Falls of 5% or more came in ${pctu(RW["OUT-SELL"].share_below_m5, 1)} of OUT-SELL weeks, against ${pctu(RW.IN.share_below_m5, 1)} of IN weeks and ${pctu(RW["OUT-BUY"].share_below_m5, 1)} of OUT-BUY weeks. The deepest falls belong to ${worstChain} (its own days chained fell ${pct(RD[worstChain].chained_worst_fall, 0)}). The highest return while held belongs to ${bestRet} (${pct(RD[bestRet].ann_return, 0)} a year).`;
 const rows = [
   ["Annual return while in the regime", r => RD[r].ann_return, v => pct(v, 1), "low"],
   ["Annual volatility", r => RD[r].ann_vol, v => pctu(v, 1), "high"],
@@ -182,7 +209,7 @@ const rows = [
   ["Drawdown repaired per day (log pts)", r => RD[r].repaired_per_100, v => v.toFixed(2), "low"],
   ["Deepest fall of its own chained days", r => RD[r].chained_worst_fall, v => pct(v, 0), "low"],
 ];
-$("score").innerHTML = `<tr><th>Measure (parent, mean of four)</th>${REG.map(r => `<th class="n">${pill(r)}</th>`).join("")}</tr>` +
+$("score").innerHTML = `<tr><th>Measure (${whoText()})</th>${REG.map(r => `<th class="n">${pill(r)}</th>`).join("")}</tr>` +
   rows.map(([lbl, f, fmt, bad]) => { const vals = REG.map(f); const worst = bad === "high" ? Math.max(...vals) : Math.min(...vals);
     return `<tr><td>${lbl}</td>${vals.map(v => `<td class="n ${v === worst ? "worst" : ""}">${fmt(v)}</td>`).join("")}</tr>`; }).join("") +
   `<tr><td>Sessions in 2014-26</td>${REG.map(r => `<td class="n">${RD[r].sessions.toFixed(0)}</td>`).join("")}</tr>`;
@@ -212,7 +239,7 @@ $("q1b-text").innerHTML = `Your reading is right. Most of the drawdown the paren
 })();
 
 // ---------- section 2
-$("q2-text").innerHTML = `Yes, on both sides. The parent averages ${pct(at(mExit, -4))} higher four weeks before the switch goes OUT than on the day it acts: part of the fall is taken before the exit. Coming back, the parent is ${pct(-at(mIn, -4) / (1 + at(mIn, -4)))} up over the four weeks before re-entry, and ${pct(-at(mIn, -8) / (1 + at(mIn, -8)))} up over the eight weeks before. The trend still pays after re-entry (${pct(at(mIn, 20))} over the next 20 weeks), so the signal is late but not useless.`;
+$("q2-text").innerHTML = `Yes, on both sides. The parent averages ${pct(at(mExit, -4))} higher four weeks before the switch goes OUT than on the day it acts: part of the fall is taken before the exit. Coming back, the parent is ${pct(-at(mIn, -4) / (1 + at(mIn, -4)))} up over the four weeks before re-entry, and ${pct(-at(mIn, -8) / (1 + at(mIn, -8)))} up over the eight weeks before. ${at(mIn, 20) > 0 ? `The trend still pays after re-entry (${pct(at(mIn, 20))} over the next 20 weeks), so the signal is late but not useless.` : `After re-entry the parent moved ${pct(at(mIn, 20))} over the next 20 weeks.`}`;
 function eventChart(el, ev, mean, color) {
   const Wd = 470, H = 250, m = { l: 44, r: 12, t: 12, b: 30 };
   const all = ev.flatMap(e => e.path).concat(mean).map(Math.expm1);
@@ -303,11 +330,13 @@ $("stops").innerHTML = `<tr><th>Stop below the spell's entry level</th><th class
   SL.map(s => `<tr${s.stop === 0 ? ' style="font-weight:600"' : ""}><td>${s.stop === 0 ? "none (80-par)" : pctu(s.stop) + " stop"}</td><td class="n">${pct(s.growth, 0)}</td><td class="n">${pct(s.worst)}</td><td class="n">${s.stops.toFixed(1)}</td></tr>`).join("");
 const k2OB = bkk("OUT-BUY", 2), k2OS = bkk("OUT-SELL", 2);
 $("fixes").innerHTML = `
-<div><span class="tag t-yes">supported</span><b>Hold the parent through OUT-SELL (80-par).</b> This is the rally that can be caught: ${lp(TOT["missed_in_OUT-SELL"])} log points missed by today's rule, and OUT-SELL is where the parent's whole net gain while OUT came from. T16 rev1 already found it beat 80-orig by 5-11 pp CAGR in every book of both windows. It is still post-hoc, so the next step is to run it on new weeks as they come.</div>
+<div><span class="tag t-yes">supported</span><b>Hold the parent through OUT-SELL (80-par).</b> This is the rally that can be caught: ${lp(TOT["missed_in_OUT-SELL"])} log points missed by today's rule. OUT-SELL weeks gave the parent ${lp(TOT["out_in_OUT-SELL"])} log points while OUT, against ${lp(TOT["out_in_OUT-BUY"])} in OUT-BUY weeks. T16 rev1 already found it beat 80-orig by 5-11 pp CAGR in every book of both windows. It is still post-hoc, so the next step is to run it on new weeks as they come.</div>
 <div><span class="tag t-no">not supported</span><b>Re-enter earlier on 2 of 3 indices BUY.</b> With k = 2 and no third index yet, the parent earned ${k2OB.per_week_pct.toFixed(2)}% a week in OUT-BUY and ${k2OS.per_week_pct.toFixed(2)}% in OUT-SELL. Waiting for the third index costs little. T13 found the same on 2014-18.</div>
 <div><span class="tag t-no">not supported</span><b>Buy the dip in OUT-BUY (k = 0 or far below the band).</b> The same state contains the 2020 crash: worst week ${pct(bkk("OUT-BUY", 0).worst_week)}, and only ${bkk("OUT-BUY", 0).per_week_pct.toFixed(2)}% a week on average.</div>
 <div><span class="tag t-no">not supported</span><b>A stop-loss on the parent inside OUT-SELL.</b> The falls are fast, so the stop fires near the low and misses the climb back (table above).</div>
 <div><span class="tag t-open">untested</span><b>A faster equity signal.</b> A lower supertrend multiplier, or a daily read for exits only, would cut the ${pctu(EC.exit_lag_share)} exit lag, at the price of more whipsaws. It needs the signals recomputed on the approved prices and a pre-registered test with a random-timing null (a T17). It should be measured on both lags shown here.</div>
 <div><span class="tag t-open">untested</span><b>Partial exposure in OUT-BUY instead of all-or-nothing.</b> For example, keep some of the parent in OUT-BUY when k ≥ 1. The OUT-BUY rally (${lp(TOT["missed_in_OUT-BUY"])} log points) is the biggest piece left on the table, but OUT-BUY netted ${lp(TOT["out_in_OUT-BUY"])} for the parent. The only gain would be a smoother path, which needs its own test.</div>`;
 $("foot").innerHTML = `Built by <code>AA/analysis/regime_lag.py</code> and <code>regime_lag_page.py</code> from T16 rev1 evidence (decisions; daily NAV of hold_parent, chained W1 → W2 at 2019-01-02) and the weekly table of <code>outsell_anatomy.py</code> (approved D03 and D24c signals to 2026-11-20). Evidence in <code>AA/analysis/evidence/regime_lag/</code>. Descriptive, post-hoc, seen data; no null, no chance claim, no finding ID.`;
+}
+render();
 </script>
