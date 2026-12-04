@@ -1,0 +1,313 @@
+<title>Switch Lag Breakup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~760px) for prose; charts and tables run to 1000px. Same research-note register as OUT-SELL Anatomy. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --fg: #1a1f2b; --muted: #5b6473; --rule: #dde1e8; --soft: #eef0f4;
+  --in: #0b8a5f; --ob: #c99000; --os: #6a4ce2;
+  --lagfall: #e0484a; --avoid: #9aa3b2; --missOS: #6a4ce2; --missOB: #f2a600; --caught: #257de0;
+  --line: #1f5fa8; --faint: rgba(31,95,168,.16);
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --panel: #1a1e26; --fg: #e8ebf0; --muted: #9aa3b2; --rule: #2c323d; --soft: #222833;
+  --in: #2fbf8a; --ob: #e0a823; --os: #9887ef;
+  --lagfall: #eb6263; --avoid: #5d6676; --missOS: #9887ef; --missOB: #d28e05; --caught: #338ced;
+  --line: #6aa6ee; --faint: rgba(106,166,238,.18); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --panel: #1a1e26; --fg: #e8ebf0; --muted: #9aa3b2; --rule: #2c323d; --soft: #222833;
+  --in: #2fbf8a; --ob: #e0a823; --os: #9887ef;
+  --lagfall: #eb6263; --avoid: #5d6676; --missOS: #9887ef; --missOB: #d28e05; --caught: #338ced;
+  --line: #6aa6ee; --faint: rgba(106,166,238,.18); color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1000px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.prose { max-width: 760px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 21px; margin: 44px 0 6px; text-wrap: balance; }
+h3 { font-size: 16px; margin: 22px 0 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+p { margin: 8px 0; }
+a { color: var(--line); }
+code { font-family: var(--font-mono); font-size: 13px; }
+.answer { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
+.answer ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+.tablebox { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; font-size: 13.5px; min-width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; white-space: nowrap; }
+td.n, th.n { text-align: right; white-space: nowrap; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+td.worst { font-weight: 600; }
+td.worst::after { content: " ▲"; color: var(--lagfall); font-size: 10px; }
+.pill { display: inline-block; padding: 0 7px; border-radius: 9px; font-size: 12px; font-family: var(--font-mono); color: #fff; white-space: nowrap; }
+.p-IN { background: var(--in); } .p-OUT-BUY { background: var(--ob); color: #1a1f2b; } .p-OUT-SELL { background: var(--os); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.card .big { font-family: var(--font-mono); font-size: 26px; font-weight: 500; line-height: 1.1; }
+.card .lbl { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.chart { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 12px 8px; margin: 12px 0; overflow-x: auto; }
+.chart svg { display: block; }
+.chart text { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.chart .t-strong { fill: var(--fg); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin: 2px 4px 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.note { color: var(--muted); font-size: 13px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+.grid2 .chart { margin: 0; min-width: 0; }
+.panel-title { font-size: 13.5px; font-weight: 600; margin: 0 4px 6px; color: var(--fg); }
+.fix { display: grid; gap: 10px; margin: 12px 0; }
+.fix > div { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid; margin-right: 6px; vertical-align: 1px; }
+.t-yes { color: var(--in); } .t-no { color: var(--lagfall); } .t-open { color: var(--ob); }
+#tip { position: fixed; pointer-events: none; background: var(--panel); color: var(--fg); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 7px 9px; font-size: 12.5px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,0,0,.14); z-index: 20; max-width: 320px; }
+.foot { margin-top: 40px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+@media (max-width: 560px) { h1 { font-size: 25px; } }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">AA · three-index switch · ad-hoc, descriptive · 2014-09-01 → 2026-11-20</div>
+  <h1>Switch Lag Breakup</h1>
+  <p class="sub prose">Follow-up to <a href="https://claude.ai/artifact/CiPmmMSbKF31K8DHr4rd4J" target="_blank" rel="noopener">OUT-SELL Anatomy</a>. It answers two questions. Is the parent's drawdown in OUT-SELL weeks worse than in the other regimes? Does the supertrend switch react late, and where does that leave the parent's return?</p>
+
+  <div class="answer prose" id="answer"></div>
+
+  <p class="note prose"><b>Terms.</b> IN = Nifty 100, Midcap 100 and Smallcap 100 weekly supertrend all BUY (book holds the parent). OUT-BUY / OUT-SELL = at least one index SELL, and the weekly MCX gold signal BUY / SELL. k = number of indices on BUY. Laggard gap = how far the SELL index furthest from flipping sits below its supertrend line. <b>OUT episode</b> = the whole run of OUT weeks between two IN spells. <b>Parent</b> = SCMO_0003, 0007, 0010, 0029 held throughout, averaged (2014-18 rebuilt, 2019-26 published). <b>80-par</b> = the T16 rev1 rule: parent in IN and OUT-SELL, 80% gold + 20% cash in OUT-BUY. Log points: 10 log points ≈ +10.5% or −9.5%; they add up across periods, which percentages do not.</p>
+
+  <h2>1 · Is the parent's drawdown in OUT-SELL worse than elsewhere?</h2>
+  <p class="prose" id="q1-text"></p>
+  <div class="tablebox"><table id="score"></table></div>
+  <p class="note prose">Parent held throughout, mean of the four parents. Daily figures on sessions (return of a session belongs to the regime held at the previous close). Weekly figures on decision-to-decision weeks. ▲ marks the worst regime on that row. "Own curve" chains together only that regime's days and measures its deepest fall, so a longer regime has more room to fall.</p>
+
+  <h3>Where the drawdown carried into a spell was made</h3>
+  <p class="prose" id="q1b-text"></p>
+  <div class="chart" id="carry"></div>
+  <p class="note prose">For each spell: from the parent's last peak to the spell's first session, the parent's log return split by the regime held on each day. The parts add up to the drawdown on entry. Mean over spells and over the four parents.</p>
+
+  <h2>2 · Does the switch react late?</h2>
+  <p class="prose" id="q2-text"></p>
+  <div class="grid2">
+    <div class="chart"><div class="panel-title">Parent around the switch going OUT</div><div id="ev-exit"></div></div>
+    <div class="chart"><div class="panel-title">Parent around the switch coming back IN</div><div id="ev-in"></div></div>
+  </div>
+  <p class="note prose">Parent level relative to the trade session of the switch (0 = the week the book acts), mean of the four parents. Thin lines are single events, the thick line their average. Weeks before 0 are what happened before the signal acted.</p>
+  <div class="cards" id="lagcards"></div>
+
+  <h3>The parent's return around every OUT episode</h3>
+  <p class="prose" id="q2b-text"></p>
+  <div class="chart" id="episodes"></div>
+  <p class="note prose">One column per OUT episode, labelled by exit date and path (S = OUT-SELL, B = OUT-BUY). Below zero: the fall from the last IN peak, split at the exit. Above zero: the rise from the OUT low to the next IN peak, split at the re-entry, with the part before re-entry split by the regime it happened in. Mean of the four parents, log points. Hover for dates.</p>
+  <div class="tablebox"><table id="totals"></table></div>
+
+  <h2>3 · Can we catch the rallies earlier and cut the drawdowns?</h2>
+  <p class="prose" id="q3-text"></p>
+  <div class="legend"><span><i style="background:var(--os)"></i>OUT-SELL weeks</span><span><i style="background:var(--ob)"></i>OUT-BUY weeks</span></div>
+  <div class="grid2">
+    <div class="chart"><div class="panel-title">Parent per week, by k</div><div id="bk"></div></div>
+    <div class="chart"><div class="panel-title">Parent per week, by the laggard's gap to its band</div><div id="bg"></div></div>
+  </div>
+  <p class="note prose">Average weekly return of the parent in OUT weeks, mean of the four parents; labels give weeks and the worst single week.</p>
+  <h3>A stop-loss on the parent inside OUT-SELL</h3>
+  <div class="tablebox"><table id="stops"></table></div>
+  <p class="note prose">The parent is held from each OUT-SELL spell's first session (as 80-par does). It is sold for the rest of that spell once it closes the stop level below its entry level. Stopped days earn 0 (cash's ~0.1% a week is ignored). Growth = all 16 spells compounded, mean of the four parents.</p>
+  <div class="fix" id="fixes"></div>
+
+  <h2>What this does not tell us</h2>
+  <ul class="prose">
+    <li>Seen data and post-hoc splits: 16 OUT-SELL spells and 16 OUT episodes. No null was run, so nothing here is a chance claim.</li>
+    <li>Peaks and lows are found afterwards. The breakup is an accounting of what happened, not something a rule could act on.</li>
+    <li>Event windows around nearby switches overlap. The four parents share one market.</li>
+    <li>The parent is shown without any sleeve. What a rule earns also depends on gold and cash in OUT weeks: in T16 rev1, 80-par beat holding the parent by 11-18 pp CAGR on 2019-26 and lost 6-11 pp on 2014-18.</li>
+  </ul>
+  <div class="foot" id="foot"></div>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const pct = (x, d = 1) => x == null ? "–" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
+const pctu = (x, d = 0) => x == null ? "–" : (x * 100).toFixed(d) + "%";
+const lp = (x, d = 0) => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d);
+const ab = (x, d = 0) => Math.abs(x * 100).toFixed(d);
+const pill = r => `<span class="pill p-${r}">${r}</span>`;
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const tip = $("tip");
+function moveTip(e) { const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function bindTips(root) { root.querySelectorAll("[data-tip]").forEach(el => {
+  el.addEventListener("mouseenter", e => { tip.innerHTML = el.dataset.tip; tip.hidden = false; moveTip(e); });
+  el.addEventListener("mousemove", moveTip); el.addEventListener("mouseleave", () => tip.hidden = true); }); }
+const REG = ["IN", "OUT-BUY", "OUT-SELL"];
+const RD = Object.fromEntries(D.regime_daily.map(r => [r.regime, r]));
+const RW = Object.fromEntries(D.regime_weekly.map(r => [r.regime, r]));
+const ES = D.entry_split, EP = D.episodes, TOT = D.episode_totals, EC = D.episode_counts;
+const evMean = ev => ev[0].path.map((_, i) => ev.reduce((s, e) => s + e.path[i], 0) / ev.length);
+const mExit = evMean(D.event_exit), mIn = evMean(D.event_reentry), W = (mExit.length - 1) / 2;
+const at = (m, k) => Math.expm1(m[W + k]);
+const osCarry = ES.filter(r => r.regime === "OUT-SELL");
+const nOS = osCarry.reduce((s, r) => s + r.spells, 0);
+const wavg = (rows, f) => rows.reduce((s, r) => s + r.spells * f(r), 0) / rows.reduce((s, r) => s + r.spells, 0);
+const cIN = wavg(osCarry, r => r.IN), cOB = wavg(osCarry, r => r.OB), cOS = wavg(osCarry, r => r.OS), cDD = wavg(osCarry, r => r.dd);
+const fromOB = osCarry.find(r => r.prev === "OUT-BUY"), fromIN = osCarry.find(r => r.prev === "IN");
+const SL = D.stoploss, sl0 = SL.find(s => s.stop === 0);
+const B = D.out_buckets;
+const bkk = (reg, k) => B.k.find(r => r.regime === reg && String(r.k) === String(k));
+
+// ---------- answer
+$("answer").innerHTML = `<div class="eyebrow" style="margin-bottom:6px">Short answer</div><ol>
+<li><b>OUT-SELL is bumpier than IN, but OUT-BUY is where the damage is done.</b> In OUT-SELL weeks the parent drops more than 5% in ${pctu(RW["OUT-SELL"].share_below_m5)} of weeks (IN ${pctu(RW.IN.share_below_m5)}). Its worst week is ${pct(RW["OUT-SELL"].worst_week)}, close to IN's ${pct(RW.IN.worst_week)} and far from OUT-BUY's ${pct(RW["OUT-BUY"].worst_week)}. Its days chained together fell at most ${pct(RD["OUT-SELL"].chained_worst_fall, 0)} (OUT-BUY ${pct(RD["OUT-BUY"].chained_worst_fall, 0)}), and it earned ${pct(RD["OUT-SELL"].ann_return, 0)} a year, the most of any regime. It repairs more drawdown per day than it creates, the only regime that does by a clear margin.</li>
+<li><b>Yes, the drawdown in OUT-SELL weeks is mostly inherited.</b> The parent enters an OUT-SELL spell ${ab(cDD)} log points below its peak on average. ${ab(cOB)} of those were lost in OUT-BUY weeks, ${ab(cIN)} in IN weeks and ${ab(cOS)} in earlier OUT-SELL weeks. When the spell starts from OUT-BUY (gold flipping to SELL), ${pctu(fromOB.OB / fromOB.dd)} of the hole was dug in OUT-BUY.</li>
+<li><b>The switch is late in both directions.</b> Of the parent's fall from an IN peak to its low while OUT, ${pctu(EC.exit_lag_share)} happened before the switch got out (median ${(EC.median_peak_to_exit_sessions / 5).toFixed(0)} weeks from peak to exit). Of the rise from that low to the next IN peak, ${pctu(EC.reentry_lag_share)} happened before it got back in (median ${(EC.median_trough_to_reentry_sessions / 5).toFixed(0)} weeks from low to re-entry). While OUT, the parent gained ${lp(TOT.out_net)} log points net, and <b>all of it came in OUT-SELL weeks</b> (${lp(TOT["out_in_OUT-SELL"])}). In OUT-BUY weeks it netted ${lp(TOT["out_in_OUT-BUY"])}.</li>
+<li><b>What can fix it:</b> 80-par already catches the part of the rally that is catchable, the OUT-SELL part. The rest of the missed rally sits in OUT-BUY weeks next to the crashes, and nothing in these splits tells the two apart. Cutting drawdown with a stop-loss inside OUT-SELL backfires: the parent's growth over the spells drops from ${pct(sl0.growth, 0)} to ${pct(Math.max(...SL.filter(s => s.stop > 0).map(s => s.growth)), 0)} or less, and the worst fall hardly improves. The remaining levers need a new pre-registered test; section 3 lists them.</li></ol>`;
+
+// ---------- section 1
+$("q1-text").innerHTML = `Comparing the regimes per day and per week, so that their different lengths do not distort the picture. OUT-SELL has more bad days and weeks than IN, about as many as OUT-BUY. But its losses are smaller at the extreme and it earns the most. OUT-BUY is the regime with the deep falls and no net return.`;
+const rows = [
+  ["Annual return while in the regime", r => RD[r].ann_return, v => pct(v, 1), "low"],
+  ["Annual volatility", r => RD[r].ann_vol, v => pctu(v, 1), "high"],
+  ["Downside deviation (annual)", r => RD[r].ann_downside, v => pctu(v, 1), "high"],
+  ["Days with a fall of 2% or more", r => RD[r].days_below_m2, v => pctu(v, 1), "high"],
+  ["Weeks with a fall of 3% or more", r => RW[r].share_below_m3, v => pctu(v, 1), "high"],
+  ["Weeks with a fall of 5% or more", r => RW[r].share_below_m5, v => pctu(v, 1), "high"],
+  ["Average of the worst 5% of weeks", r => RW[r].cvar5_week, v => pct(v, 1), "low"],
+  ["Worst week", r => RW[r].worst_week, v => pct(v, 1), "low"],
+  ["Worst day", r => RD[r].worst_day, v => pct(v, 1), "low"],
+  ["Drawdown created per day (log pts)", r => RD[r].created_per_100, v => v.toFixed(2), "high"],
+  ["Drawdown repaired per day (log pts)", r => RD[r].repaired_per_100, v => v.toFixed(2), "low"],
+  ["Deepest fall of its own chained days", r => RD[r].chained_worst_fall, v => pct(v, 0), "low"],
+];
+$("score").innerHTML = `<tr><th>Measure (parent, mean of four)</th>${REG.map(r => `<th class="n">${pill(r)}</th>`).join("")}</tr>` +
+  rows.map(([lbl, f, fmt, bad]) => { const vals = REG.map(f); const worst = bad === "high" ? Math.max(...vals) : Math.min(...vals);
+    return `<tr><td>${lbl}</td>${vals.map(v => `<td class="n ${v === worst ? "worst" : ""}">${fmt(v)}</td>`).join("")}</tr>`; }).join("") +
+  `<tr><td>Sessions in 2014-26</td>${REG.map(r => `<td class="n">${RD[r].sessions.toFixed(0)}</td>`).join("")}</tr>`;
+
+$("q1b-text").innerHTML = `Your reading is right. Most of the drawdown the parent carries into an OUT-SELL spell was dug before the spell started. Spells that begin from OUT-BUY (gold flipping to SELL, ${fromOB.spells} spells) carry a deeper hole (${lp(fromOB.dd)} log points), mostly from OUT-BUY weeks. Spells that begin from IN (an index flipping to SELL, ${fromIN.spells} spells) carry ${lp(fromIN.dd)}, split between the IN weeks just before and older OUT-BUY weeks the parent had not yet recovered from.`;
+(function carry() {
+  const order = [["OUT-SELL", "OUT-BUY"], ["OUT-SELL", "IN"], ["OUT-BUY", "IN"], ["OUT-BUY", "OUT-SELL"], ["IN", "OUT-BUY"], ["IN", "OUT-SELL"]];
+  const data = order.map(([g, p]) => ES.find(r => r.regime === g && r.prev === p)).filter(Boolean);
+  const Wd = 900, rowH = 34, m = { l: 230, r: 70, t: 8, b: 26 }, H = m.t + m.b + rowH * data.length;
+  const lo = Math.min(...data.map(r => Math.min(0, r.IN) + Math.min(0, r.OB) + Math.min(0, r.OS))) * 1.05;
+  const x = v => m.l + (v - lo) / (0 - lo) * (Wd - m.l - m.r);
+  let g = "";
+  for (let v = 0; v >= lo; v -= 0.05) g += `<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--rule)"/><text x="${x(v)}" y="${H - 8}" text-anchor="middle">${Math.round(v * 100)}</text>`;
+  data.forEach((r, i) => {
+    const y0 = m.t + i * rowH + 7, h = rowH - 14;
+    g += `<text x="${m.l - 10}" y="${y0 + h / 2 + 4}" text-anchor="end" class="t-strong">${r.prev} → ${r.regime} (${r.spells})</text>`;
+    let cur = 0;
+    [["IN", "var(--in)", r.IN], ["OUT-BUY", "var(--ob)", r.OB], ["OUT-SELL", "var(--os)", r.OS]].forEach(([nm, c, v]) => {
+      if (v >= 0) return; const x1 = x(cur), x0 = x(cur + v); cur += v;
+      g += `<rect x="${x0 + 1}" y="${y0}" width="${Math.max(1, x1 - x0 - 2)}" height="${h}" rx="3" fill="${c}" data-tip="${esc(`<b>${r.prev} → ${r.regime}</b><br>made in ${nm}: ${lp(v)} log pts`)}"/>`;
+    });
+    g += `<text x="${x(cur) - 6}" y="${y0 + h / 2 + 4}" text-anchor="end">${lp(r.dd)}</text>`;
+  });
+  g += `<text x="${Wd - m.r + 6}" y="${H - 8}">log pts</text>`;
+  $("carry").innerHTML = `<div class="legend"><span><i style="background:var(--in)"></i>lost in IN weeks</span><span><i style="background:var(--ob)"></i>lost in OUT-BUY weeks</span><span><i style="background:var(--os)"></i>lost in OUT-SELL weeks</span></div><svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="Drawdown carried into each regime's spells, by the regime it was made in">${g}</svg>`;
+  bindTips($("carry"));
+})();
+
+// ---------- section 2
+$("q2-text").innerHTML = `Yes, on both sides. The parent averages ${pct(at(mExit, -4))} higher four weeks before the switch goes OUT than on the day it acts: part of the fall is taken before the exit. Coming back, the parent is ${pct(-at(mIn, -4) / (1 + at(mIn, -4)))} up over the four weeks before re-entry, and ${pct(-at(mIn, -8) / (1 + at(mIn, -8)))} up over the eight weeks before. The trend still pays after re-entry (${pct(at(mIn, 20))} over the next 20 weeks), so the signal is late but not useless.`;
+function eventChart(el, ev, mean, color) {
+  const Wd = 470, H = 250, m = { l: 44, r: 12, t: 12, b: 30 };
+  const all = ev.flatMap(e => e.path).concat(mean).map(Math.expm1);
+  const lo = Math.max(-0.35, Math.min(...all)), hi = Math.min(0.35, Math.max(...all));
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b), x = i => m.l + i / (2 * W) * (Wd - m.l - m.r);
+  let g = "";
+  for (let v = Math.ceil(lo * 10) / 10; v <= hi + 1e-9; v += 0.1) g += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`;
+  [-20, -10, 0, 10, 20].forEach(k => g += `<text x="${x(W + k)}" y="${H - 10}" text-anchor="middle">${k > 0 ? "+" : ""}${k}w</text>`);
+  g += `<line x1="${x(W)}" x2="${x(W)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--fg)" stroke-dasharray="3 3"/>`;
+  const clamp = v => Math.max(lo, Math.min(hi, v));
+  ev.forEach(e => { const d = e.path.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(clamp(Math.expm1(v))).toFixed(1)}`).join("");
+    g += `<path d="${d}" fill="none" stroke="var(--faint)" stroke-width="1.5" data-tip="${esc(`<b>${e.event}</b> · ${e.regime_from} → ${e.regime_to}<br>4 weeks before: ${pct(Math.expm1(e.path[W - 4]))}<br>8 weeks after: ${pct(Math.expm1(e.path[W + 8]))}`)}"/>`; });
+  g += `<path d="${mean.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(Math.expm1(v)).toFixed(1)}`).join("")}" fill="none" stroke="${color}" stroke-width="2.5"/>`;
+  g += `<circle cx="${x(W)}" cy="${y(0)}" r="4" fill="${color}" stroke="var(--panel)" stroke-width="2"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}" width="100%" style="max-width:${Wd}px" role="img">${g}</svg><div class="note" style="margin:2px 6px">${ev.length} events; thick line = average</div>`;
+  bindTips(el);
+}
+eventChart($("ev-exit"), D.event_exit, mExit, "var(--lagfall)");
+eventChart($("ev-in"), D.event_reentry, mIn, "var(--caught)");
+$("lagcards").innerHTML = [
+  [pctu(EC.exit_lag_share), "of the fall from the IN peak to the OUT low came before the switch got out"],
+  [`${(EC.median_peak_to_exit_sessions / 5).toFixed(0)} wk`, "median from the IN peak to the exit"],
+  [pctu(EC.reentry_lag_share), "of the rise from the OUT low to the next IN peak came before the switch got back in"],
+  [`${(EC.median_trough_to_reentry_sessions / 5).toFixed(0)} wk`, "median from the OUT low to the re-entry"],
+].map(([b, l]) => `<div class="card"><div class="big">${b}</div><div class="lbl">${l}</div></div>`).join("");
+
+$("q2b-text").innerHTML = `Each OUT episode is broken into four parts of the parent's path: the fall taken before the exit, the fall avoided after it, the rally missed before re-entry, and the rally caught after it. Over ${EC.n} episodes, the switch avoided ${lp(-TOT.fall_avoided)} log points of falls and gave up ${lp(-TOT.fall_before_exit)} before getting out. It missed ${lp(TOT.rally_missed)} of rally before getting back in: ${lp(TOT["missed_in_OUT-SELL"])} of that in OUT-SELL weeks and ${lp(TOT["missed_in_OUT-BUY"])} in OUT-BUY weeks. The parent ended ${EC.out_net_positive} of ${EC.n} OUT episodes higher than where the switch left it.`;
+(function episodes() {
+  const Wd = 960, H = 380, m = { l: 46, r: 10, t: 14, b: 56 };
+  const parts = e => ({
+    neg: [["fall before exit", "var(--lagfall)", e.fall_before_exit], ["fall avoided", "var(--avoid)", e.fall_avoided]],
+    pos: [["rally before re-entry, OUT-SELL weeks", "var(--missOS)", e["missed_in_OUT-SELL"]], ["rally before re-entry, OUT-BUY weeks", "var(--missOB)", e["missed_in_OUT-BUY"]], ["rally after re-entry", "var(--caught)", e.rally_caught]],
+  });
+  const ext = EP.map(e => { const p = parts(e); const all = [...p.neg, ...p.pos];
+    return [all.filter(q => q[2] < 0).reduce((s, q) => s + q[2], 0), all.filter(q => q[2] > 0).reduce((s, q) => s + q[2], 0)]; });
+  const lo = Math.floor(Math.min(...ext.map(v => v[0])) * 10) / 10, hi = Math.ceil(Math.max(...ext.map(v => v[1])) * 10) / 10;
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const bw = (Wd - m.l - m.r) / EP.length, x = i => m.l + bw * i + bw / 2, cw = Math.min(30, bw * 0.6);
+  let g = "";
+  for (let v = lo; v <= hi + 1e-9; v += 0.1) g += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" ${Math.abs(v) < 1e-9 ? 'stroke-width="1.5" style="stroke:var(--muted)"' : ""}/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${lp(v)}</text>`;
+  EP.forEach((e, i) => {
+    const p = parts(e); let up = 0, dn = 0;
+    const tt = esc(`<b>OUT ${e.exit} → IN ${e.reentry}</b> (${e.path})<br>IN peak ${e.peak} · OUT low ${e.trough}<br>fall before exit ${lp(e.fall_before_exit)} · fall avoided ${lp(e.fall_avoided)}<br>rally before re-entry ${lp(e.rally_missed)} (OUT-SELL ${lp(e["missed_in_OUT-SELL"])}, OUT-BUY ${lp(e["missed_in_OUT-BUY"])})<br>rally after re-entry ${lp(e.rally_caught)} (to ${e.next_peak})<br>parent while OUT: ${lp(e.out_net)} log pts`);
+    [...p.neg, ...p.pos].forEach(([nm, c, v]) => {
+      if (Math.abs(v) < 0.0005) return;
+      let y0, y1; if (v > 0) { y0 = y(up + v); y1 = y(up); up += v; } else { y0 = y(dn); y1 = y(dn + v); dn += v; }
+      g += `<rect x="${x(i) - cw / 2}" y="${y0 + 1}" width="${cw}" height="${Math.max(1, y1 - y0 - 2)}" rx="2" fill="${c}" pointer-events="none"/>`;
+    });
+    g += `<rect x="${x(i) - bw / 2}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" fill="transparent" data-tip="${tt}"/>`;
+    g += `<text x="${x(i)}" y="${H - m.b + 15}" text-anchor="middle">${e.exit.slice(0, 7)}</text>`;
+    g += `<text x="${x(i)}" y="${H - m.b + 29}" text-anchor="middle" class="t-strong">${e.path.replace(/SELL/g, "S").replace(/BUY/g, "B")}</text>`;
+  });
+  $("episodes").innerHTML = `<div class="legend"><span><i style="background:var(--lagfall)"></i>fall before the exit (exit lag)</span><span><i style="background:var(--avoid)"></i>fall avoided after the exit</span><span><i style="background:var(--missOS)"></i>rally before re-entry, in OUT-SELL weeks</span><span><i style="background:var(--missOB)"></i>rally before re-entry, in OUT-BUY weeks</span><span><i style="background:var(--caught)"></i>rally after re-entry</span></div><svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="Parent return around each OUT episode">${g}</svg>`;
+  bindTips($("episodes"));
+})();
+$("totals").innerHTML = `<tr><th>Part of the parent's path, all ${EC.n} OUT episodes</th><th class="n">Log pts</th><th>Who gets it</th></tr>
+<tr><td>Fall from the IN peak to the exit</td><td class="n">${lp(TOT.fall_before_exit)}</td><td>Taken by every rule (exit lag)</td></tr>
+<tr><td>Fall from the exit to the OUT low</td><td class="n">${lp(TOT.fall_avoided)}</td><td>Avoided by every rule; taken by holding the parent</td></tr>
+<tr><td>Rise from the OUT low to re-entry, in OUT-SELL weeks</td><td class="n">${lp(TOT["missed_in_OUT-SELL"])}</td><td>Caught by 80-par; missed by today's rule (80-orig)</td></tr>
+<tr><td>Rise from the OUT low to re-entry, in OUT-BUY weeks</td><td class="n">${lp(TOT["missed_in_OUT-BUY"])}</td><td>Missed by every switch rule (re-entry lag)</td></tr>
+<tr><td>Rise from re-entry to the next IN peak</td><td class="n">${lp(TOT.rally_caught)}</td><td>Caught by every rule</td></tr>
+<tr><td><b>Parent's net move while OUT</b> (exit → re-entry)</td><td class="n"><b>${lp(TOT.out_net)}</b></td><td>of which OUT-SELL weeks ${lp(TOT["out_in_OUT-SELL"])}, OUT-BUY weeks ${lp(TOT["out_in_OUT-BUY"])}</td></tr>`;
+
+// ---------- section 3
+$("q3-text").innerHTML = `Catching the rally earlier means holding equity in OUT weeks. The question is in which OUT weeks the parent rises without crashing. In OUT-SELL the answer is clear: k = 0 weeks earn ${bkk("OUT-SELL", 0).per_week_pct.toFixed(2)}% a week and the worst week is ${pct(bkk("OUT-SELL", 0).worst_week)}. In OUT-BUY the same state earns ${bkk("OUT-BUY", 0).per_week_pct.toFixed(2)}% a week with a worst week of ${pct(bkk("OUT-BUY", 0).worst_week)}: the rebound weeks and the crash weeks look the same on these signals. That is why holding the parent in OUT-SELL works and holding it in OUT-BUY does not. It also means the gold signal is doing real work in splitting the OUT weeks.`;
+function pairChart(el, key, order, labels) {
+  const Wd = 440, rowH = 46, m = { l: 96, r: 110, t: 6, b: 20 }, H = m.t + m.b + rowH * order.length;
+  const rowsB = B[key];
+  const vals = rowsB.map(r => r.per_week_pct), lo = Math.min(-0.8, ...vals), hi = Math.max(1.6, ...vals);
+  const x = v => m.l + (v - lo) / (hi - lo) * (Wd - m.l - m.r);
+  let g = `<line x1="${x(0)}" x2="${x(0)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--muted)"/>`;
+  [lo, 0, hi].forEach(v => g += `<text x="${x(v)}" y="${H - 4}" text-anchor="middle">${v === 0 ? "0" : v.toFixed(1) + "%"}</text>`);
+  order.forEach((k, i) => {
+    const y0 = m.t + i * rowH;
+    g += `<text x="${m.l - 8}" y="${y0 + rowH / 2 + 4}" text-anchor="end" class="t-strong">${labels[i]}</text>`;
+    ["OUT-SELL", "OUT-BUY"].forEach((rg, j) => {
+      const r = rowsB.find(q => q.regime === rg && String(q[key]) === String(k)); if (!r) return;
+      const v = r.per_week_pct, yy = y0 + 8 + j * 16, x0 = x(Math.min(0, v)), w = Math.max(2, Math.abs(x(v) - x(0)));
+      g += `<rect x="${x0}" y="${yy}" width="${w}" height="12" rx="2" fill="var(--${rg === "OUT-SELL" ? "os" : "ob"})" data-tip="${esc(`<b>${labels[i]}</b> · ${rg}<br>${v.toFixed(2)}% a week over ${r.weeks.toFixed(0)} weeks<br>${pctu(r.hit)} of weeks up · worst week ${pct(r.worst_week)}`)}"/>`;
+      g += `<text x="${Math.max(x(v), x(0)) + 5}" y="${yy + 10}">${r.weeks.toFixed(0)}w · worst ${pct(r.worst_week, 0)}</text>`;
+    });
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}" width="100%" style="max-width:${Wd}px" role="img">${g}</svg>`; bindTips(el);
+}
+pairChart($("bk"), "k", [0, 1, 2], ["k = 0", "k = 1", "k = 2"]);
+pairChart($("bg"), "gapb", ["more than 10% below", "5-10% below", "2-5% below", "within 2%"], [">10% below", "5-10% below", "2-5% below", "within 2%"]);
+$("stops").innerHTML = `<tr><th>Stop below the spell's entry level</th><th class="n">Parent growth over the 16 spells</th><th class="n">Worst fall inside a spell</th><th class="n">Spells stopped</th></tr>` +
+  SL.map(s => `<tr${s.stop === 0 ? ' style="font-weight:600"' : ""}><td>${s.stop === 0 ? "none (80-par)" : pctu(s.stop) + " stop"}</td><td class="n">${pct(s.growth, 0)}</td><td class="n">${pct(s.worst)}</td><td class="n">${s.stops.toFixed(1)}</td></tr>`).join("");
+const k2OB = bkk("OUT-BUY", 2), k2OS = bkk("OUT-SELL", 2);
+$("fixes").innerHTML = `
+<div><span class="tag t-yes">supported</span><b>Hold the parent through OUT-SELL (80-par).</b> This is the rally that can be caught: ${lp(TOT["missed_in_OUT-SELL"])} log points missed by today's rule, and OUT-SELL is where the parent's whole net gain while OUT came from. T16 rev1 already found it beat 80-orig by 5-11 pp CAGR in every book of both windows. It is still post-hoc, so the next step is to run it on new weeks as they come.</div>
+<div><span class="tag t-no">not supported</span><b>Re-enter earlier on 2 of 3 indices BUY.</b> With k = 2 and no third index yet, the parent earned ${k2OB.per_week_pct.toFixed(2)}% a week in OUT-BUY and ${k2OS.per_week_pct.toFixed(2)}% in OUT-SELL. Waiting for the third index costs little. T13 found the same on 2014-18.</div>
+<div><span class="tag t-no">not supported</span><b>Buy the dip in OUT-BUY (k = 0 or far below the band).</b> The same state contains the 2020 crash: worst week ${pct(bkk("OUT-BUY", 0).worst_week)}, and only ${bkk("OUT-BUY", 0).per_week_pct.toFixed(2)}% a week on average.</div>
+<div><span class="tag t-no">not supported</span><b>A stop-loss on the parent inside OUT-SELL.</b> The falls are fast, so the stop fires near the low and misses the climb back (table above).</div>
+<div><span class="tag t-open">untested</span><b>A faster equity signal.</b> A lower supertrend multiplier, or a daily read for exits only, would cut the ${pctu(EC.exit_lag_share)} exit lag, at the price of more whipsaws. It needs the signals recomputed on the approved prices and a pre-registered test with a random-timing null (a T17). It should be measured on both lags shown here.</div>
+<div><span class="tag t-open">untested</span><b>Partial exposure in OUT-BUY instead of all-or-nothing.</b> For example, keep some of the parent in OUT-BUY when k ≥ 1. The OUT-BUY rally (${lp(TOT["missed_in_OUT-BUY"])} log points) is the biggest piece left on the table, but OUT-BUY netted ${lp(TOT["out_in_OUT-BUY"])} for the parent. The only gain would be a smoother path, which needs its own test.</div>`;
+$("foot").innerHTML = `Built by <code>AA/analysis/regime_lag.py</code> and <code>regime_lag_page.py</code> from T16 rev1 evidence (decisions; daily NAV of hold_parent, chained W1 → W2 at 2019-01-02) and the weekly table of <code>outsell_anatomy.py</code> (approved D03 and D24c signals to 2026-11-20). Evidence in <code>AA/analysis/evidence/regime_lag/</code>. Descriptive, post-hoc, seen data; no null, no chance claim, no finding ID.`;
+</script>
