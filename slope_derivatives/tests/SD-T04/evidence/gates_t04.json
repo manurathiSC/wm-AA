@@ -1,0 +1,21 @@
+{
+ "engine_vs_loop": {
+  "comparisons": 3021,
+  "max_abs_diff": 4.973799150320701e-14,
+  "pass": 1.0
+ },
+ "sampler": {
+  "count_checks": 5,
+  "count_bad": 0,
+  "enumerated_tuples": 19,
+  "chi2": 8.8814,
+  "dof": 18,
+  "pass": true
+ },
+ "planted_corruptions": {
+  "planted": 22,
+  "caught": 22,
+  "pass": true
+ },
+ "all_pass": true
+}

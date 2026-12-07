@@ -1,0 +1,601 @@
+series,group,w,window,state,name,regime,weeks,share,spells,median_spell,max_spell
+N100,index,6,W,0,D1- D2- D3-,"Falling, speeding up",112,0.16326530612244897,38,3.0,7
+N100,index,6,W,1,D1- D2- D3+,"Falling, speeding up",48,0.06997084548104957,31,1.0,4
+N100,index,6,W,2,D1- D2+ D3-,"Falling, slowing",4,0.0058309037900874635,4,1.0,1
+N100,index,6,W,3,D1- D2+ D3+,"Falling, slowing",40,0.05830903790087463,22,2.0,5
+N100,index,6,W,4,D1+ D2- D3-,"Rising, slowing",157,0.22886297376093295,52,3.0,8
+N100,index,6,W,5,D1+ D2- D3+,"Rising, slowing",39,0.056851311953352766,26,1.0,3
+N100,index,6,W,6,D1+ D2+ D3-,"Rising, speeding up",105,0.15306122448979592,41,2.0,8
+N100,index,6,W,7,D1+ D2+ D3+,"Rising, speeding up",181,0.26384839650145775,52,3.0,8
+N100,index,6,W1,0,D1- D2- D3-,"Falling, speeding up",40,0.145985401459854,13,3.0,6
+N100,index,6,W1,1,D1- D2- D3+,"Falling, speeding up",13,0.04744525547445255,11,1.0,2
+N100,index,6,W1,2,D1- D2+ D3-,"Falling, slowing",1,0.0036496350364963502,1,1.0,1
+N100,index,6,W1,3,D1- D2+ D3+,"Falling, slowing",16,0.058394160583941604,9,2.0,3
+N100,index,6,W1,4,D1+ D2- D3-,"Rising, slowing",67,0.24452554744525548,22,3.0,8
+N100,index,6,W1,5,D1+ D2- D3+,"Rising, slowing",14,0.051094890510948905,9,2.0,2
+N100,index,6,W1,6,D1+ D2+ D3-,"Rising, speeding up",40,0.145985401459854,16,2.0,7
+N100,index,6,W1,7,D1+ D2+ D3+,"Rising, speeding up",83,0.3029197080291971,22,4.0,7
+N100,index,6,W2,0,D1- D2- D3-,"Falling, speeding up",72,0.17475728155339806,25,2.0,7
+N100,index,6,W2,1,D1- D2- D3+,"Falling, speeding up",35,0.08495145631067962,20,2.0,4
+N100,index,6,W2,2,D1- D2+ D3-,"Falling, slowing",3,0.007281553398058253,3,1.0,1
+N100,index,6,W2,3,D1- D2+ D3+,"Falling, slowing",24,0.05825242718446602,13,1.0,5
+N100,index,6,W2,4,D1+ D2- D3-,"Rising, slowing",90,0.21844660194174756,30,2.5,8
+N100,index,6,W2,5,D1+ D2- D3+,"Rising, slowing",25,0.06067961165048544,17,1.0,3
+N100,index,6,W2,6,D1+ D2+ D3-,"Rising, speeding up",65,0.15776699029126215,26,2.0,8
+N100,index,6,W2,7,D1+ D2+ D3+,"Rising, speeding up",98,0.23786407766990292,30,3.0,8
+N100,index,13,W,0,D1- D2- D3-,"Falling, speeding up",98,0.14285714285714285,20,5.0,9
+N100,index,13,W,1,D1- D2- D3+,"Falling, speeding up",50,0.0728862973760933,22,2.0,4
+N100,index,13,W,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+N100,index,13,W,3,D1- D2+ D3+,"Falling, slowing",45,0.06559766763848396,13,2.0,10
+N100,index,13,W,4,D1+ D2- D3-,"Rising, slowing",157,0.22886297376093295,25,6.0,13
+N100,index,13,W,5,D1+ D2- D3+,"Rising, slowing",24,0.03498542274052478,12,1.5,4
+N100,index,13,W,6,D1+ D2+ D3-,"Rising, speeding up",93,0.13556851311953352,20,4.0,11
+N100,index,13,W,7,D1+ D2+ D3+,"Rising, speeding up",219,0.31924198250728864,30,8.0,20
+N100,index,13,W1,0,D1- D2- D3-,"Falling, speeding up",37,0.13503649635036497,9,3.0,7
+N100,index,13,W1,1,D1- D2- D3+,"Falling, speeding up",23,0.08394160583941605,11,2.0,4
+N100,index,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+N100,index,13,W1,3,D1- D2+ D3+,"Falling, slowing",11,0.040145985401459854,5,2.0,5
+N100,index,13,W1,4,D1+ D2- D3-,"Rising, slowing",64,0.23357664233576642,10,6.0,13
+N100,index,13,W1,5,D1+ D2- D3+,"Rising, slowing",9,0.032846715328467155,6,1.0,3
+N100,index,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",32,0.11678832116788321,6,5.5,10
+N100,index,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",98,0.35766423357664234,12,5.5,20
+N100,index,13,W2,0,D1- D2- D3-,"Falling, speeding up",61,0.14805825242718446,11,7.0,9
+N100,index,13,W2,1,D1- D2- D3+,"Falling, speeding up",27,0.06553398058252427,11,3.0,4
+N100,index,13,W2,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+N100,index,13,W2,3,D1- D2+ D3+,"Falling, slowing",34,0.0825242718446602,9,3.0,10
+N100,index,13,W2,4,D1+ D2- D3-,"Rising, slowing",93,0.22572815533980584,15,6.0,12
+N100,index,13,W2,5,D1+ D2- D3+,"Rising, slowing",15,0.03640776699029126,6,2.5,4
+N100,index,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",61,0.14805825242718446,14,4.0,11
+N100,index,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",121,0.2936893203883495,18,8.0,13
+N100,index,26,W,0,D1- D2- D3-,"Falling, speeding up",82,0.119533527696793,13,7.0,13
+N100,index,26,W,1,D1- D2- D3+,"Falling, speeding up",44,0.0641399416909621,12,3.5,7
+N100,index,26,W,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+N100,index,26,W,3,D1- D2+ D3+,"Falling, slowing",20,0.029154518950437316,4,6.0,6
+N100,index,26,W,4,D1+ D2- D3-,"Rising, slowing",157,0.22886297376093295,15,7.0,32
+N100,index,26,W,5,D1+ D2- D3+,"Rising, slowing",24,0.03498542274052478,9,3.0,4
+N100,index,26,W,6,D1+ D2+ D3-,"Rising, speeding up",110,0.16034985422740525,16,4.0,19
+N100,index,26,W,7,D1+ D2+ D3+,"Rising, speeding up",249,0.3629737609329446,15,17.0,32
+N100,index,26,W1,0,D1- D2- D3-,"Falling, speeding up",23,0.08394160583941605,5,4.0,8
+N100,index,26,W1,1,D1- D2- D3+,"Falling, speeding up",14,0.051094890510948905,4,3.5,6
+N100,index,26,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+N100,index,26,W1,3,D1- D2+ D3+,"Falling, slowing",6,0.021897810218978103,1,6.0,6
+N100,index,26,W1,4,D1+ D2- D3-,"Rising, slowing",81,0.2956204379562044,6,9.5,32
+N100,index,26,W1,5,D1+ D2- D3+,"Rising, slowing",11,0.040145985401459854,3,4.0,4
+N100,index,26,W1,6,D1+ D2+ D3-,"Rising, speeding up",46,0.1678832116788321,7,3.0,17
+N100,index,26,W1,7,D1+ D2+ D3+,"Rising, speeding up",93,0.33941605839416056,6,17.5,25
+N100,index,26,W2,0,D1- D2- D3-,"Falling, speeding up",59,0.14320388349514562,9,7.0,13
+N100,index,26,W2,1,D1- D2- D3+,"Falling, speeding up",30,0.07281553398058252,8,3.5,7
+N100,index,26,W2,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+N100,index,26,W2,3,D1- D2+ D3+,"Falling, slowing",14,0.03398058252427184,3,6.0,6
+N100,index,26,W2,4,D1+ D2- D3-,"Rising, slowing",76,0.18446601941747573,9,6.0,28
+N100,index,26,W2,5,D1+ D2- D3+,"Rising, slowing",13,0.03155339805825243,6,2.0,3
+N100,index,26,W2,6,D1+ D2+ D3-,"Rising, speeding up",64,0.1553398058252427,9,6.0,19
+N100,index,26,W2,7,D1+ D2+ D3+,"Rising, speeding up",156,0.3786407766990291,9,17.0,32
+MC100,index,6,W,0,D1- D2- D3-,"Falling, speeding up",107,0.15597667638483964,40,2.5,6
+MC100,index,6,W,1,D1- D2- D3+,"Falling, speeding up",53,0.07725947521865889,33,1.0,5
+MC100,index,6,W,2,D1- D2+ D3-,"Falling, slowing",3,0.004373177842565598,2,1.5,2
+MC100,index,6,W,3,D1- D2+ D3+,"Falling, slowing",45,0.06559766763848396,21,2.0,7
+MC100,index,6,W,4,D1+ D2- D3-,"Rising, slowing",155,0.2259475218658892,46,3.0,9
+MC100,index,6,W,5,D1+ D2- D3+,"Rising, slowing",35,0.05102040816326531,22,1.0,5
+MC100,index,6,W,6,D1+ D2+ D3-,"Rising, speeding up",92,0.13411078717201166,41,2.0,8
+MC100,index,6,W,7,D1+ D2+ D3+,"Rising, speeding up",196,0.2857142857142857,58,3.0,7
+MC100,index,6,W1,0,D1- D2- D3-,"Falling, speeding up",41,0.14963503649635038,16,3.0,6
+MC100,index,6,W1,1,D1- D2- D3+,"Falling, speeding up",22,0.08029197080291971,12,1.5,5
+MC100,index,6,W1,2,D1- D2+ D3-,"Falling, slowing",1,0.0036496350364963502,1,1.0,1
+MC100,index,6,W1,3,D1- D2+ D3+,"Falling, slowing",15,0.05474452554744526,8,1.0,5
+MC100,index,6,W1,4,D1+ D2- D3-,"Rising, slowing",61,0.22262773722627738,23,2.0,7
+MC100,index,6,W1,5,D1+ D2- D3+,"Rising, slowing",10,0.0364963503649635,7,1.0,3
+MC100,index,6,W1,6,D1+ D2+ D3-,"Rising, speeding up",35,0.12773722627737227,17,1.0,8
+MC100,index,6,W1,7,D1+ D2+ D3+,"Rising, speeding up",89,0.3248175182481752,24,3.0,7
+MC100,index,6,W2,0,D1- D2- D3-,"Falling, speeding up",66,0.16019417475728157,24,2.0,6
+MC100,index,6,W2,1,D1- D2- D3+,"Falling, speeding up",31,0.07524271844660194,21,1.0,3
+MC100,index,6,W2,2,D1- D2+ D3-,"Falling, slowing",2,0.0048543689320388345,1,2.0,2
+MC100,index,6,W2,3,D1- D2+ D3+,"Falling, slowing",30,0.07281553398058252,13,2.0,7
+MC100,index,6,W2,4,D1+ D2- D3-,"Rising, slowing",94,0.22815533980582525,23,3.0,9
+MC100,index,6,W2,5,D1+ D2- D3+,"Rising, slowing",25,0.06067961165048544,15,1.0,5
+MC100,index,6,W2,6,D1+ D2+ D3-,"Rising, speeding up",57,0.1383495145631068,24,2.0,7
+MC100,index,6,W2,7,D1+ D2+ D3+,"Rising, speeding up",107,0.25970873786407767,34,3.0,7
+MC100,index,13,W,0,D1- D2- D3-,"Falling, speeding up",102,0.14868804664723032,19,5.0,9
+MC100,index,13,W,1,D1- D2- D3+,"Falling, speeding up",51,0.07434402332361516,19,2.0,7
+MC100,index,13,W,2,D1- D2+ D3-,"Falling, slowing",1,0.0014577259475218659,1,1.0,1
+MC100,index,13,W,3,D1- D2+ D3+,"Falling, slowing",40,0.05830903790087463,11,3.0,9
+MC100,index,13,W,4,D1+ D2- D3-,"Rising, slowing",158,0.2303206997084548,26,5.5,15
+MC100,index,13,W,5,D1+ D2- D3+,"Rising, slowing",44,0.0641399416909621,15,3.0,10
+MC100,index,13,W,6,D1+ D2+ D3-,"Rising, speeding up",84,0.12244897959183673,21,3.0,11
+MC100,index,13,W,7,D1+ D2+ D3+,"Rising, speeding up",206,0.30029154518950435,24,8.5,17
+MC100,index,13,W1,0,D1- D2- D3-,"Falling, speeding up",35,0.12773722627737227,8,4.0,8
+MC100,index,13,W1,1,D1- D2- D3+,"Falling, speeding up",25,0.09124087591240876,8,2.0,7
+MC100,index,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+MC100,index,13,W1,3,D1- D2+ D3+,"Falling, slowing",15,0.05474452554744526,4,3.5,5
+MC100,index,13,W1,4,D1+ D2- D3-,"Rising, slowing",61,0.22262773722627738,10,5.0,15
+MC100,index,13,W1,5,D1+ D2- D3+,"Rising, slowing",28,0.10218978102189781,9,3.0,10
+MC100,index,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",18,0.06569343065693431,6,2.5,8
+MC100,index,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",92,0.3357664233576642,10,10.0,17
+MC100,index,13,W2,0,D1- D2- D3-,"Falling, speeding up",67,0.16262135922330098,11,6.0,9
+MC100,index,13,W2,1,D1- D2- D3+,"Falling, speeding up",26,0.06310679611650485,11,2.0,5
+MC100,index,13,W2,2,D1- D2+ D3-,"Falling, slowing",1,0.0024271844660194173,1,1.0,1
+MC100,index,13,W2,3,D1- D2+ D3+,"Falling, slowing",25,0.06067961165048544,8,3.5,5
+MC100,index,13,W2,4,D1+ D2- D3-,"Rising, slowing",97,0.2354368932038835,16,6.0,14
+MC100,index,13,W2,5,D1+ D2- D3+,"Rising, slowing",16,0.038834951456310676,6,3.0,4
+MC100,index,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",66,0.16019417475728157,15,3.0,11
+MC100,index,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",114,0.2766990291262136,14,8.0,15
+MC100,index,26,W,0,D1- D2- D3-,"Falling, speeding up",68,0.09912536443148688,8,7.5,14
+MC100,index,26,W,1,D1- D2- D3+,"Falling, speeding up",44,0.0641399416909621,9,3.0,15
+MC100,index,26,W,2,D1- D2+ D3-,"Falling, slowing",1,0.0014577259475218659,1,1.0,1
+MC100,index,26,W,3,D1- D2+ D3+,"Falling, slowing",41,0.0597667638483965,5,7.0,17
+MC100,index,26,W,4,D1+ D2- D3-,"Rising, slowing",188,0.27405247813411077,15,10.0,32
+MC100,index,26,W,5,D1+ D2- D3+,"Rising, slowing",23,0.033527696793002916,8,2.5,5
+MC100,index,26,W,6,D1+ D2+ D3-,"Rising, speeding up",96,0.13994169096209913,13,7.0,23
+MC100,index,26,W,7,D1+ D2+ D3+,"Rising, speeding up",225,0.32798833819241985,11,20.0,34
+MC100,index,26,W1,0,D1- D2- D3-,"Falling, speeding up",23,0.08394160583941605,3,7.0,9
+MC100,index,26,W1,1,D1- D2- D3+,"Falling, speeding up",21,0.07664233576642336,5,4.0,7
+MC100,index,26,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+MC100,index,26,W1,3,D1- D2+ D3+,"Falling, slowing",7,0.025547445255474453,2,3.5,6
+MC100,index,26,W1,4,D1+ D2- D3-,"Rising, slowing",92,0.3357664233576642,7,13.0,32
+MC100,index,26,W1,5,D1+ D2- D3+,"Rising, slowing",12,0.043795620437956206,4,3.0,5
+MC100,index,26,W1,6,D1+ D2+ D3-,"Rising, speeding up",32,0.11678832116788321,5,4.0,19
+MC100,index,26,W1,7,D1+ D2+ D3+,"Rising, speeding up",87,0.3175182481751825,4,21.0,34
+MC100,index,26,W2,0,D1- D2- D3-,"Falling, speeding up",45,0.10922330097087378,5,8.0,14
+MC100,index,26,W2,1,D1- D2- D3+,"Falling, speeding up",23,0.055825242718446605,5,3.0,11
+MC100,index,26,W2,2,D1- D2+ D3-,"Falling, slowing",1,0.0024271844660194173,1,1.0,1
+MC100,index,26,W2,3,D1- D2+ D3+,"Falling, slowing",34,0.0825242718446602,3,10.0,17
+MC100,index,26,W2,4,D1+ D2- D3-,"Rising, slowing",96,0.23300970873786409,8,9.0,30
+MC100,index,26,W2,5,D1+ D2- D3+,"Rising, slowing",11,0.02669902912621359,4,2.5,4
+MC100,index,26,W2,6,D1+ D2+ D3-,"Rising, speeding up",64,0.1553398058252427,8,7.5,23
+MC100,index,26,W2,7,D1+ D2+ D3+,"Rising, speeding up",138,0.33495145631067963,7,20.0,31
+SC100,index,6,W,0,D1- D2- D3-,"Falling, speeding up",118,0.17201166180758018,37,3.0,8
+SC100,index,6,W,1,D1- D2- D3+,"Falling, speeding up",55,0.08017492711370262,34,1.5,5
+SC100,index,6,W,2,D1- D2+ D3-,"Falling, slowing",5,0.007288629737609329,3,1.0,3
+SC100,index,6,W,3,D1- D2+ D3+,"Falling, slowing",58,0.08454810495626822,24,2.0,7
+SC100,index,6,W,4,D1+ D2- D3-,"Rising, slowing",132,0.1924198250728863,47,2.0,9
+SC100,index,6,W,5,D1+ D2- D3+,"Rising, slowing",25,0.03644314868804665,20,1.0,3
+SC100,index,6,W,6,D1+ D2+ D3-,"Rising, speeding up",102,0.14868804664723032,49,2.0,8
+SC100,index,6,W,7,D1+ D2+ D3+,"Rising, speeding up",191,0.2784256559766764,62,3.0,7
+SC100,index,6,W1,0,D1- D2- D3-,"Falling, speeding up",47,0.17153284671532848,14,3.0,8
+SC100,index,6,W1,1,D1- D2- D3+,"Falling, speeding up",23,0.08394160583941605,12,2.0,5
+SC100,index,6,W1,2,D1- D2+ D3-,"Falling, slowing",2,0.0072992700729927005,2,1.0,1
+SC100,index,6,W1,3,D1- D2+ D3+,"Falling, slowing",22,0.08029197080291971,9,2.0,5
+SC100,index,6,W1,4,D1+ D2- D3-,"Rising, slowing",50,0.18248175182481752,22,1.5,7
+SC100,index,6,W1,5,D1+ D2- D3+,"Rising, slowing",7,0.025547445255474453,7,1.0,1
+SC100,index,6,W1,6,D1+ D2+ D3-,"Rising, speeding up",38,0.1386861313868613,25,1.0,3
+SC100,index,6,W1,7,D1+ D2+ D3+,"Rising, speeding up",85,0.3102189781021898,29,3.0,7
+SC100,index,6,W2,0,D1- D2- D3-,"Falling, speeding up",71,0.17233009708737865,23,3.0,6
+SC100,index,6,W2,1,D1- D2- D3+,"Falling, speeding up",32,0.07766990291262135,22,1.0,3
+SC100,index,6,W2,2,D1- D2+ D3-,"Falling, slowing",3,0.007281553398058253,1,3.0,3
+SC100,index,6,W2,3,D1- D2+ D3+,"Falling, slowing",36,0.08737864077669903,15,2.0,7
+SC100,index,6,W2,4,D1+ D2- D3-,"Rising, slowing",82,0.19902912621359223,25,3.0,9
+SC100,index,6,W2,5,D1+ D2- D3+,"Rising, slowing",18,0.043689320388349516,13,1.0,3
+SC100,index,6,W2,6,D1+ D2+ D3-,"Rising, speeding up",64,0.1553398058252427,24,2.0,8
+SC100,index,6,W2,7,D1+ D2+ D3+,"Rising, speeding up",106,0.25728155339805825,33,3.0,6
+SC100,index,13,W,0,D1- D2- D3-,"Falling, speeding up",115,0.16763848396501457,17,6.0,12
+SC100,index,13,W,1,D1- D2- D3+,"Falling, speeding up",48,0.06997084548104957,16,2.0,9
+SC100,index,13,W,2,D1- D2+ D3-,"Falling, slowing",4,0.0058309037900874635,1,4.0,4
+SC100,index,13,W,3,D1- D2+ D3+,"Falling, slowing",68,0.09912536443148688,14,4.5,11
+SC100,index,13,W,4,D1+ D2- D3-,"Rising, slowing",139,0.20262390670553937,23,5.0,15
+SC100,index,13,W,5,D1+ D2- D3+,"Rising, slowing",43,0.06268221574344024,12,2.5,12
+SC100,index,13,W,6,D1+ D2+ D3-,"Rising, speeding up",96,0.13994169096209913,18,3.5,15
+SC100,index,13,W,7,D1+ D2+ D3+,"Rising, speeding up",173,0.2521865889212828,23,7.0,16
+SC100,index,13,W1,0,D1- D2- D3-,"Falling, speeding up",42,0.15328467153284672,7,6.0,9
+SC100,index,13,W1,1,D1- D2- D3+,"Falling, speeding up",21,0.07664233576642336,7,2.0,9
+SC100,index,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+SC100,index,13,W1,3,D1- D2+ D3+,"Falling, slowing",28,0.10218978102189781,6,4.5,7
+SC100,index,13,W1,4,D1+ D2- D3-,"Rising, slowing",55,0.20072992700729927,8,5.5,14
+SC100,index,13,W1,5,D1+ D2- D3+,"Rising, slowing",19,0.06934306569343066,5,2.0,12
+SC100,index,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",22,0.08029197080291971,7,3.0,8
+SC100,index,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",87,0.3175182481751825,12,5.5,16
+SC100,index,13,W2,0,D1- D2- D3-,"Falling, speeding up",73,0.17718446601941748,10,8.0,12
+SC100,index,13,W2,1,D1- D2- D3+,"Falling, speeding up",27,0.06553398058252427,9,3.0,6
+SC100,index,13,W2,2,D1- D2+ D3-,"Falling, slowing",4,0.009708737864077669,1,4.0,4
+SC100,index,13,W2,3,D1- D2+ D3+,"Falling, slowing",40,0.0970873786407767,9,5.0,11
+SC100,index,13,W2,4,D1+ D2- D3-,"Rising, slowing",84,0.20388349514563106,15,5.0,15
+SC100,index,13,W2,5,D1+ D2- D3+,"Rising, slowing",24,0.05825242718446602,7,3.0,7
+SC100,index,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",74,0.1796116504854369,11,6.0,15
+SC100,index,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",86,0.2087378640776699,11,8.0,15
+SC100,index,26,W,0,D1- D2- D3-,"Falling, speeding up",97,0.141399416909621,10,10.5,13
+SC100,index,26,W,1,D1- D2- D3+,"Falling, speeding up",60,0.08746355685131195,13,3.0,14
+SC100,index,26,W,2,D1- D2+ D3-,"Falling, slowing",3,0.004373177842565598,2,1.5,2
+SC100,index,26,W,3,D1- D2+ D3+,"Falling, slowing",72,0.10495626822157435,11,5.0,18
+SC100,index,26,W,4,D1+ D2- D3-,"Rising, slowing",171,0.24927113702623907,12,8.5,43
+SC100,index,26,W,5,D1+ D2- D3+,"Rising, slowing",14,0.02040816326530612,3,3.0,8
+SC100,index,26,W,6,D1+ D2+ D3-,"Rising, speeding up",71,0.10349854227405247,11,4.0,26
+SC100,index,26,W,7,D1+ D2+ D3+,"Rising, speeding up",198,0.2886297376093295,11,19.0,35
+SC100,index,26,W1,0,D1- D2- D3-,"Falling, speeding up",31,0.11313868613138686,4,9.5,11
+SC100,index,26,W1,1,D1- D2- D3+,"Falling, speeding up",22,0.08029197080291971,6,4.0,5
+SC100,index,26,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+SC100,index,26,W1,3,D1- D2+ D3+,"Falling, slowing",13,0.04744525547445255,2,6.5,8
+SC100,index,26,W1,4,D1+ D2- D3-,"Rising, slowing",84,0.30656934306569344,7,5.0,43
+SC100,index,26,W1,5,D1+ D2- D3+,"Rising, slowing",14,0.051094890510948905,3,3.0,8
+SC100,index,26,W1,6,D1+ D2+ D3-,"Rising, speeding up",27,0.09854014598540146,7,2.0,9
+SC100,index,26,W1,7,D1+ D2+ D3+,"Rising, speeding up",83,0.3029197080291971,4,19.0,32
+SC100,index,26,W2,0,D1- D2- D3-,"Falling, speeding up",66,0.16019417475728157,6,12.0,13
+SC100,index,26,W2,1,D1- D2- D3+,"Falling, speeding up",38,0.09223300970873786,8,3.0,11
+SC100,index,26,W2,2,D1- D2+ D3-,"Falling, slowing",3,0.007281553398058253,2,1.5,2
+SC100,index,26,W2,3,D1- D2+ D3+,"Falling, slowing",59,0.14320388349514562,9,5.0,18
+SC100,index,26,W2,4,D1+ D2- D3-,"Rising, slowing",87,0.2111650485436893,5,14.0,35
+SC100,index,26,W2,5,D1+ D2- D3+,"Rising, slowing",0,0.0,0,,0
+SC100,index,26,W2,6,D1+ D2+ D3-,"Rising, speeding up",44,0.10679611650485436,4,7.0,26
+SC100,index,26,W2,7,D1+ D2+ D3+,"Rising, speeding up",115,0.279126213592233,7,19.0,35
+GHCL.NS,stockA,13,W,0,D1- D2- D3-,"Falling, speeding up",116,0.2136279926335175,18,6.0,17
+GHCL.NS,stockA,13,W,1,D1- D2- D3+,"Falling, speeding up",53,0.09760589318600368,16,2.0,9
+GHCL.NS,stockA,13,W,2,D1- D2+ D3-,"Falling, slowing",7,0.01289134438305709,4,1.5,3
+GHCL.NS,stockA,13,W,3,D1- D2+ D3+,"Falling, slowing",80,0.14732965009208104,14,4.5,16
+GHCL.NS,stockA,13,W,4,D1+ D2- D3-,"Rising, slowing",84,0.15469613259668508,15,4.0,15
+GHCL.NS,stockA,13,W,5,D1+ D2- D3+,"Rising, slowing",34,0.06261510128913444,6,4.5,16
+GHCL.NS,stockA,13,W,6,D1+ D2+ D3-,"Rising, speeding up",54,0.09944751381215469,17,3.0,7
+GHCL.NS,stockA,13,W,7,D1+ D2+ D3+,"Rising, speeding up",115,0.21178637200736647,16,7.5,13
+GHCL.NS,stockA,13,W1,0,D1- D2- D3-,"Falling, speeding up",28,0.21374045801526717,5,6.0,9
+GHCL.NS,stockA,13,W1,1,D1- D2- D3+,"Falling, speeding up",28,0.21374045801526717,5,5.0,9
+GHCL.NS,stockA,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+GHCL.NS,stockA,13,W1,3,D1- D2+ D3+,"Falling, slowing",9,0.06870229007633588,3,3.0,5
+GHCL.NS,stockA,13,W1,4,D1+ D2- D3-,"Rising, slowing",22,0.16793893129770993,3,6.0,15
+GHCL.NS,stockA,13,W1,5,D1+ D2- D3+,"Rising, slowing",16,0.12213740458015267,1,16.0,16
+GHCL.NS,stockA,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",7,0.05343511450381679,2,3.5,5
+GHCL.NS,stockA,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",21,0.16030534351145037,2,10.5,13
+GHCL.NS,stockA,13,W2,0,D1- D2- D3-,"Falling, speeding up",88,0.21359223300970873,13,6.0,17
+GHCL.NS,stockA,13,W2,1,D1- D2- D3+,"Falling, speeding up",25,0.06067961165048544,11,1.0,7
+GHCL.NS,stockA,13,W2,2,D1- D2+ D3-,"Falling, slowing",7,0.01699029126213592,4,1.5,3
+GHCL.NS,stockA,13,W2,3,D1- D2+ D3+,"Falling, slowing",71,0.17233009708737865,11,5.0,16
+GHCL.NS,stockA,13,W2,4,D1+ D2- D3-,"Rising, slowing",62,0.15048543689320387,12,4.0,13
+GHCL.NS,stockA,13,W2,5,D1+ D2- D3+,"Rising, slowing",18,0.043689320388349516,5,3.0,7
+GHCL.NS,stockA,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",47,0.11407766990291263,15,3.0,7
+GHCL.NS,stockA,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",94,0.22815533980582525,14,6.5,13
+KPRMILL.NS,stockA,13,W,0,D1- D2- D3-,"Falling, speeding up",92,0.1694290976058932,16,5.0,18
+KPRMILL.NS,stockA,13,W,1,D1- D2- D3+,"Falling, speeding up",54,0.09944751381215469,20,2.0,7
+KPRMILL.NS,stockA,13,W,2,D1- D2+ D3-,"Falling, slowing",2,0.003683241252302026,2,1.0,1
+KPRMILL.NS,stockA,13,W,3,D1- D2+ D3+,"Falling, slowing",41,0.07550644567219153,11,2.0,11
+KPRMILL.NS,stockA,13,W,4,D1+ D2- D3-,"Rising, slowing",115,0.21178637200736647,22,4.0,15
+KPRMILL.NS,stockA,13,W,5,D1+ D2- D3+,"Rising, slowing",14,0.02578268876611418,7,1.0,5
+KPRMILL.NS,stockA,13,W,6,D1+ D2+ D3-,"Rising, speeding up",75,0.13812154696132597,20,3.0,9
+KPRMILL.NS,stockA,13,W,7,D1+ D2+ D3+,"Rising, speeding up",150,0.27624309392265195,27,5.0,16
+KPRMILL.NS,stockA,13,W1,0,D1- D2- D3-,"Falling, speeding up",31,0.2366412213740458,5,4.0,13
+KPRMILL.NS,stockA,13,W1,1,D1- D2- D3+,"Falling, speeding up",11,0.08396946564885496,4,2.5,5
+KPRMILL.NS,stockA,13,W1,2,D1- D2+ D3-,"Falling, slowing",1,0.007633587786259542,1,1.0,1
+KPRMILL.NS,stockA,13,W1,3,D1- D2+ D3+,"Falling, slowing",11,0.08396946564885496,1,11.0,11
+KPRMILL.NS,stockA,13,W1,4,D1+ D2- D3-,"Rising, slowing",31,0.2366412213740458,3,13.0,14
+KPRMILL.NS,stockA,13,W1,5,D1+ D2- D3+,"Rising, slowing",8,0.061068702290076333,2,4.0,5
+KPRMILL.NS,stockA,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",8,0.061068702290076333,2,4.0,5
+KPRMILL.NS,stockA,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",30,0.22900763358778625,4,5.5,16
+KPRMILL.NS,stockA,13,W2,0,D1- D2- D3-,"Falling, speeding up",61,0.14805825242718446,12,5.0,10
+KPRMILL.NS,stockA,13,W2,1,D1- D2- D3+,"Falling, speeding up",43,0.10436893203883495,16,2.0,7
+KPRMILL.NS,stockA,13,W2,2,D1- D2+ D3-,"Falling, slowing",1,0.0024271844660194173,1,1.0,1
+KPRMILL.NS,stockA,13,W2,3,D1- D2+ D3+,"Falling, slowing",30,0.07281553398058252,10,2.0,8
+KPRMILL.NS,stockA,13,W2,4,D1+ D2- D3-,"Rising, slowing",84,0.20388349514563106,19,3.0,15
+KPRMILL.NS,stockA,13,W2,5,D1+ D2- D3+,"Rising, slowing",6,0.014563106796116505,5,1.0,2
+KPRMILL.NS,stockA,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",67,0.16262135922330098,18,2.5,9
+KPRMILL.NS,stockA,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",120,0.2912621359223301,23,5.0,14
+BEL.NS,stockA,13,W,0,D1- D2- D3-,"Falling, speeding up",59,0.10865561694290976,11,5.0,10
+BEL.NS,stockA,13,W,1,D1- D2- D3+,"Falling, speeding up",43,0.07918968692449356,10,4.5,8
+BEL.NS,stockA,13,W,2,D1- D2+ D3-,"Falling, slowing",4,0.007366482504604052,2,2.0,3
+BEL.NS,stockA,13,W,3,D1- D2+ D3+,"Falling, slowing",32,0.058931860036832415,7,3.0,12
+BEL.NS,stockA,13,W,4,D1+ D2- D3-,"Rising, slowing",151,0.27808471454880296,27,4.0,15
+BEL.NS,stockA,13,W,5,D1+ D2- D3+,"Rising, slowing",30,0.055248618784530384,11,1.0,9
+BEL.NS,stockA,13,W,6,D1+ D2+ D3-,"Rising, speeding up",59,0.10865561694290976,24,2.0,9
+BEL.NS,stockA,13,W,7,D1+ D2+ D3+,"Rising, speeding up",165,0.30386740331491713,25,6.0,14
+BEL.NS,stockA,13,W1,0,D1- D2- D3-,"Falling, speeding up",18,0.13740458015267176,3,6.0,10
+BEL.NS,stockA,13,W1,1,D1- D2- D3+,"Falling, speeding up",15,0.11450381679389313,3,6.0,8
+BEL.NS,stockA,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+BEL.NS,stockA,13,W1,3,D1- D2+ D3+,"Falling, slowing",15,0.11450381679389313,2,7.5,9
+BEL.NS,stockA,13,W1,4,D1+ D2- D3-,"Rising, slowing",26,0.1984732824427481,7,3.0,9
+BEL.NS,stockA,13,W1,5,D1+ D2- D3+,"Rising, slowing",4,0.030534351145038167,3,1.0,2
+BEL.NS,stockA,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",15,0.11450381679389313,8,2.0,3
+BEL.NS,stockA,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",38,0.2900763358778626,7,5.0,11
+BEL.NS,stockA,13,W2,0,D1- D2- D3-,"Falling, speeding up",41,0.09951456310679611,8,5.0,10
+BEL.NS,stockA,13,W2,1,D1- D2- D3+,"Falling, speeding up",28,0.06796116504854369,7,3.0,7
+BEL.NS,stockA,13,W2,2,D1- D2+ D3-,"Falling, slowing",4,0.009708737864077669,2,2.0,3
+BEL.NS,stockA,13,W2,3,D1- D2+ D3+,"Falling, slowing",17,0.0412621359223301,6,3.0,5
+BEL.NS,stockA,13,W2,4,D1+ D2- D3-,"Rising, slowing",125,0.30339805825242716,20,5.0,15
+BEL.NS,stockA,13,W2,5,D1+ D2- D3+,"Rising, slowing",26,0.06310679611650485,8,2.5,9
+BEL.NS,stockA,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",44,0.10679611650485436,16,2.5,9
+BEL.NS,stockA,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",127,0.308252427184466,18,6.5,14
+UPL.NS,stockA,13,W,0,D1- D2- D3-,"Falling, speeding up",127,0.23388581952117865,25,5.0,10
+UPL.NS,stockA,13,W,1,D1- D2- D3+,"Falling, speeding up",58,0.10681399631675875,25,2.0,6
+UPL.NS,stockA,13,W,2,D1- D2+ D3-,"Falling, slowing",6,0.011049723756906077,3,1.0,4
+UPL.NS,stockA,13,W,3,D1- D2+ D3+,"Falling, slowing",68,0.1252302025782689,20,3.0,9
+UPL.NS,stockA,13,W,4,D1+ D2- D3-,"Rising, slowing",84,0.15469613259668508,18,3.5,13
+UPL.NS,stockA,13,W,5,D1+ D2- D3+,"Rising, slowing",13,0.02394106813996317,8,1.0,4
+UPL.NS,stockA,13,W,6,D1+ D2+ D3-,"Rising, speeding up",65,0.11970534069981584,15,4.0,9
+UPL.NS,stockA,13,W,7,D1+ D2+ D3+,"Rising, speeding up",122,0.22467771639042358,21,5.0,14
+UPL.NS,stockA,13,W1,0,D1- D2- D3-,"Falling, speeding up",25,0.19083969465648856,4,5.5,10
+UPL.NS,stockA,13,W1,1,D1- D2- D3+,"Falling, speeding up",10,0.07633587786259542,5,2.0,3
+UPL.NS,stockA,13,W1,2,D1- D2+ D3-,"Falling, slowing",5,0.03816793893129771,2,2.5,4
+UPL.NS,stockA,13,W1,3,D1- D2+ D3+,"Falling, slowing",15,0.11450381679389313,4,3.5,7
+UPL.NS,stockA,13,W1,4,D1+ D2- D3-,"Rising, slowing",28,0.21374045801526717,5,4.0,11
+UPL.NS,stockA,13,W1,5,D1+ D2- D3+,"Rising, slowing",7,0.05343511450381679,3,2.0,4
+UPL.NS,stockA,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",16,0.12213740458015267,6,1.5,7
+UPL.NS,stockA,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",25,0.19083969465648856,5,5.0,9
+UPL.NS,stockA,13,W2,0,D1- D2- D3-,"Falling, speeding up",102,0.24757281553398058,21,5.0,10
+UPL.NS,stockA,13,W2,1,D1- D2- D3+,"Falling, speeding up",48,0.11650485436893204,20,2.0,6
+UPL.NS,stockA,13,W2,2,D1- D2+ D3-,"Falling, slowing",1,0.0024271844660194173,1,1.0,1
+UPL.NS,stockA,13,W2,3,D1- D2+ D3+,"Falling, slowing",53,0.12864077669902912,16,3.0,9
+UPL.NS,stockA,13,W2,4,D1+ D2- D3-,"Rising, slowing",56,0.13592233009708737,13,3.0,13
+UPL.NS,stockA,13,W2,5,D1+ D2- D3+,"Rising, slowing",6,0.014563106796116505,5,1.0,2
+UPL.NS,stockA,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",49,0.11893203883495146,10,5.0,9
+UPL.NS,stockA,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",97,0.2354368932038835,16,5.5,14
+SIYSIL.NS,stockA,13,W,0,D1- D2- D3-,"Falling, speeding up",112,0.20626151012891344,13,7.0,18
+SIYSIL.NS,stockA,13,W,1,D1- D2- D3+,"Falling, speeding up",56,0.10313075506445672,15,2.0,10
+SIYSIL.NS,stockA,13,W,2,D1- D2+ D3-,"Falling, slowing",5,0.009208103130755065,2,2.5,4
+SIYSIL.NS,stockA,13,W,3,D1- D2+ D3+,"Falling, slowing",60,0.11049723756906077,10,3.0,17
+SIYSIL.NS,stockA,13,W,4,D1+ D2- D3-,"Rising, slowing",96,0.17679558011049723,18,4.5,11
+SIYSIL.NS,stockA,13,W,5,D1+ D2- D3+,"Rising, slowing",25,0.04604051565377532,9,3.0,6
+SIYSIL.NS,stockA,13,W,6,D1+ D2+ D3-,"Rising, speeding up",55,0.10128913443830571,19,2.0,8
+SIYSIL.NS,stockA,13,W,7,D1+ D2+ D3+,"Rising, speeding up",134,0.24677716390423574,19,8.0,12
+SIYSIL.NS,stockA,13,W1,0,D1- D2- D3-,"Falling, speeding up",13,0.09923664122137404,2,6.5,7
+SIYSIL.NS,stockA,13,W1,1,D1- D2- D3+,"Falling, speeding up",16,0.12213740458015267,3,6.0,6
+SIYSIL.NS,stockA,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+SIYSIL.NS,stockA,13,W1,3,D1- D2+ D3+,"Falling, slowing",3,0.022900763358778626,2,1.5,2
+SIYSIL.NS,stockA,13,W1,4,D1+ D2- D3-,"Rising, slowing",36,0.2748091603053435,5,8.0,11
+SIYSIL.NS,stockA,13,W1,5,D1+ D2- D3+,"Rising, slowing",10,0.07633587786259542,3,3.0,6
+SIYSIL.NS,stockA,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",9,0.06870229007633588,5,1.0,3
+SIYSIL.NS,stockA,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",44,0.33587786259541985,5,9.0,12
+SIYSIL.NS,stockA,13,W2,0,D1- D2- D3-,"Falling, speeding up",99,0.24029126213592233,11,8.0,18
+SIYSIL.NS,stockA,13,W2,1,D1- D2- D3+,"Falling, speeding up",40,0.0970873786407767,12,2.0,10
+SIYSIL.NS,stockA,13,W2,2,D1- D2+ D3-,"Falling, slowing",5,0.012135922330097087,2,2.5,4
+SIYSIL.NS,stockA,13,W2,3,D1- D2+ D3+,"Falling, slowing",57,0.1383495145631068,9,3.0,17
+SIYSIL.NS,stockA,13,W2,4,D1+ D2- D3-,"Rising, slowing",60,0.14563106796116504,13,3.0,11
+SIYSIL.NS,stockA,13,W2,5,D1+ D2- D3+,"Rising, slowing",15,0.03640776699029126,6,2.5,5
+SIYSIL.NS,stockA,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",46,0.11165048543689321,14,2.0,8
+SIYSIL.NS,stockA,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",90,0.21844660194174756,14,6.5,12
+KNRCON.NS,stockA,13,W,0,D1- D2- D3-,"Falling, speeding up",101,0.1860036832412523,20,5.0,10
+KNRCON.NS,stockA,13,W,1,D1- D2- D3+,"Falling, speeding up",49,0.09023941068139964,16,2.5,8
+KNRCON.NS,stockA,13,W,2,D1- D2+ D3-,"Falling, slowing",19,0.034990791896869246,6,2.0,10
+KNRCON.NS,stockA,13,W,3,D1- D2+ D3+,"Falling, slowing",73,0.13443830570902393,13,5.0,13
+KNRCON.NS,stockA,13,W,4,D1+ D2- D3-,"Rising, slowing",101,0.1860036832412523,19,4.0,18
+KNRCON.NS,stockA,13,W,5,D1+ D2- D3+,"Rising, slowing",31,0.0570902394106814,9,2.0,11
+KNRCON.NS,stockA,13,W,6,D1+ D2+ D3-,"Rising, speeding up",56,0.10313075506445672,17,3.0,9
+KNRCON.NS,stockA,13,W,7,D1+ D2+ D3+,"Rising, speeding up",113,0.20810313075506445,18,6.5,16
+KNRCON.NS,stockA,13,W1,0,D1- D2- D3-,"Falling, speeding up",11,0.08396946564885496,3,3.0,7
+KNRCON.NS,stockA,13,W1,1,D1- D2- D3+,"Falling, speeding up",11,0.08396946564885496,3,2.0,8
+KNRCON.NS,stockA,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+KNRCON.NS,stockA,13,W1,3,D1- D2+ D3+,"Falling, slowing",7,0.05343511450381679,1,7.0,7
+KNRCON.NS,stockA,13,W1,4,D1+ D2- D3-,"Rising, slowing",47,0.35877862595419846,7,5.0,18
+KNRCON.NS,stockA,13,W1,5,D1+ D2- D3+,"Rising, slowing",10,0.07633587786259542,5,1.0,4
+KNRCON.NS,stockA,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",10,0.07633587786259542,5,1.0,4
+KNRCON.NS,stockA,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",35,0.26717557251908397,5,4.0,16
+KNRCON.NS,stockA,13,W2,0,D1- D2- D3-,"Falling, speeding up",90,0.21844660194174756,17,5.0,10
+KNRCON.NS,stockA,13,W2,1,D1- D2- D3+,"Falling, speeding up",38,0.09223300970873786,13,3.0,6
+KNRCON.NS,stockA,13,W2,2,D1- D2+ D3-,"Falling, slowing",19,0.04611650485436893,6,2.0,10
+KNRCON.NS,stockA,13,W2,3,D1- D2+ D3+,"Falling, slowing",66,0.16019417475728157,13,3.0,13
+KNRCON.NS,stockA,13,W2,4,D1+ D2- D3-,"Rising, slowing",54,0.13106796116504854,12,3.0,13
+KNRCON.NS,stockA,13,W2,5,D1+ D2- D3+,"Rising, slowing",21,0.050970873786407765,4,4.0,11
+KNRCON.NS,stockA,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",46,0.11165048543689321,12,3.0,9
+KNRCON.NS,stockA,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",78,0.18932038834951456,13,7.0,12
+JSWSTEEL.NS,stockA,13,W,0,D1- D2- D3-,"Falling, speeding up",63,0.11602209944751381,10,5.0,15
+JSWSTEEL.NS,stockA,13,W,1,D1- D2- D3+,"Falling, speeding up",36,0.06629834254143646,9,2.0,14
+JSWSTEEL.NS,stockA,13,W,2,D1- D2+ D3-,"Falling, slowing",1,0.001841620626151013,1,1.0,1
+JSWSTEEL.NS,stockA,13,W,3,D1- D2+ D3+,"Falling, slowing",28,0.05156537753222836,6,4.0,11
+JSWSTEEL.NS,stockA,13,W,4,D1+ D2- D3-,"Rising, slowing",154,0.283609576427256,26,5.5,19
+JSWSTEEL.NS,stockA,13,W,5,D1+ D2- D3+,"Rising, slowing",30,0.055248618784530384,22,1.0,3
+JSWSTEEL.NS,stockA,13,W,6,D1+ D2+ D3-,"Rising, speeding up",55,0.10128913443830571,16,2.0,17
+JSWSTEEL.NS,stockA,13,W,7,D1+ D2+ D3+,"Rising, speeding up",176,0.3241252302025783,27,7.0,14
+JSWSTEEL.NS,stockA,13,W1,0,D1- D2- D3-,"Falling, speeding up",8,0.061068702290076333,2,4.0,6
+JSWSTEEL.NS,stockA,13,W1,1,D1- D2- D3+,"Falling, speeding up",0,0.0,0,,0
+JSWSTEEL.NS,stockA,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+JSWSTEEL.NS,stockA,13,W1,3,D1- D2+ D3+,"Falling, slowing",0,0.0,0,,0
+JSWSTEEL.NS,stockA,13,W1,4,D1+ D2- D3-,"Rising, slowing",52,0.3969465648854962,12,2.5,14
+JSWSTEEL.NS,stockA,13,W1,5,D1+ D2- D3+,"Rising, slowing",15,0.11450381679389313,11,1.0,2
+JSWSTEEL.NS,stockA,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",9,0.06870229007633588,3,2.0,6
+JSWSTEEL.NS,stockA,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",47,0.35877862595419846,8,6.5,12
+JSWSTEEL.NS,stockA,13,W2,0,D1- D2- D3-,"Falling, speeding up",55,0.13349514563106796,9,5.0,15
+JSWSTEEL.NS,stockA,13,W2,1,D1- D2- D3+,"Falling, speeding up",36,0.08737864077669903,9,2.0,14
+JSWSTEEL.NS,stockA,13,W2,2,D1- D2+ D3-,"Falling, slowing",1,0.0024271844660194173,1,1.0,1
+JSWSTEEL.NS,stockA,13,W2,3,D1- D2+ D3+,"Falling, slowing",28,0.06796116504854369,6,4.0,11
+JSWSTEEL.NS,stockA,13,W2,4,D1+ D2- D3-,"Rising, slowing",102,0.24757281553398058,14,7.5,19
+JSWSTEEL.NS,stockA,13,W2,5,D1+ D2- D3+,"Rising, slowing",15,0.03640776699029126,11,1.0,3
+JSWSTEEL.NS,stockA,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",46,0.11165048543689321,13,2.0,17
+JSWSTEEL.NS,stockA,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",129,0.3131067961165049,19,7.0,14
+DCMSHRIRAM.NS,stockA,13,W,0,D1- D2- D3-,"Falling, speeding up",96,0.17679558011049723,16,6.5,12
+DCMSHRIRAM.NS,stockA,13,W,1,D1- D2- D3+,"Falling, speeding up",52,0.09576427255985268,15,3.0,8
+DCMSHRIRAM.NS,stockA,13,W,2,D1- D2+ D3-,"Falling, slowing",2,0.003683241252302026,2,1.0,1
+DCMSHRIRAM.NS,stockA,13,W,3,D1- D2+ D3+,"Falling, slowing",45,0.08287292817679558,11,4.0,10
+DCMSHRIRAM.NS,stockA,13,W,4,D1+ D2- D3-,"Rising, slowing",114,0.20994475138121546,19,7.0,12
+DCMSHRIRAM.NS,stockA,13,W,5,D1+ D2- D3+,"Rising, slowing",23,0.0423572744014733,13,2.0,3
+DCMSHRIRAM.NS,stockA,13,W,6,D1+ D2+ D3-,"Rising, speeding up",64,0.11786372007366483,18,3.0,8
+DCMSHRIRAM.NS,stockA,13,W,7,D1+ D2+ D3+,"Rising, speeding up",147,0.27071823204419887,22,6.0,19
+DCMSHRIRAM.NS,stockA,13,W1,0,D1- D2- D3-,"Falling, speeding up",16,0.12213740458015267,3,3.0,12
+DCMSHRIRAM.NS,stockA,13,W1,1,D1- D2- D3+,"Falling, speeding up",3,0.022900763358778626,1,3.0,3
+DCMSHRIRAM.NS,stockA,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+DCMSHRIRAM.NS,stockA,13,W1,3,D1- D2+ D3+,"Falling, slowing",8,0.061068702290076333,1,8.0,8
+DCMSHRIRAM.NS,stockA,13,W1,4,D1+ D2- D3-,"Rising, slowing",42,0.32061068702290074,5,10.0,12
+DCMSHRIRAM.NS,stockA,13,W1,5,D1+ D2- D3+,"Rising, slowing",5,0.03816793893129771,3,2.0,2
+DCMSHRIRAM.NS,stockA,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",20,0.15267175572519084,4,5.5,7
+DCMSHRIRAM.NS,stockA,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",37,0.2824427480916031,4,8.5,19
+DCMSHRIRAM.NS,stockA,13,W2,0,D1- D2- D3-,"Falling, speeding up",80,0.1941747572815534,14,6.0,11
+DCMSHRIRAM.NS,stockA,13,W2,1,D1- D2- D3+,"Falling, speeding up",49,0.11893203883495146,14,2.5,8
+DCMSHRIRAM.NS,stockA,13,W2,2,D1- D2+ D3-,"Falling, slowing",2,0.0048543689320388345,2,1.0,1
+DCMSHRIRAM.NS,stockA,13,W2,3,D1- D2+ D3+,"Falling, slowing",37,0.08980582524271845,10,3.5,10
+DCMSHRIRAM.NS,stockA,13,W2,4,D1+ D2- D3-,"Rising, slowing",72,0.17475728155339806,14,5.0,12
+DCMSHRIRAM.NS,stockA,13,W2,5,D1+ D2- D3+,"Rising, slowing",18,0.043689320388349516,10,1.5,3
+DCMSHRIRAM.NS,stockA,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",44,0.10679611650485436,14,2.5,8
+DCMSHRIRAM.NS,stockA,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",110,0.2669902912621359,18,6.0,15
+FIEMIND.NS,stockB,13,W,0,D1- D2- D3-,"Falling, speeding up",91,0.16758747697974216,15,6.0,12
+FIEMIND.NS,stockB,13,W,1,D1- D2- D3+,"Falling, speeding up",55,0.10128913443830571,15,4.0,8
+FIEMIND.NS,stockB,13,W,2,D1- D2+ D3-,"Falling, slowing",16,0.029465930018416207,3,4.0,11
+FIEMIND.NS,stockB,13,W,3,D1- D2+ D3+,"Falling, slowing",52,0.09576427255985268,12,3.0,14
+FIEMIND.NS,stockB,13,W,4,D1+ D2- D3-,"Rising, slowing",118,0.21731123388581952,17,7.0,14
+FIEMIND.NS,stockB,13,W,5,D1+ D2- D3+,"Rising, slowing",15,0.027624309392265192,8,1.0,4
+FIEMIND.NS,stockB,13,W,6,D1+ D2+ D3-,"Rising, speeding up",45,0.08287292817679558,16,2.5,8
+FIEMIND.NS,stockB,13,W,7,D1+ D2+ D3+,"Rising, speeding up",151,0.27808471454880296,20,7.5,15
+FIEMIND.NS,stockB,13,W1,0,D1- D2- D3-,"Falling, speeding up",33,0.25190839694656486,5,6.0,12
+FIEMIND.NS,stockB,13,W1,1,D1- D2- D3+,"Falling, speeding up",22,0.16793893129770993,7,3.0,6
+FIEMIND.NS,stockB,13,W1,2,D1- D2+ D3-,"Falling, slowing",5,0.03816793893129771,2,2.5,4
+FIEMIND.NS,stockB,13,W1,3,D1- D2+ D3+,"Falling, slowing",30,0.22900763358778625,6,4.0,14
+FIEMIND.NS,stockB,13,W1,4,D1+ D2- D3-,"Rising, slowing",14,0.10687022900763359,2,7.0,13
+FIEMIND.NS,stockB,13,W1,5,D1+ D2- D3+,"Rising, slowing",0,0.0,0,,0
+FIEMIND.NS,stockB,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",7,0.05343511450381679,4,1.5,3
+FIEMIND.NS,stockB,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",20,0.15267175572519084,4,5.5,8
+FIEMIND.NS,stockB,13,W2,0,D1- D2- D3-,"Falling, speeding up",58,0.1407766990291262,10,5.5,12
+FIEMIND.NS,stockB,13,W2,1,D1- D2- D3+,"Falling, speeding up",33,0.08009708737864078,8,4.0,8
+FIEMIND.NS,stockB,13,W2,2,D1- D2+ D3-,"Falling, slowing",11,0.02669902912621359,1,11.0,11
+FIEMIND.NS,stockB,13,W2,3,D1- D2+ D3+,"Falling, slowing",22,0.05339805825242718,6,2.5,9
+FIEMIND.NS,stockB,13,W2,4,D1+ D2- D3-,"Rising, slowing",104,0.2524271844660194,15,7.0,14
+FIEMIND.NS,stockB,13,W2,5,D1+ D2- D3+,"Rising, slowing",15,0.03640776699029126,8,1.0,4
+FIEMIND.NS,stockB,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",38,0.09223300970873786,12,3.0,8
+FIEMIND.NS,stockB,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",131,0.3179611650485437,16,8.5,15
+FINCABLES.NS,stockB,13,W,0,D1- D2- D3-,"Falling, speeding up",83,0.15285451197053407,12,5.5,19
+FINCABLES.NS,stockB,13,W,1,D1- D2- D3+,"Falling, speeding up",50,0.09208103130755065,11,4.0,10
+FINCABLES.NS,stockB,13,W,2,D1- D2+ D3-,"Falling, slowing",12,0.022099447513812154,3,2.0,9
+FINCABLES.NS,stockB,13,W,3,D1- D2+ D3+,"Falling, slowing",60,0.11049723756906077,9,5.0,16
+FINCABLES.NS,stockB,13,W,4,D1+ D2- D3-,"Rising, slowing",115,0.21178637200736647,15,6.0,16
+FINCABLES.NS,stockB,13,W,5,D1+ D2- D3+,"Rising, slowing",20,0.03683241252302026,9,2.0,5
+FINCABLES.NS,stockB,13,W,6,D1+ D2+ D3-,"Rising, speeding up",66,0.12154696132596685,18,3.0,10
+FINCABLES.NS,stockB,13,W,7,D1+ D2+ D3+,"Rising, speeding up",137,0.2523020257826888,21,7.0,19
+FINCABLES.NS,stockB,13,W1,0,D1- D2- D3-,"Falling, speeding up",10,0.07633587786259542,3,4.0,5
+FINCABLES.NS,stockB,13,W1,1,D1- D2- D3+,"Falling, speeding up",20,0.15267175572519084,3,9.0,10
+FINCABLES.NS,stockB,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+FINCABLES.NS,stockB,13,W1,3,D1- D2+ D3+,"Falling, slowing",0,0.0,0,,0
+FINCABLES.NS,stockB,13,W1,4,D1+ D2- D3-,"Rising, slowing",40,0.3053435114503817,4,11.5,16
+FINCABLES.NS,stockB,13,W1,5,D1+ D2- D3+,"Rising, slowing",12,0.0916030534351145,4,2.5,5
+FINCABLES.NS,stockB,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",16,0.12213740458015267,3,4.0,10
+FINCABLES.NS,stockB,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",33,0.25190839694656486,4,6.0,19
+FINCABLES.NS,stockB,13,W2,0,D1- D2- D3-,"Falling, speeding up",73,0.17718446601941748,9,8.0,19
+FINCABLES.NS,stockB,13,W2,1,D1- D2- D3+,"Falling, speeding up",30,0.07281553398058252,8,3.5,9
+FINCABLES.NS,stockB,13,W2,2,D1- D2+ D3-,"Falling, slowing",12,0.02912621359223301,3,2.0,9
+FINCABLES.NS,stockB,13,W2,3,D1- D2+ D3+,"Falling, slowing",60,0.14563106796116504,9,5.0,16
+FINCABLES.NS,stockB,13,W2,4,D1+ D2- D3-,"Rising, slowing",75,0.1820388349514563,11,6.0,13
+FINCABLES.NS,stockB,13,W2,5,D1+ D2- D3+,"Rising, slowing",8,0.019417475728155338,5,1.0,3
+FINCABLES.NS,stockB,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",50,0.12135922330097088,15,2.0,8
+FINCABLES.NS,stockB,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",104,0.2524271844660194,17,7.0,10
+GRAPHITE.NS,stockB,13,W,0,D1- D2- D3-,"Falling, speeding up",98,0.18047882136279927,15,6.0,13
+GRAPHITE.NS,stockB,13,W,1,D1- D2- D3+,"Falling, speeding up",28,0.05156537753222836,13,1.0,5
+GRAPHITE.NS,stockB,13,W,2,D1- D2+ D3-,"Falling, slowing",19,0.034990791896869246,8,2.5,4
+GRAPHITE.NS,stockB,13,W,3,D1- D2+ D3+,"Falling, slowing",95,0.17495395948434622,14,5.0,20
+GRAPHITE.NS,stockB,13,W,4,D1+ D2- D3-,"Rising, slowing",102,0.1878453038674033,16,5.5,20
+GRAPHITE.NS,stockB,13,W,5,D1+ D2- D3+,"Rising, slowing",19,0.034990791896869246,7,1.0,9
+GRAPHITE.NS,stockB,13,W,6,D1+ D2+ D3-,"Rising, speeding up",56,0.10313075506445672,17,1.0,11
+GRAPHITE.NS,stockB,13,W,7,D1+ D2+ D3+,"Rising, speeding up",126,0.23204419889502761,20,5.5,18
+GRAPHITE.NS,stockB,13,W1,0,D1- D2- D3-,"Falling, speeding up",15,0.11450381679389313,3,6.0,6
+GRAPHITE.NS,stockB,13,W1,1,D1- D2- D3+,"Falling, speeding up",0,0.0,0,,0
+GRAPHITE.NS,stockB,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+GRAPHITE.NS,stockB,13,W1,3,D1- D2+ D3+,"Falling, slowing",1,0.007633587786259542,1,1.0,1
+GRAPHITE.NS,stockB,13,W1,4,D1+ D2- D3-,"Rising, slowing",40,0.3053435114503817,6,4.5,20
+GRAPHITE.NS,stockB,13,W1,5,D1+ D2- D3+,"Rising, slowing",14,0.10687022900763359,3,4.0,9
+GRAPHITE.NS,stockB,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",18,0.13740458015267176,4,4.5,8
+GRAPHITE.NS,stockB,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",43,0.3282442748091603,5,8.0,18
+GRAPHITE.NS,stockB,13,W2,0,D1- D2- D3-,"Falling, speeding up",83,0.20145631067961164,13,5.0,11
+GRAPHITE.NS,stockB,13,W2,1,D1- D2- D3+,"Falling, speeding up",28,0.06796116504854369,13,1.0,5
+GRAPHITE.NS,stockB,13,W2,2,D1- D2+ D3-,"Falling, slowing",19,0.04611650485436893,8,2.5,4
+GRAPHITE.NS,stockB,13,W2,3,D1- D2+ D3+,"Falling, slowing",94,0.22815533980582525,13,5.0,20
+GRAPHITE.NS,stockB,13,W2,4,D1+ D2- D3-,"Rising, slowing",62,0.15048543689320387,10,5.5,17
+GRAPHITE.NS,stockB,13,W2,5,D1+ D2- D3+,"Rising, slowing",5,0.012135922330097087,4,1.0,2
+GRAPHITE.NS,stockB,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",38,0.09223300970873786,13,1.0,11
+GRAPHITE.NS,stockB,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",83,0.20145631067961164,15,5.0,10
+HEIDELBERG.NS,stockB,13,W,0,D1- D2- D3-,"Falling, speeding up",131,0.24125230202578268,21,6.0,14
+HEIDELBERG.NS,stockB,13,W,1,D1- D2- D3+,"Falling, speeding up",65,0.11970534069981584,18,3.0,9
+HEIDELBERG.NS,stockB,13,W,2,D1- D2+ D3-,"Falling, slowing",1,0.001841620626151013,1,1.0,1
+HEIDELBERG.NS,stockB,13,W,3,D1- D2+ D3+,"Falling, slowing",62,0.1141804788213628,12,3.0,19
+HEIDELBERG.NS,stockB,13,W,4,D1+ D2- D3-,"Rising, slowing",83,0.15285451197053407,15,4.0,14
+HEIDELBERG.NS,stockB,13,W,5,D1+ D2- D3+,"Rising, slowing",7,0.01289134438305709,4,1.5,3
+HEIDELBERG.NS,stockB,13,W,6,D1+ D2+ D3-,"Rising, speeding up",78,0.143646408839779,18,3.5,11
+HEIDELBERG.NS,stockB,13,W,7,D1+ D2+ D3+,"Rising, speeding up",116,0.2136279926335175,19,7.0,10
+HEIDELBERG.NS,stockB,13,W1,0,D1- D2- D3-,"Falling, speeding up",30,0.22900763358778625,6,5.5,8
+HEIDELBERG.NS,stockB,13,W1,1,D1- D2- D3+,"Falling, speeding up",16,0.12213740458015267,5,3.0,5
+HEIDELBERG.NS,stockB,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+HEIDELBERG.NS,stockB,13,W1,3,D1- D2+ D3+,"Falling, slowing",6,0.04580152671755725,4,1.5,2
+HEIDELBERG.NS,stockB,13,W1,4,D1+ D2- D3-,"Rising, slowing",26,0.1984732824427481,5,3.0,11
+HEIDELBERG.NS,stockB,13,W1,5,D1+ D2- D3+,"Rising, slowing",3,0.022900763358778626,1,3.0,3
+HEIDELBERG.NS,stockB,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",22,0.16793893129770993,5,3.0,11
+HEIDELBERG.NS,stockB,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",28,0.21374045801526717,4,8.0,9
+HEIDELBERG.NS,stockB,13,W2,0,D1- D2- D3-,"Falling, speeding up",101,0.24514563106796117,15,6.0,14
+HEIDELBERG.NS,stockB,13,W2,1,D1- D2- D3+,"Falling, speeding up",49,0.11893203883495146,13,3.0,9
+HEIDELBERG.NS,stockB,13,W2,2,D1- D2+ D3-,"Falling, slowing",1,0.0024271844660194173,1,1.0,1
+HEIDELBERG.NS,stockB,13,W2,3,D1- D2+ D3+,"Falling, slowing",56,0.13592233009708737,8,6.5,19
+HEIDELBERG.NS,stockB,13,W2,4,D1+ D2- D3-,"Rising, slowing",57,0.1383495145631068,10,4.5,14
+HEIDELBERG.NS,stockB,13,W2,5,D1+ D2- D3+,"Rising, slowing",4,0.009708737864077669,3,1.0,2
+HEIDELBERG.NS,stockB,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",56,0.13592233009708737,13,4.0,11
+HEIDELBERG.NS,stockB,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",88,0.21359223300970873,16,6.0,10
+KRBL.NS,stockB,13,W,0,D1- D2- D3-,"Falling, speeding up",128,0.23572744014732966,20,6.0,15
+KRBL.NS,stockB,13,W,1,D1- D2- D3+,"Falling, speeding up",50,0.09208103130755065,16,2.5,8
+KRBL.NS,stockB,13,W,2,D1- D2+ D3-,"Falling, slowing",11,0.020257826887661142,7,1.0,3
+KRBL.NS,stockB,13,W,3,D1- D2+ D3+,"Falling, slowing",73,0.13443830570902393,17,3.0,13
+KRBL.NS,stockB,13,W,4,D1+ D2- D3-,"Rising, slowing",85,0.15653775322283608,13,4.0,13
+KRBL.NS,stockB,13,W,5,D1+ D2- D3+,"Rising, slowing",12,0.022099447513812154,4,2.0,7
+KRBL.NS,stockB,13,W,6,D1+ D2+ D3-,"Rising, speeding up",57,0.10497237569060773,17,3.0,9
+KRBL.NS,stockB,13,W,7,D1+ D2+ D3+,"Rising, speeding up",127,0.23388581952117865,19,5.0,15
+KRBL.NS,stockB,13,W1,0,D1- D2- D3-,"Falling, speeding up",23,0.17557251908396945,4,6.0,7
+KRBL.NS,stockB,13,W1,1,D1- D2- D3+,"Falling, speeding up",10,0.07633587786259542,3,3.0,5
+KRBL.NS,stockB,13,W1,2,D1- D2+ D3-,"Falling, slowing",1,0.007633587786259542,1,1.0,1
+KRBL.NS,stockB,13,W1,3,D1- D2+ D3+,"Falling, slowing",17,0.1297709923664122,2,8.5,13
+KRBL.NS,stockB,13,W1,4,D1+ D2- D3-,"Rising, slowing",35,0.26717557251908397,3,12.0,12
+KRBL.NS,stockB,13,W1,5,D1+ D2- D3+,"Rising, slowing",3,0.022900763358778626,1,3.0,3
+KRBL.NS,stockB,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",12,0.0916030534351145,3,2.0,9
+KRBL.NS,stockB,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",30,0.22900763358778625,3,13.0,15
+KRBL.NS,stockB,13,W2,0,D1- D2- D3-,"Falling, speeding up",105,0.25485436893203883,17,6.0,15
+KRBL.NS,stockB,13,W2,1,D1- D2- D3+,"Falling, speeding up",40,0.0970873786407767,13,2.0,8
+KRBL.NS,stockB,13,W2,2,D1- D2+ D3-,"Falling, slowing",10,0.024271844660194174,6,1.5,3
+KRBL.NS,stockB,13,W2,3,D1- D2+ D3+,"Falling, slowing",56,0.13592233009708737,15,2.0,13
+KRBL.NS,stockB,13,W2,4,D1+ D2- D3-,"Rising, slowing",50,0.12135922330097088,10,3.5,13
+KRBL.NS,stockB,13,W2,5,D1+ D2- D3+,"Rising, slowing",9,0.021844660194174758,3,1.0,7
+KRBL.NS,stockB,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",45,0.10922330097087378,14,3.0,6
+KRBL.NS,stockB,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",97,0.2354368932038835,16,4.5,14
+MAHSEAMLES.NS,stockB,13,W,0,D1- D2- D3-,"Falling, speeding up",91,0.16758747697974216,14,5.0,18
+MAHSEAMLES.NS,stockB,13,W,1,D1- D2- D3+,"Falling, speeding up",47,0.0865561694290976,9,5.0,12
+MAHSEAMLES.NS,stockB,13,W,2,D1- D2+ D3-,"Falling, slowing",7,0.01289134438305709,2,3.5,6
+MAHSEAMLES.NS,stockB,13,W,3,D1- D2+ D3+,"Falling, slowing",54,0.09944751381215469,7,7.0,15
+MAHSEAMLES.NS,stockB,13,W,4,D1+ D2- D3-,"Rising, slowing",118,0.21731123388581952,22,3.5,17
+MAHSEAMLES.NS,stockB,13,W,5,D1+ D2- D3+,"Rising, slowing",32,0.058931860036832415,15,1.0,5
+MAHSEAMLES.NS,stockB,13,W,6,D1+ D2+ D3-,"Rising, speeding up",51,0.09392265193370165,21,2.0,7
+MAHSEAMLES.NS,stockB,13,W,7,D1+ D2+ D3+,"Rising, speeding up",143,0.26335174953959484,24,5.5,15
+MAHSEAMLES.NS,stockB,13,W1,0,D1- D2- D3-,"Falling, speeding up",10,0.07633587786259542,2,5.0,5
+MAHSEAMLES.NS,stockB,13,W1,1,D1- D2- D3+,"Falling, speeding up",12,0.0916030534351145,1,12.0,12
+MAHSEAMLES.NS,stockB,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+MAHSEAMLES.NS,stockB,13,W1,3,D1- D2+ D3+,"Falling, slowing",4,0.030534351145038167,1,4.0,4
+MAHSEAMLES.NS,stockB,13,W1,4,D1+ D2- D3-,"Rising, slowing",45,0.3435114503816794,9,4.0,13
+MAHSEAMLES.NS,stockB,13,W1,5,D1+ D2- D3+,"Rising, slowing",13,0.09923664122137404,10,1.0,3
+MAHSEAMLES.NS,stockB,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",7,0.05343511450381679,3,3.0,3
+MAHSEAMLES.NS,stockB,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",40,0.3053435114503817,8,4.0,13
+MAHSEAMLES.NS,stockB,13,W2,0,D1- D2- D3-,"Falling, speeding up",81,0.1966019417475728,12,6.0,18
+MAHSEAMLES.NS,stockB,13,W2,1,D1- D2- D3+,"Falling, speeding up",35,0.08495145631067962,8,4.5,8
+MAHSEAMLES.NS,stockB,13,W2,2,D1- D2+ D3-,"Falling, slowing",7,0.01699029126213592,2,3.5,6
+MAHSEAMLES.NS,stockB,13,W2,3,D1- D2+ D3+,"Falling, slowing",50,0.12135922330097088,6,8.0,15
+MAHSEAMLES.NS,stockB,13,W2,4,D1+ D2- D3-,"Rising, slowing",73,0.17718446601941748,13,3.0,17
+MAHSEAMLES.NS,stockB,13,W2,5,D1+ D2- D3+,"Rising, slowing",19,0.04611650485436893,5,5.0,5
+MAHSEAMLES.NS,stockB,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",44,0.10679611650485436,18,2.0,7
+MAHSEAMLES.NS,stockB,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",103,0.25,17,6.0,15
+MUTHOOTFIN.NS,stockB,13,W,0,D1- D2- D3-,"Falling, speeding up",74,0.13627992633517497,16,4.0,10
+MUTHOOTFIN.NS,stockB,13,W,1,D1- D2- D3+,"Falling, speeding up",46,0.0847145488029466,12,4.0,13
+MUTHOOTFIN.NS,stockB,13,W,2,D1- D2+ D3-,"Falling, slowing",3,0.0055248618784530384,2,1.5,2
+MUTHOOTFIN.NS,stockB,13,W,3,D1- D2+ D3+,"Falling, slowing",35,0.06445672191528545,6,3.5,18
+MUTHOOTFIN.NS,stockB,13,W,4,D1+ D2- D3-,"Rising, slowing",149,0.27440147329650094,20,6.5,21
+MUTHOOTFIN.NS,stockB,13,W,5,D1+ D2- D3+,"Rising, slowing",18,0.03314917127071823,11,1.0,4
+MUTHOOTFIN.NS,stockB,13,W,6,D1+ D2+ D3-,"Rising, speeding up",56,0.10313075506445672,21,2.0,6
+MUTHOOTFIN.NS,stockB,13,W,7,D1+ D2+ D3+,"Rising, speeding up",162,0.2983425414364641,24,5.0,17
+MUTHOOTFIN.NS,stockB,13,W1,0,D1- D2- D3-,"Falling, speeding up",25,0.19083969465648856,5,5.0,7
+MUTHOOTFIN.NS,stockB,13,W1,1,D1- D2- D3+,"Falling, speeding up",13,0.09923664122137404,4,4.0,4
+MUTHOOTFIN.NS,stockB,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+MUTHOOTFIN.NS,stockB,13,W1,3,D1- D2+ D3+,"Falling, slowing",11,0.08396946564885496,3,3.0,6
+MUTHOOTFIN.NS,stockB,13,W1,4,D1+ D2- D3-,"Rising, slowing",28,0.21374045801526717,3,10.0,17
+MUTHOOTFIN.NS,stockB,13,W1,5,D1+ D2- D3+,"Rising, slowing",0,0.0,0,,0
+MUTHOOTFIN.NS,stockB,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",15,0.11450381679389313,5,3.0,5
+MUTHOOTFIN.NS,stockB,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",39,0.29770992366412213,7,4.0,14
+MUTHOOTFIN.NS,stockB,13,W2,0,D1- D2- D3-,"Falling, speeding up",49,0.11893203883495146,11,4.0,10
+MUTHOOTFIN.NS,stockB,13,W2,1,D1- D2- D3+,"Falling, speeding up",33,0.08009708737864078,8,3.5,13
+MUTHOOTFIN.NS,stockB,13,W2,2,D1- D2+ D3-,"Falling, slowing",3,0.007281553398058253,2,1.5,2
+MUTHOOTFIN.NS,stockB,13,W2,3,D1- D2+ D3+,"Falling, slowing",24,0.05825242718446602,3,4.0,18
+MUTHOOTFIN.NS,stockB,13,W2,4,D1+ D2- D3-,"Rising, slowing",121,0.2936893203883495,17,6.0,21
+MUTHOOTFIN.NS,stockB,13,W2,5,D1+ D2- D3+,"Rising, slowing",18,0.043689320388349516,11,1.0,4
+MUTHOOTFIN.NS,stockB,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",41,0.09951456310679611,16,2.0,6
+MUTHOOTFIN.NS,stockB,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",123,0.29854368932038833,18,5.5,17
+SUTLEJTEX.NS,stockB,13,W,0,D1- D2- D3-,"Falling, speeding up",124,0.2283609576427256,20,6.0,13
+SUTLEJTEX.NS,stockB,13,W,1,D1- D2- D3+,"Falling, speeding up",53,0.09760589318600368,17,2.0,9
+SUTLEJTEX.NS,stockB,13,W,2,D1- D2+ D3-,"Falling, slowing",18,0.03314917127071823,8,1.5,5
+SUTLEJTEX.NS,stockB,13,W,3,D1- D2+ D3+,"Falling, slowing",88,0.16206261510128914,13,6.0,20
+SUTLEJTEX.NS,stockB,13,W,4,D1+ D2- D3-,"Rising, slowing",84,0.15469613259668508,15,3.0,19
+SUTLEJTEX.NS,stockB,13,W,5,D1+ D2- D3+,"Rising, slowing",19,0.034990791896869246,9,2.0,4
+SUTLEJTEX.NS,stockB,13,W,6,D1+ D2+ D3-,"Rising, speeding up",56,0.10313075506445672,17,3.0,9
+SUTLEJTEX.NS,stockB,13,W,7,D1+ D2+ D3+,"Rising, speeding up",101,0.1860036832412523,19,5.0,12
+SUTLEJTEX.NS,stockB,13,W1,0,D1- D2- D3-,"Falling, speeding up",17,0.1297709923664122,3,5.0,8
+SUTLEJTEX.NS,stockB,13,W1,1,D1- D2- D3+,"Falling, speeding up",16,0.12213740458015267,4,3.0,9
+SUTLEJTEX.NS,stockB,13,W1,2,D1- D2+ D3-,"Falling, slowing",0,0.0,0,,0
+SUTLEJTEX.NS,stockB,13,W1,3,D1- D2+ D3+,"Falling, slowing",20,0.15267175572519084,1,20.0,20
+SUTLEJTEX.NS,stockB,13,W1,4,D1+ D2- D3-,"Rising, slowing",36,0.2748091603053435,4,7.5,19
+SUTLEJTEX.NS,stockB,13,W1,5,D1+ D2- D3+,"Rising, slowing",9,0.06870229007633588,4,2.0,4
+SUTLEJTEX.NS,stockB,13,W1,6,D1+ D2+ D3-,"Rising, speeding up",10,0.07633587786259542,3,3.0,6
+SUTLEJTEX.NS,stockB,13,W1,7,D1+ D2+ D3+,"Rising, speeding up",23,0.17557251908396945,4,6.0,8
+SUTLEJTEX.NS,stockB,13,W2,0,D1- D2- D3-,"Falling, speeding up",107,0.25970873786407767,17,6.0,13
+SUTLEJTEX.NS,stockB,13,W2,1,D1- D2- D3+,"Falling, speeding up",37,0.08980582524271845,13,2.0,6
+SUTLEJTEX.NS,stockB,13,W2,2,D1- D2+ D3-,"Falling, slowing",18,0.043689320388349516,8,1.5,5
+SUTLEJTEX.NS,stockB,13,W2,3,D1- D2+ D3+,"Falling, slowing",68,0.1650485436893204,12,5.0,15
+SUTLEJTEX.NS,stockB,13,W2,4,D1+ D2- D3-,"Rising, slowing",48,0.11650485436893204,11,3.0,13
+SUTLEJTEX.NS,stockB,13,W2,5,D1+ D2- D3+,"Rising, slowing",10,0.024271844660194174,5,2.0,3
+SUTLEJTEX.NS,stockB,13,W2,6,D1+ D2+ D3-,"Rising, speeding up",46,0.11165048543689321,14,3.0,9
+SUTLEJTEX.NS,stockB,13,W2,7,D1+ D2+ D3+,"Rising, speeding up",78,0.18932038834951456,15,5.0,12

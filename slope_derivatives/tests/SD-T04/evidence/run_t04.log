@@ -1,0 +1,26 @@
+N100           w=13 done      2s
+N100           w= 6 done      5s
+N100           w=26 done      6s
+MC100          w=13 done      8s
+MC100          w= 6 done     11s
+MC100          w=26 done     12s
+SC100          w=13 done     14s
+SC100          w= 6 done     16s
+SC100          w=26 done     18s
+GHCL.NS        w=13 done     19s
+KPRMILL.NS     w=13 done     21s
+BEL.NS         w=13 done     22s
+UPL.NS         w=13 done     23s
+SIYSIL.NS      w=13 done     25s
+KNRCON.NS      w=13 done     26s
+JSWSTEEL.NS    w=13 done     28s
+DCMSHRIRAM.NS  w=13 done     29s
+FIEMIND.NS     w=13 done     30s
+FINCABLES.NS   w=13 done     32s
+GRAPHITE.NS    w=13 done     33s
+HEIDELBERG.NS  w=13 done     34s
+KRBL.NS        w=13 done     36s
+MAHSEAMLES.NS  w=13 done     37s
+MUTHOOTFIN.NS  w=13 done     39s
+SUTLEJTEX.NS   w=13 done     40s
+saved; rows 75

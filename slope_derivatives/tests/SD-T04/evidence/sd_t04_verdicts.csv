@@ -1,0 +1,4 @@
+rule,indices_pass,of,verdict
+A,0,3,FAIL
+B,0,3,FAIL
+C,0,3,FAIL

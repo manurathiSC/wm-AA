@@ -1,0 +1,13 @@
+group,H,h,stocks_pass,sign_ok_both,n,supported_on_stocks
+stockA,H1,8,0,2,8,False
+stockA,H1,13,0,3,8,False
+stockA,H2,8,0,1,8,False
+stockA,H2,13,0,0,8,False
+stockA,H3,8,0,0,8,False
+stockA,H3,13,0,0,8,False
+stockB,H1,8,0,2,8,False
+stockB,H1,13,0,2,8,False
+stockB,H2,8,0,1,8,False
+stockB,H2,13,0,2,8,False
+stockB,H3,8,0,3,8,False
+stockB,H3,13,0,2,8,False
