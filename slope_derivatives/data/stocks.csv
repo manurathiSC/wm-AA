@@ -1,0 +1,17 @@
+group,stock,name,baskets_held,mean_weight_all_baskets
+A_most_held,GHCL.NS,GHCL Ltd,13,0.023744780223076918
+A_most_held,KPRMILL.NS,K.P.R. Mill Limited,9,0.01378653846153846
+A_most_held,BEL.NS,Bharat Electronics Ltd,8,0.019146358130576926
+A_most_held,UPL.NS,UPL Limited,8,0.015480219782692308
+A_most_held,SIYSIL.NS,Siyaram Silk Mills Ltd,8,0.01431181318846154
+A_most_held,KNRCON.NS,KNR Constructions Ltd,7,0.023124358975000002
+A_most_held,JSWSTEEL.NS,JSW Steel Limited,7,0.017221420995769232
+A_most_held,DCMSHRIRAM.NS,DCM Shriram Ltd,7,0.01381367521346154
+B_random_control,FIEMIND.NS,Fiem Industries Ltd,2,0.0025647435898076922
+B_random_control,FINCABLES.NS,Finolex Cables Limited,6,0.0076961538461538465
+B_random_control,GRAPHITE.NS,Graphite India Ltd,1,0.001748076923076923
+B_random_control,HEIDELBERG.NS,Heidelbergcement India Ltd,1,0.0026602564096153847
+B_random_control,KRBL.NS,KRBL Ltd,3,0.0038480769230769232
+B_random_control,MAHSEAMLES.NS,Maharashtra Seamless Ltd,2,0.0030074550450000003
+B_random_control,MUTHOOTFIN.NS,Muthoot Finance Ltd,5,0.011887766813076923
+B_random_control,SUTLEJTEX.NS,Sutlej Textiles and Industries Ltd,1,0.0012826923076923076

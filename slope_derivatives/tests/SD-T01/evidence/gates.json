@@ -1,0 +1,114 @@
+{
+ "V1": {
+  "smoothed_step": {
+   "S": [
+    8.92886,
+    8.92886
+   ],
+   "D1": [
+    0.011224,
+    0.011224
+   ],
+   "D2": [
+    -0.001039,
+    -0.001039
+   ],
+   "D3": [
+    -0.00033,
+    -0.00033
+   ]
+  },
+  "smoothed_ok": true,
+  "raw_w1": {
+   "D1_pct": [
+    -1.4,
+    -1.4
+   ],
+   "D2_pp": [
+    -2.14,
+    -2.14
+   ],
+   "D3_pp": [
+    -3.43,
+    -3.43
+   ]
+  },
+  "raw_ok": true,
+  "pass": true
+ },
+ "V2": {
+  "checks": 4560,
+  "failures": 0,
+  "pass": true
+ },
+ "V3": {
+  "comparisons": 223068,
+  "mismatches": 0,
+  "burn_in_label_differences_not_scored": 10,
+  "burn_in_max_abs_D2_difference": 3.9898639947466563e-17,
+  "planted": 24,
+  "caught": 24,
+  "pass": true
+ },
+ "V4": {
+  "overlap_D25_D25d": {
+   "N100": {
+    "rows": 4,
+    "max_abs_close_diff": 0.0
+   },
+   "MC100": {
+    "rows": 4,
+    "max_abs_close_diff": 0.0
+   },
+   "SC100": {
+    "rows": 4,
+    "max_abs_close_diff": 0.0
+   }
+  },
+  "same_sessions_three_indices": true,
+  "index_sessions": {
+   "N100": 3738,
+   "MC100": 3738,
+   "SC100": 3738
+  },
+  "index_first_last": {
+   "N100": [
+    "2011-10-03",
+    "2026-11-20"
+   ],
+   "MC100": [
+    "2011-10-03",
+    "2026-11-20"
+   ],
+   "SC100": [
+    "2011-10-03",
+    "2026-11-20"
+   ]
+  },
+  "week_gaps": {
+   "N100": {
+    "weeks": 790,
+    "max_gap_days": 9,
+    "gaps_over_9_days": 0
+   },
+   "MC100": {
+    "weeks": 790,
+    "max_gap_days": 9,
+    "gaps_over_9_days": 0
+   },
+   "SC100": {
+    "weeks": 790,
+    "max_gap_days": 9,
+    "gaps_over_9_days": 0
+   }
+  },
+  "smallcap_first_row_ok": true,
+  "stock_weeks": {
+   "GHCL.NS": 647,
+   "KPRMILL.NS": 647,
+   "BEL.NS": 647
+  },
+  "pass": true
+ },
+ "all_pass": true
+}
