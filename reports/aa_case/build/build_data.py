@@ -180,14 +180,17 @@ print('spells:', len(spells), {r: sum(1 for s in spells if s['reg'] == r) for r 
 
 # ---- the key insight: what each asset earned while OUT ---------------------
 ep = rd(ROOT + '/analysis/evidence/regime_lag/out_episodes_by_book.csv')
+# Each column is a log return over the episode's sessions of that regime, so the sum over
+# episodes compounds them: exp(sum) - 1 is the book's total growth in those sessions.
+# "mean" is the simple average of the four books' compounded figures (what a hand check gives).
 insight = {}
-for b in BOOKS + ['mean']:
-    rows = ep if b == 'mean' else [x for x in ep if x['book'] == b]
-    n = 4 if b == 'mean' else 1
-    def tot(col):
-        return math.exp(sum(float(x[col]) for x in rows) / n) - 1
-    insight[b] = {reg: {'parent': tot(f'out_in_{reg}'), 'gold': tot(f'gold_in_{reg}'), 'cash': tot(f'cash_in_{reg}'),
-                        'rule1': tot(f'orig_in_{reg}'), 'rule2': tot(f'par_in_{reg}')} for reg in ('OUT-SELL', 'OUT-BUY')}
+COLS = {'parent': 'out_in', 'gold': 'gold_in', 'cash': 'cash_in', 'rule1': 'orig_in', 'rule2': 'par_in'}
+for b in BOOKS:
+    rows = [x for x in ep if x['book'] == b]
+    insight[b] = {reg: {k: math.exp(sum(float(x[f'{c}_{reg}']) for x in rows)) - 1 for k, c in COLS.items()}
+                  for reg in ('OUT-SELL', 'OUT-BUY')}
+insight['mean'] = {reg: {k: sum(insight[b][reg][k] for b in BOOKS) / len(BOOKS) for k in COLS}
+                   for reg in ('OUT-SELL', 'OUT-BUY')}
 insight['episodes'] = len(ep) // 4
 insight['first'] = min(x['exit'] for x in ep)
 insight['last'] = max(x['reentry'] for x in ep)

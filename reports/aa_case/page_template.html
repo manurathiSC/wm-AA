@@ -78,7 +78,9 @@ tbody tr:hover{background:var(--panel)}
 .arrow{color:var(--mute);font-size:14px;text-align:center}
 .rbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:10px 0;font-size:14px}
 .rbar .track{height:26px;position:relative}
-.rbar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.rbar .track::before{content:"";position:absolute;left:var(--z,0);top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.5}
+.rbar .fill{position:absolute;top:0;bottom:0}
+.rbar .pick{display:block;margin-left:0}
 .rbar .val{text-align:right;font-weight:600;white-space:nowrap}
 .pick{font-size:12px;font-weight:600;color:var(--r2);margin-left:6px;white-space:nowrap}
 .ladder h3{display:flex;gap:8px;align-items:center}
@@ -169,7 +171,7 @@ section{border-top:1px solid var(--rule)}
     <div class="panel"><h3><span class="tag t-OUT-SELL">OUT-SELL</span> weeks: signal OUT, gold falling</h3><div id="w-os"></div><p class="note" id="n-os"></p></div>
     <div class="panel"><h3><span class="tag t-OUT-BUY">OUT-BUY</span> weeks: signal OUT, gold rising</h3><div id="w-ob"></div><p class="note" id="n-ob"></p></div>
   </div>
-  <p class="note" style="margin-top:10px">Total growth over the weeks of each kind, summed across the OUT episodes (from the week the signal leaves IN to the week it returns). Parent = the smallcase's own basket; gold = GOLDBEES; cash = the LBES liquid-ETF level. Source: switch-lag analysis on T16 rev1 (AA/analysis/evidence/regime_lag).</p>
+  <p class="note" style="margin-top:10px">Compounded growth: for each smallcase, the daily returns of every OUT-SELL (or OUT-BUY) day across the 16 OUT episodes (from the week the signal leaves IN to the week it returns) are chained together, as if one book held only those days. "Average of four" is the simple average of the four smallcases' figures. Parent = the smallcase's own basket; gold = GOLDBEES; cash = the LBES liquid-ETF level. Source: switch-lag analysis on T16 rev1 (AA/analysis/evidence/regime_lag).</p>
 </div></section>
 
 <section class="band" id="results"><div class="wrap">
@@ -401,12 +403,16 @@ function log(){
 // ---- section 4: the insight ----
 function why(){
   const I=D.insight[book==='avg'?'mean':book];
-  const mx=Math.max(...['OUT-SELL','OUT-BUY'].flatMap(r=>['parent','gold','cash'].map(k=>I[r][k])));
-  const panel=(r,pick)=>[['parent','Parent','--par'],['gold','Gold','--OB'],['cash','Cash','--mute']].map(([k,l,c])=>{const v=I[r][k],on=k===pick;
-    return `<div class="rbar"><div>${l}${on?'<span class="pick">Rule 2 holds</span>':''}</div><div class="track"><div class="fill" style="width:${Math.max(0,v)/mx*100}%;background:var(${c});opacity:${on?1:.35}"></div></div><div class="val">${sp(v,0)}</div></div>`}).join('');
+  // one shared scale across both panels, with a zero line so negative returns draw to the left
+  const all=['OUT-SELL','OUT-BUY'].flatMap(r=>['parent','gold','cash'].map(k=>I[r][k]));
+  const hi=Math.max(0,...all),lo=Math.min(0,...all),rg=hi-lo,z=-lo/rg*100;
+  const fv=v=>sp(v,Math.abs(v)<.1?1:0);
+  const panel=(r,pick)=>[['parent','Parent','--par'],['gold','Gold','--OB'],['cash','Cash','--mute']].map(([k,l,c])=>{const v=I[r][k],on=k===pick,w=Math.abs(v)/rg*100;
+    const pos=v>=0?`left:${z}%;border-radius:0 4px 4px 0`:`left:${z-w}%;border-radius:4px 0 0 4px`;
+    return `<div class="rbar"><div>${l}${on?'<span class="pick">Rule 2 holds</span>':''}</div><div class="track" style="--z:${z}%"><div class="fill" style="${pos};width:${w}%;background:var(${c});opacity:${on?1:.35}"></div></div><div class="val">${fv(v)}</div></div>`}).join('');
   $('w-os').innerHTML=panel('OUT-SELL','parent');$('w-ob').innerHTML=panel('OUT-BUY','gold');
-  $('n-os').textContent=`What each rule earned in these weeks: Rule 2 ${sp(I['OUT-SELL'].rule2,0)}, Rule 1 ${sp(I['OUT-SELL'].rule1,0)} (mostly cash).`;
-  $('n-ob').textContent=`What each rule earned in these weeks: Rule 2 ${sp(I['OUT-BUY'].rule2,0)}, Rule 1 ${sp(I['OUT-BUY'].rule1,0)} (both hold the same 80/20 sleeve).`;
+  $('n-os').textContent=`What each rule earned in these weeks: Rule 2 ${fv(I['OUT-SELL'].rule2)}, Rule 1 ${fv(I['OUT-SELL'].rule1)} (mostly cash).`;
+  $('n-ob').textContent=`What each rule earned in these weeks: Rule 2 ${fv(I['OUT-BUY'].rule2)}, Rule 1 ${fv(I['OUT-BUY'].rule1)}. Both hold the same 80/20 sleeve; the small gap comes only from the 8 days the book switches from OUT-BUY to OUT-SELL. On those days Rule 2 buys the whole parent basket (a bigger trade, so more cost) and holds it for the rest of that session.`;
   $('sub-why').textContent=`${bookLabel(book)}, ${D.insight.episodes} OUT episodes from ${D.insight.first} to ${D.insight.last}. Rule 1 sits mostly in cash in OUT-SELL weeks, and that is where it gives the return away. Rule 2 keeps the parent there and only steps aside when gold is actually rising.`;
 }
 
