@@ -254,8 +254,14 @@ today = {'date': wk[-1], 'regime': last['regime'],
          'signals': {k: [last[k], since[k]] for k in ('sign_Nifty100', 'sign_MC100', 'sign_SC100', 'sign_MAUc1')},
          'regime_since': since['regime']}
 
+# ---- inside the OUT weeks: index splits, before / after the low, supertrend lag ----
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import inside_data
+inside = inside_data.compute(os.path.dirname(ROOT))
+
 data = {'books': BOOKS, 'aa': AA, 'end': dates[-1], 'start': dates[0], 'metrics': metrics, 'curves': curves,
-        'timeline': timeline, 'spells': spells, 'insight': insight, 'years': years, 'rob': rob, 'today': today}
+        'timeline': timeline, 'spells': spells, 'insight': insight, 'years': years, 'rob': rob, 'today': today,
+        'inside': inside}
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, 'w') as f:
     json.dump(data, f, separators=(',', ':'), default=lambda x: round(x, 6))

@@ -48,7 +48,9 @@ button.chip:focus-visible{outline:2px solid var(--r2);outline-offset:2px}
 .nav a:hover{color:var(--ink)}
 .fig{position:relative}
 .fig>svg{display:block;width:100%;height:100%}
-.g-main{height:380px}.g-dd{height:150px}.g-tl{height:260px}
+.g-main{height:380px}.g-dd{height:150px}.g-tl{height:260px}.g-st{height:280px}
+h4.ph{font:600 15px Inter,sans-serif;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.phk{font-size:13px;font-weight:600;margin:12px 0 -4px}
 svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 svg .lab{font-weight:600}
 .tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;z-index:3;min-width:180px}
@@ -109,7 +111,7 @@ section{border-top:1px solid var(--rule)}
 
 <div class="bar"><div class="wrap">
   <div class="chips" id="books" role="group" aria-label="Smallcase"></div>
-  <nav class="nav"><a href="#today-books">Today's books</a><a href="#rule">The rule and every decision</a><a href="#why">Why it works</a><a href="#results">Results</a><a href="#loses">Where it loses</a><a href="#sure">How sure</a><a href="#now">Right now</a><a href="#notes">Notes</a></nav>
+  <nav class="nav"><a href="#today-books">Today's books</a><a href="#rule">The rule and every decision</a><a href="#why">Why it works</a><a href="#inside">Inside the OUT weeks</a><a href="#results">Results</a><a href="#loses">Where it loses</a><a href="#sure">How sure</a><a href="#now">Right now</a><a href="#notes">Notes</a></nav>
 </div></div>
 
 <section class="band"><div class="wrap">
@@ -172,6 +174,31 @@ section{border-top:1px solid var(--rule)}
     <div class="panel"><h3><span class="tag t-OUT-BUY">OUT-BUY</span> weeks: signal OUT, gold rising</h3><div id="w-ob"></div><p class="note" id="n-ob"></p></div>
   </div>
   <p class="note" style="margin-top:10px">Compounded growth: for each smallcase, the daily returns of every OUT-SELL (or OUT-BUY) day across the 16 OUT episodes (from the week the signal leaves IN to the week it returns) are chained together, as if one book held only those days. "Average of four" is the simple average of the four smallcases' figures. Parent = the smallcase's own basket; gold = GOLDBEES; cash = the LBES liquid-ETF level. Source: switch-lag analysis on T16 rev1 (AA/analysis/evidence/regime_lag).</p>
+</div></section>
+
+<section class="band" id="inside"><div class="wrap">
+  <h2 id="ttl-in">Inside the OUT weeks: the parent's gain comes after the low, while the indices still say SELL</h2>
+  <p id="sub-in"></p>
+  <h3>OUT weeks by index agreement and gold</h3>
+  <div class="scroll"><table id="t-agree"></table></div>
+  <p class="note">Split = one or two of the three indices on BUY. Compounded over all weeks of each kind, 2014-09-01 to 2026-11-20, after each holding's own trading costs. Bold = what Rule 2 holds.</p>
+  <h3 style="margin-top:26px">When the indices disagree, how it ends is a coin toss</h3>
+  <div class="cols">
+    <div class="scroll"><table id="t-runs"></table></div>
+    <p id="p-runs"></p>
+  </div>
+  <h3 style="margin-top:26px">Parent return in OUT weeks, before and after the low of each OUT episode</h3>
+  <div class="cols">
+    <div class="panel"><h4 class="ph"><span class="tag t-OUT-SELL">OUT-SELL</span> gold falling</h4><div id="ph-os"></div></div>
+    <div class="panel"><h4 class="ph"><span class="tag t-OUT-BUY">OUT-BUY</span> gold rising</h4><div id="ph-ob"></div></div>
+  </div>
+  <p id="p-ph" style="margin-top:12px"></p>
+  <p class="note">The low is the parent's lowest close while OUT in each of the 16 OUT episodes, known only afterwards, so this split explains the gain; it is not a rule that could be traded. A week containing the low is split at it. Weeks outside the 16 episodes (window edges) are left out of the bars.</p>
+  <h3 style="margin-top:26px" id="ttl-st">The weekly supertrend turns BUY only after the index has already risen off its low</h3>
+  <p class="note">Each dot is one SELL spell that ended in BUY, 2014-09 to 2026-11: how far the index had risen from the spell's lowest weekly close by the week its signal turned BUY. Hover for dates.</p>
+  <div class="fig g-st" id="f-st"><svg></svg><div class="tip"></div></div>
+  <div class="scroll" style="margin-top:8px"><table id="t-st"></table></div>
+  <p class="note">Gap at the low = how far the supertrend line sat above the weekly close in the week of the low; the index has to close above that line to turn BUY. Share of the rally = the rise to the BUY week as a share of the whole rise from the low to the next peak. Medians. Source: approved weekly Master files (D03) to 2026-11-20; builder reports/aa_case/build/inside_data.py.</p>
 </div></section>
 
 <section class="band" id="results"><div class="wrap">
@@ -417,6 +444,65 @@ function why(){
 }
 
 // ---- section 5: results ----
+// ---- section 4b: inside the OUT weeks ----
+const fv=v=>v==null||isNaN(v)?'–':sp(v,Math.abs(v)<.1?1:0);
+function inside(){
+  const I=D.inside,pick=f=>book==='avg'?mean(B.map(f)):f(book),wb=book==='avg'?B[0]:book;
+  const C=['parent','gold','cash','rule1','rule2'];
+  const ag=k=>Object.fromEntries(C.map(c=>[c,pick(b=>I.agree[b][k][c])]));
+  const rows=[['split_sell','Split, gold falling','OUT-SELL','parent'],['all_sell','All 3 SELL, gold falling','OUT-SELL','parent'],['split_buy','Split, gold rising','OUT-BUY','gold'],['all_buy','All 3 SELL, gold rising','OUT-BUY','gold']];
+  const A={};rows.forEach(([k])=>A[k]=ag(k));
+  $('t-agree').innerHTML=`<thead><tr><th>Kind of week</th><th>Regime</th><th>Weeks</th><th>Parent</th><th>Gold</th><th>Cash</th><th>Rule 1</th><th>Rule 2</th></tr></thead><tbody>`+
+    rows.map(([k,l,r,h])=>`<tr><td>${l}</td><td><span class="tag t-${r}">${r}</span></td><td class="num">${I.agree[wb][k].weeks}</td>${C.map(c=>`<td class="num">${c===h||c==='rule2'?'<b>':''}${fv(A[k][c])}${c===h||c==='rule2'?'</b>':''}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  const R=lab=>({p:pick(b=>I.runs[b][lab].parent),g:pick(b=>I.runs[b][lab].gold),n:I.runs[wb][lab].runs,w:I.runs[wb][lab].weeks});
+  const up=R('up'),dn=R('down');
+  $('t-runs').innerHTML=`<thead><tr><th>The split ended in</th><th>Splits</th><th>Weeks</th><th>Parent during</th><th>Gold during</th></tr></thead><tbody>`+
+    [['All 3 BUY (switch goes IN)',up],['All 3 SELL',dn]].map(([l,x])=>`<tr><td>${l}</td><td class="num">${x.n}</td><td class="num">${x.w}</td><td class="num">${fv(x.p)}</td><td class="num">${fv(x.g)}</td></tr>`).join('')+'</tbody>';
+  $('p-runs').innerHTML=`Since 2014 the indices split ${up.n+dn.n} times: ${up.n} ended with all three on BUY and ${dn.n} with all three on SELL. Rule 2 doesn't bet on which. <b>If gold is falling it stays in the parent</b>, which ${A.split_sell.parent>=A.split_sell.gold?'edged':'trailed'} gold in those weeks (${fv(A.split_sell.parent)} against ${fv(A.split_sell.gold)}). <b>If gold is rising it holds gold</b>, which made ${fv(A.split_buy.gold)} while the parent made ${fv(A.split_buy.parent)}.`;
+  $('sub-in').textContent=`${bookLabel(book)}. Almost all of OUT-SELL's gain came in weeks when all three indices were on SELL: the parent made ${fv(A.all_sell.parent)} there against ${fv(A.all_sell.gold)} for gold. When the indices were split and gold was falling, the parent made ${fv(A.split_sell.parent)}, about the same as gold (${fv(A.split_sell.gold)}) and cash (${fv(A.split_sell.cash)}).`;
+  // before / after the low
+  const P=k=>({b:pick(b=>I.phase[b][k].before),a:pick(b=>I.phase[b][k].after),wb:I.phase[wb][k].wk_before,wa:I.phase[wb][k].wk_after,ws:I.phase[wb][k].wk_straddle});
+  const ph={os_all:P('os_all'),os_split:P('os_split'),ob_all:P('ob_all'),ob_split:P('ob_split')};
+  const vals=Object.values(ph).flatMap(x=>[x.b,x.a]),hi=Math.max(0,...vals),lo=Math.min(0,...vals),rg=hi-lo,z=-lo/rg*100;
+  const bar=(lab,v,n,op)=>{const w=Math.abs(v)/rg*100,pos=v>=0?`left:${z}%;border-radius:0 4px 4px 0`:`left:${z-w}%;border-radius:4px 0 0 4px`;
+    return `<div class="rbar"><div>${lab}<span class="note" style="display:block">${n} weeks</span></div><div class="track" style="--z:${z}%"><div class="fill" style="${pos};width:${w}%;background:var(--par);opacity:${op}"></div></div><div class="val">${fv(v)}</div></div>`};
+  const grp=(k,l)=>`<div class="phk">${l}</div>`+bar('Before the low',ph[k].b,ph[k].wb,.45)+bar('After the low',ph[k].a,ph[k].wa,1);
+  $('ph-os').innerHTML=grp('os_all','All 3 indices SELL')+grp('os_split','Split');
+  $('ph-ob').innerHTML=grp('ob_all','All 3 indices SELL')+grp('ob_split','Split');
+  $('p-ph').innerHTML=`In OUT-SELL weeks with all three indices on SELL, the parent made ${fv(ph.os_all.a)} <b>after</b> the low and ${fv(ph.os_all.b)} before it. The rebound after the low happens in OUT-BUY weeks too (${fv(ph.ob_all.a)}), so the supertrend lag explains why the parent earns while OUT; what separates the regimes is the fall before the low. <b>Gold-rising weeks held most of the fall</b> (parent ${fv(ph.ob_all.b)} in ${ph.ob_all.wb} weeks with all three on SELL), and Rule 2 holds gold then. In the matching gold-falling weeks the parent made ${fv(ph.os_all.b)} before the low.`;
+  stTable();
+}
+const STN={Nifty100:'Nifty 100',MC100:'Midcap 100',SC100:'Smallcap 100'};
+const med=a=>{const s=a.filter(x=>x!=null).sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null};
+function stTable(){
+  const S=D.inside.st;
+  $('t-st').innerHTML=`<thead><tr><th>Index</th><th>SELL spells ending in BUY</th><th>Weeks from low to BUY</th><th>Rise off the low before BUY</th><th>Gap to the line at the low</th><th>Share of the rally before BUY</th></tr></thead><tbody>`+
+    Object.entries(S).map(([k,r])=>`<tr><td>${STN[k]}</td><td class="num">${r.length}</td><td class="num">${med(r.map(x=>x.wk))}</td><td class="num"><b>${sp(med(r.map(x=>x.rise)))}</b></td><td class="num">${sp(med(r.map(x=>x.gap)))}</td><td class="num">${pct(med(r.map(x=>x.share)),0)}</td></tr>`).join('')+'</tbody>';
+}
+function drawST(){
+  const S=D.inside.st,f=$('f-st'),svg=f.querySelector('svg'),tip=f.querySelector('.tip');
+  const Wd=f.clientWidth,H=f.clientHeight,ml=Wd<520?92:120,mr=16,mt=10,mb=30,keys=Object.keys(S),rh=(H-mt-mb)/keys.length;
+  const xmax=Math.max(.3,...keys.flatMap(k=>S[k].map(x=>x.rise)));
+  const X=v=>ml+v/xmax*(Wd-ml-mr);
+  let h='';
+  for(let t=0;t<=xmax+1e-9;t+=.05){const x=X(t);h+=`<line x1="${x}" x2="${x}" y1="${mt}" y2="${H-mb}" stroke="var(--rule)"/><text x="${x}" y="${H-mb+18}" text-anchor="middle">${Math.round(t*100)}%</text>`}
+  const pts=[];
+  keys.forEach((k,i)=>{const cy=mt+rh*(i+.5);h+=`<text x="0" y="${cy+4}" class="lab" style="fill:var(--ink)">${STN[k]}</text>`;
+    const placed=[];[...S[k]].sort((a,b)=>a.rise-b.rise).forEach(d=>{const x=X(d.rise);let off=0,step=0;
+      while(placed.some(p=>Math.abs(p.x-x)<11&&Math.abs(p.o-off)<11)){step++;off=(step%2?-1:1)*Math.ceil(step/2)*10}
+      placed.push({x,o:off});pts.push({x,y:cy+off,d,k})});
+  });
+  h+=pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--r2)" stroke="var(--bg)" stroke-width="2"/>`).join('');
+  keys.forEach((k,i)=>{const cy=mt+rh*(i+.5),m=med(S[k].map(x=>x.rise)),mx=X(m);
+    h+=`<line x1="${mx}" x2="${mx}" y1="${cy-rh*.36}" y2="${cy+rh*.36}" stroke="var(--ink)" stroke-width="2"/><text x="${mx}" y="${cy-rh*.36-4}" text-anchor="middle" style="fill:var(--ink)">median ${sp(m)}</text>`});
+  h+=pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="10" fill="transparent" data-i="${i}"/>`).join('');
+  svg.innerHTML=h;
+  svg.onmousemove=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null){tip.style.display='none';return}const p=pts[+i],d=p.d;
+    tip.innerHTML=`<b>${STN[p.k]}</b><br>Low: week of ${d.low}<br>Turned BUY: week of ${d.flip} (${d.wk} weeks later)<br>Rise off the low: <b>${sp(d.rise)}</b><br>Gap to the line at the low: ${sp(d.gap)}<br>Share of the rally before BUY: ${pct(d.share,0)}`;
+    tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,p.x-tw/2),Wd-tw)+'px';tip.style.top=(p.y+14)+'px'};
+  svg.onmouseleave=()=>tip.style.display='none';
+}
+
 function results(){
   const cols=['full','w1','w2','live'];
   const row=(lab,run,c)=>`<tr><td><span class="sw" style="background:var(${c})"></span>${lab}</td>`+cols.map(p=>{const m=run==='live_aa'||run==='parent_pub'?(p==='live'?1:0):1;return m?`<td class="num">${run===('80-par')?'<b>':''}${pct(M(p,run))}${run==='80-par'?'</b>':''}</td><td class="num">${pct(M(p,run,'dd'))}</td>`:'<td>–</td><td>–</td>'}).join('')+'</tr>';
@@ -471,10 +557,10 @@ function now(){
 function render(){
   document.querySelectorAll('#books button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===book));
   document.querySelectorAll('#periods button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===per));
-  kpis();drawMain();dumb();holdTable();timeline();log();why();results();loses();rob();now();
+  kpis();drawMain();dumb();holdTable();timeline();log();why();inside();results();loses();rob();now();
 }
-render();
-const ro=new ResizeObserver(()=>{drawMain();timeline()});ro.observe($('f-main'));ro.observe($('f-tl'));
+render();drawST();
+const ro=new ResizeObserver(()=>{drawMain();timeline();drawST()});ro.observe($('f-main'));ro.observe($('f-tl'));ro.observe($('f-st'));
 }
 </script>
 </body>
