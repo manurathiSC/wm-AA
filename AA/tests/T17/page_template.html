@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T17: Rule 2 against random timing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Colour: one sequential blue ramp for the random draws (5-95 / 25-75 / median), text ink for Rule 2,
+   secondary ink dashed for hold-the-parent (same as tests/T17/charts.py). Week strips: teal = switch IN,
+   amber = gold BUY / Rule 2 stepping aside into gold, grey = parent held. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111513);--ink:light-dark(#141a17,#e9eeeb);--mute:light-dark(#5b6560,#a3ada8);
+--rule:light-dark(#dfe5e2,#2c3430);--panel:light-dark(#f4f7f5,#181e1b);--hero:#00463c;--lime:#e6f5c8;
+--b150:light-dark(#b6d5f8,#1d3a5e);--b250:light-dark(#84b9f3,#2f6099);--b600:light-dark(#1757ac,#7db4f2);
+--in:light-dark(#00a383,#00a888);--off:light-dark(#e9eeeb,#252c29);--gold:light-dark(#e09a00,#d28e05);
+--hold:light-dark(#bcc7c2,#4d5853);--hi:light-dark(#dcebfc,#1b3450)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:10px}h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px);border-bottom:1px solid var(--rule)}
+.wrap{max-width:1200px;margin:0 auto}
+.hero{background:var(--hero);color:#fff;border:0}.hero p{color:#d6e7e1}
+.hero .lead{font-size:18px;color:#fff;max-width:84ch}.hero b{color:var(--lime)}
+.mx{border-collapse:collapse;margin-top:20px;font-variant-numeric:tabular-nums}
+.mx th,.mx td{border:1px solid rgba(255,255,255,.22);padding:8px 14px;text-align:left}
+.mx th{font-weight:500;color:#b9d3ca;font-size:14px}.mx td.v{font:700 22px "Inter Tight",Inter;color:#fff}
+.mx td.v small{font:400 13px Inter;color:#b9d3ca;display:block}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.hero .eyebrow{color:#b9d3ca}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums;margin:8px 0 14px}
+table.t th,table.t td{border-bottom:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+table.t th{font-weight:600;color:var(--mute);font-size:13px}
+table.t td.n,table.t th.n{text-align:right}
+.scroll{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:18px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{margin:6px 0 10px;padding-left:20px}.card li{margin:3px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--hi);color:var(--ink);margin-right:6px}
+.toy{display:grid;grid-template-columns:11em repeat(20,minmax(0,1fr)) 9em;gap:2px;align-items:center;font-size:13px;margin:6px 0}
+.toy .lab{font-weight:500;padding-right:8px}.toy .cnt{color:var(--mute);padding-left:8px;font-size:12.5px}
+.toy .c{height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px}
+.toy .wk{color:var(--mute);font-size:11px;text-align:center}
+.toy .gap{grid-column:1/-1;height:8px}
+.c.I{background:var(--in);color:#fff}.c.O{background:var(--off);color:var(--mute)}
+.c.B{background:var(--gold);color:#fff}.c.S{background:var(--off);color:var(--mute)}
+.c.P{background:var(--hold);color:var(--ink)}.c.G{background:var(--gold);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:8px 0}
+.legend i{display:inline-block;width:14px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.legend i.ln{height:0;border-top:2.5px solid var(--ink);border-radius:0;vertical-align:4px;width:18px}
+.legend i.dash{height:0;border-top:2px dashed var(--mute);border-radius:0;vertical-align:4px;width:18px}
+.legend i.med{height:0;border-top:2px solid var(--b600);border-radius:0;vertical-align:4px;width:18px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0 14px;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--b600)}
+.btn{all:unset;cursor:pointer;border:1px solid var(--rule);border-radius:8px;padding:5px 11px;font-size:14px}
+.btn:hover{background:var(--panel)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,34em),1fr));gap:22px}
+.chart{position:relative}.chart svg{display:block;width:100%;overflow:visible}
+.chart h3{margin:4px 0 4px;font-size:16px}.chart .sub{font-size:13px;color:var(--mute);margin-bottom:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;z-index:5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ax text{fill:var(--mute);font-size:11px}.ax line,.ax path{stroke:var(--rule)}
+.pc{font-weight:700}.pc.hi{background:var(--hi)}
+.note{font-size:14px;color:var(--mute)}
+.formula{font:500 15px ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto}
+.ok{color:var(--in);font-weight:700}
+code{font-size:13.5px;background:var(--panel);padding:1px 5px;border-radius:4px}
+@media (max-width:760px){.toy{grid-template-columns:7em repeat(20,minmax(0,1fr));font-size:11px}.toy .cnt{display:none}}
+</style>
+</head>
+<body>
+<script>const D = /*DATA*/null;</script>
+
+<section class="band hero"><div class="wrap">
+  <div class="eyebrow">AA books · T17 · run v2 · 2,000 random draws per null, window and book · after 20.8 bps a round trip</div>
+  <h1>Is Rule 2 better than random timing?</h1>
+  <p class="lead" id="lead"></p>
+  <div class="scroll"><table class="mx" id="heroMx"></table></div>
+  <p style="margin-top:14px;font-size:14px">Percentile = the share of random draws that Rule 2 beats (ties count half). 50 means average luck; 90 means better than 9 in 10 draws. On worst fall a <i>shallower</i> fall counts as better. Each cell gives the range across the four parent books.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>1. Rule 2 in words</h2>
+  <p>Every Friday each book reads two signals. The <b>three-index switch</b> is IN when the weekly supertrend SIGN of Nifty 100, Midcap 100 and Smallcap 100 are all BUY, and OUT otherwise. The <b>gold signal</b> is the weekly supertrend SIGN of MAUc1 (MCX gold), BUY or SELL. Together they put the week in one of three states:</p>
+  <div class="scroll"><table class="t">
+    <tr><th>State</th><th>When</th><th>Rule 2 (<code>80-par</code>, T16 revision 1) holds</th><th>As one number</th></tr>
+    <tr><td><b>IN</b></td><td>all three indices BUY</td><td>the parent's basket</td><td>1 = hold the parent</td></tr>
+    <tr><td><b>OUT-SELL</b></td><td>switch OUT, gold SELL</td><td>the parent's basket, left as it is (no trade between IN and OUT-SELL)</td><td>1 = hold the parent</td></tr>
+    <tr><td><b>OUT-BUY</b></td><td>switch OUT, gold BUY</td><td>80% GOLDBEES + 20% liquid ETF (LBES)</td><td>0 = step aside</td></tr>
+  </table></div>
+  <p>So Rule 2 is one yes/no a week: <b>hold the parent (1)</b> or <b>step aside into gold (0)</b>. It steps aside only when the market switch is OUT <i>and</i> gold is rising.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Books</td><td>The four parents SCMO_0003, SCMO_0007, SCMO_0010, SCMO_0029 (the AA books SCMO_0042-0045 sit on them).</td></tr>
+    <tr><td>W1</td><td id="defW1"></td></tr>
+    <tr><td>W2</td><td id="defW2"></td></tr>
+    <tr><td>Hold the parent</td><td>The parent's basket every week, never stepping aside. Shown as a dashed line for reference.</td></tr>
+    <tr><td>CAGR, worst fall</td><td>Compound annual growth (252 sessions a year) and the deepest fall from a previous high, on daily values, price return, after 20.8 bps a round trip.</td></tr>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>2. The two nulls</h2>
+  <p>A null is a stand-in for <b>luck</b>. Each draw is a timing rule that never looks at the market: it keeps Rule 2's bookkeeping (how many weeks, how many spells) but puts the spells in random places. Every draw is then run through the same engine as Rule 2, on the same prices, with the same costs. If Rule 2's timing were no better than luck, its result would land somewhere in the middle of the 2,000 draws.</p>
+  <div class="cards">
+    <div class="card">
+      <h3><span class="tag">Null A</span>Random step-aside timing</h3>
+      <p><b>Question:</b> is Rule 2's choice of <i>when</i> to step aside better than stepping aside just as often, at random times?</p>
+      <b>Kept exactly as Rule 2's</b>
+      <ul>
+        <li>the number of weeks, and the state of the first week;</li>
+        <li>the number of step-aside spells and of hold spells;</li>
+        <li>the total step-aside weeks and the total hold weeks;</li>
+        <li>each spell between 2 weeks (or Rule 2's shortest spell of that kind, if shorter) and Rule 2's longest spell of that kind.</li>
+      </ul>
+      <b>Random:</b> where each spell starts and how long it is. Every arrangement that meets the rules above is equally likely (AGENT.md N4.10, exact sampler).<br>
+      <b>Note:</b> the draws ignore both signals, so this tests the switch and the gold signal <i>together</i>.
+    </div>
+    <div class="card">
+      <h3><span class="tag">Null B</span>Random gold timing, real switch</h3>
+      <p><b>Question:</b> given the real market switch, does the MAUc1 gold signal pick the right OUT weeks to step aside in?</p>
+      <b>Kept exactly as the real gold signal's</b>
+      <ul>
+        <li>the number of weeks, and the gold state of the first week;</li>
+        <li>the number of gold BUY spells and SELL spells;</li>
+        <li>the total gold BUY weeks and the total SELL weeks;</li>
+        <li>each spell between 2 weeks (or the shortest real spell of that kind) and the longest real spell of that kind.</li>
+      </ul>
+      <b>Random:</b> the gold BUY/SELL spells (AGENT.md N4.10-g). The <b>real switch</b> is kept, and Rule 2 is applied to the drawn gold: step aside when the switch is OUT and the drawn gold is BUY.<br>
+      <b>Not kept:</b> the step-aside weeks. A drawn gold BUY week that falls in an IN week does nothing, so each draw steps aside a different number of weeks (§6).
+    </div>
+  </div>
+
+  <h3>A 20-week example (made up, to show the mechanics)</h3>
+  <p class="note">I = switch IN, O = switch OUT · B = gold BUY, S = gold SELL · P = Rule 2 holds the parent, G = Rule 2 steps aside into 80% gold / 20% cash.</p>
+  <div id="toy"></div>
+  <p><b>Null A</b> keeps Rule 2's row as a set of spells (hold spells of 5, 7 and 4 weeks; step-aside spells of 2 and 2) and lays out a new arrangement: hold 7, step aside 2, hold 4, step aside 2, hold 5. The allowed spell lengths come from the real row (hold 2-7 weeks, step aside exactly 2), the totals stay 16 and 4, and the first week is still P. Its step-aside weeks (8-9, 14-15) fall in weeks when the real switch was IN. Null A is free to do that because it ignores both signals.</p>
+  <p><b>Null B</b> leaves the switch alone and reshuffles only the gold row. The real gold row is SELL 3, BUY 4, SELL 4, BUY 5, SELL 4. The draw is SELL 4, BUY 5, SELL 3, BUY 4, SELL 4: still 3 SELL spells totalling 11 weeks, 2 BUY spells totalling 9, every spell within the real bounds (SELL 2-4, BUY 2-5), first week SELL. Rule 2 is then applied week by week. It steps aside in the OUT weeks where the drawn gold is BUY (6-9 and 15-16), <b>6 weeks against the real 4</b>. Drawn BUY weeks 5, 13 and 14 fall in IN weeks and do nothing.</p>
+
+  <h3>The real thing: one book, one window, one draw at a time</h3>
+  <div class="ctrl">
+    <span>Window <span class="seg" id="exW"></span></span>
+    <span>Book <span class="seg" id="exB"></span></span>
+    <span>Draw <button class="btn" id="exPrev" aria-label="previous draw">◀</button> <b id="exK"></b> <button class="btn" id="exNext" aria-label="next draw">▶</button> <span class="note">(the first 12 of 2,000)</span></span>
+  </div>
+  <div class="legend"><span><i style="background:var(--in)"></i>switch IN</span><span><i style="background:var(--gold)"></i>gold BUY / Rule 2 steps aside into gold</span><span><i style="background:var(--hold)"></i>Rule 2 holds the parent</span><span><i style="background:var(--off);border:1px solid var(--rule)"></i>switch OUT / gold SELL</span></div>
+  <div class="chart" id="strips"></div>
+  <div class="grid2" style="margin-top:10px">
+    <div><h3>What Null A keeps (Rule 2's row)</h3><div class="scroll"><table class="t" id="cntA"></table></div></div>
+    <div><h3>What Null B keeps (the gold row) and what it does not</h3><div class="scroll"><table class="t" id="cntB"></table></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>3. How a percentile is read</h2>
+  <div class="formula">percentile = 100 × ( draws worse than Rule 2  +  ½ × draws tied with Rule 2 ) ÷ number of draws</div>
+  <p>"Worse" means a lower CAGR, or a <i>deeper</i> worst fall. Values within 10<sup>-12</sup> count as ties (AGENT.md N6.1).</p>
+  <p id="pctEx"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>4. All percentiles</h2>
+  <p>Rule 2's value, the middle of the 2,000 draws (median, with the 5th to 95th percentile range in brackets), and Rule 2's percentile. Shaded cells are 90 or above. Hold-the-parent is shown for scale; it is not part of either null.</p>
+  <div id="tables"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>5. Curves</h2>
+  <p>The blue fan shows where the random draws were on each day: the light band holds the middle 90% of draws, the darker band the middle 50%, and the blue line is the median. The fan is built day by day, so it is <b>not the path of any one draw</b>. Tick "single draws" to see five of them. The black line is Rule 2, the dashed line holds the parent. Hover over a chart to read the values.</p>
+  <div class="ctrl">
+    <span>Window <span class="seg" id="cW"></span></span>
+    <span>Null <span class="seg" id="cN"></span></span>
+    <span>Book <span class="seg" id="cB"></span></span>
+    <label><input type="checkbox" id="cS"> single draws</label>
+  </div>
+  <div class="legend"><span><i class="ln"></i>Rule 2</span><span><i class="dash"></i>hold the parent</span><span><i class="med"></i>median of the draws</span><span><i style="background:var(--b250)"></i>middle 50% of draws</span><span><i style="background:var(--b150)"></i>middle 90% of draws</span></div>
+  <div class="grid2">
+    <div class="chart" id="fG"></div>
+    <div class="chart" id="fD"></div>
+    <div class="chart" id="hC"></div>
+    <div class="chart" id="hD"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>6. Null B: how many weeks the draws step aside</h2>
+  <p>Null B holds the gold signal's BUY and SELL weeks fixed, but not the weeks Rule 2 ends up stepping aside, because that depends on where the drawn gold BUY spells meet the real OUT weeks. On W2 the draws step aside about 28 weeks fewer than Rule 2 at the median, so part of the W2 gap is "less parent" against "more parent", not only good against bad gold timing. That matters most for worst fall.</p>
+  <div class="scroll"><table class="t" id="stepT"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>7. Caveats, checks and sources</h2>
+  <h3>Caveats (verbatim from the plan)</h3>
+  <ul>
+    <li>Both windows were seen before Rule 2 was chosen (T16 rev1 was designed after T16's ledger). A high percentile here does not establish Rule 2; a low one shows it is not special.</li>
+    <li>Null A randomises the three-index switch and the gold signal together; Null B randomises the gold signal only, with the real switch.</li>
+    <li>9 (W1) and 11 (W2) step-aside spells: few events, so percentiles move a lot with one spell; the worst-fall percentile turns mostly on 2018 and March 2020.</li>
+    <li>Price return, no dividends; 20.8 bps a round trip; W1 parents are rebuilds with no published series to check them against.</li>
+  </ul>
+  <p>This is a reduced test (plan <code>tests/T17/PLAN_v2.md</code>): curves and percentiles only, with no pass marks, no pre-registration and no finding ID.</p>
+  <h3>Checks run with the results</h3>
+  <div class="scroll"><table class="t" id="chkT"></table></div>
+  <p class="note" id="gatesNote"></p>
+  <h3>Sources</h3>
+  <p class="note">Engine <code>AA/analysis/t17_null.py</code> (imports the T16 rev1 engine and T14's samplers unchanged). Evidence <code>AA/tests/T17/evidence/v2/{w1,w2}/</code>: percentiles.csv, draws.csv, curve_bands.csv, sample_curves.csv, draw_states.npz, checks.json. The real switch, gold and Rule 2 rows come from <code>AA/tests/T16/evidence/rev1/{w1,w2}/decisions.csv</code>. Seeds: Null A (18, 6); Null B W1 (14, 11, 6), which is T14's, and W2 (18, 11, 6). Page built by <code>AA/tests/T17/build_page.py</code>. Curves keep every third session plus each line's lowest point.</p>
+</div></section>
+
+<script>
+const BOOKS = ["SCMO_0003","SCMO_0007","SCMO_0010","SCMO_0029"];
+const WL = w => w === "w1" ? "W1" : "W2";
+const WR = w => `${D.win[w].start} → ${D.win[w].end}`;
+const f2 = x => (100 * x).toFixed(2) + "%";
+const f1 = x => (100 * x).toFixed(1) + "%";
+const P = (w, b, n, s) => D.pct.find(o => o.w === w && o.b === b && o.n === n && o.s === s);
+const SN = {cagr: "CAGR", max_dd: "worst fall"};
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function runs(s) { const out = []; let c = s[0], n = 0; for (const ch of s) { if (ch === c) n++; else { out.push([c, n]); c = ch; n = 1; } } out.push([c, n]); return out; }
+function cnt(s, ch) { const r = runs(s).filter(x => x[0] === ch).map(x => x[1]); return {spells: r.length, weeks: r.reduce((a, b) => a + b, 0), min: Math.min(...r), max: Math.max(...r)}; }
+function seg(id, opts, get, set) {
+  const box = document.getElementById(id); box.innerHTML = "";
+  opts.forEach(([v, lab]) => { const b = document.createElement("button"); b.textContent = lab; b.setAttribute("aria-pressed", get() === v); b.onclick = () => { set(v); [...box.children].forEach((c, i) => c.setAttribute("aria-pressed", opts[i][0] === v)); }; box.appendChild(b); });
+}
+
+/* ---------- hero ---------- */
+(function () {
+  const rng = (w, n, s) => { const v = BOOKS.map(b => P(w, b, n, s).pct); return [Math.min(...v), Math.max(...v)]; };
+  const t = document.getElementById("heroMx");
+  let h = `<tr><th></th><th>W1 · ${WR("w1")}</th><th>W2 · ${WR("w2")}</th></tr>`;
+  for (const [n, nl] of [["A", "Null A · random step-aside timing"], ["B", "Null B · random gold timing, real switch"]])
+    for (const s of ["cagr", "max_dd"]) {
+      h += `<tr><th>${nl}<br><span style="color:#fff">${SN[s]} percentile</span></th>`;
+      for (const w of ["w1", "w2"]) { const [a, b] = rng(w, n, s); h += `<td class="v">${a.toFixed(1)} – ${b.toFixed(1)}<small>4 books</small></td>`; }
+      h += "</tr>";
+    }
+  t.innerHTML = h;
+  document.getElementById("lead").innerHTML =
+    `On <b>W2 (2019-2026)</b> Rule 2 beats about <b>98 in 100</b> random step-aside timings on CAGR in every book, and about <b>93 in 100</b> random gold timings. On <b>W1 (2014-2018)</b> its CAGR sits near the middle (33-75): no better than luck; its worst fall still ranks high (86-98) in three books, but not in SCMO_0007 (32 and 62). Rule 2 was chosen after both windows had been seen, so this measures how unusual its record is, not proof that it will repeat.`;
+  document.getElementById("defW1").textContent = `${WR("w1")}, ${D.strips["w1|SCMO_0003"].dates.length} weekly decisions. Parents rebuilt from their baskets (no published series before 2019).`;
+  document.getElementById("defW2").textContent = `${WR("w2")}, ${D.strips["w2|SCMO_0003"].dates.length} weekly decisions (SCMO_0007: ${D.strips["w2|SCMO_0007"].dates.length}, from 2019-01-04). Published parent NAVs.`;
+})();
+
+/* ---------- toy example ---------- */
+(function () {
+  const rows = [
+    ["Switch (real)", "IIIIIOOOOIIIIIOOOOII", null],
+    ["Gold (real)", "SSSBBBBSSSSBBBBBSSSS", "B 9 wk · S 11 wk"],
+    ["Rule 2 (real)", "PPPPPGGPPPPPPPGGPPPP", "G 4 wk in 2 spells"],
+    null,
+    ["Null A draw", "PPPPPPPGGPPPPGGPPPPP", "G 4 wk in 2 spells"],
+    null,
+    ["Null B: gold drawn", "SSSSBBBBBSSSBBBBSSSS", "B 9 wk · S 11 wk"],
+    ["Null B: switch (real)", "IIIIIOOOOIIIIIOOOOII", null],
+    ["Null B: Rule 2", "PPPPPGGGGPPPPPGGPPPP", "G 6 wk in 2 spells"],
+  ];
+  let h = `<div class="toy"><div></div>`;
+  for (let i = 1; i <= 20; i++) h += `<div class="wk">${i}</div>`;
+  h += `<div class="cnt">week</div>`;
+  for (const r of rows) {
+    if (!r) { h += `<div class="gap"></div>`; continue; }
+    h += `<div class="lab">${r[0]}</div>`;
+    for (const ch of r[1]) h += `<div class="c ${ch}">${ch}</div>`;
+    h += `<div class="cnt">${r[2] || ""}</div>`;
+  }
+  document.getElementById("toy").innerHTML = h + "</div>";
+})();
+
+/* ---------- real example strips ---------- */
+const ex = {w: "w2", b: "SCMO_0003", k: 0};
+function drawStrips() {
+  const S = D.strips[`${ex.w}|${ex.b}`], n = S.dates.length;
+  document.getElementById("exK").textContent = `${ex.k + 1} of 12`;
+  const box = document.getElementById("strips"); box.innerHTML = "";
+  const W = Math.max(box.clientWidth, 600), L = 170, rh = 22, gap = 5;
+  const rows = [
+    ["Switch (real)", S.sw, c => c === "1" ? "var(--in)" : "var(--off)", c => c === "1" ? "IN" : "OUT"],
+    ["Gold (real)", S.g, c => c === "1" ? "var(--gold)" : "var(--off)", c => c === "1" ? "BUY" : "SELL"],
+    ["Rule 2 (real)", S.e, c => c === "1" ? "var(--hold)" : "var(--gold)", c => c === "1" ? "parent" : "step aside"],
+    null,
+    [`Null A draw ${ex.k + 1}`, S.A[ex.k], c => c === "1" ? "var(--hold)" : "var(--gold)", c => c === "1" ? "parent" : "step aside"],
+    null,
+    [`Null B draw ${ex.k + 1}: gold`, S.B[ex.k], c => c === "1" ? "var(--gold)" : "var(--off)", c => c === "1" ? "BUY" : "SELL"],
+    [`Null B draw ${ex.k + 1}: Rule 2`, S.eB[ex.k], c => c === "1" ? "var(--hold)" : "var(--gold)", c => c === "1" ? "parent" : "step aside"],
+  ];
+  const H = rows.reduce((a, r) => a + (r ? rh + gap : 10), 0) + 22;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, height: H}, box);
+  const cw = (W - L) / n;
+  let y = 0;
+  const ys = [];
+  for (const r of rows) {
+    if (!r) { y += 10; continue; }
+    const t = el("text", {x: 0, y: y + rh / 2 + 4, "font-size": 12.5, fill: "var(--ink)"}, svg); t.textContent = r[0];
+    // merge runs into rects
+    let i = 0;
+    for (const [c, len] of runs(r[1])) { el("rect", {x: L + i * cw, y, width: Math.max(len * cw - 0.6, 0.6), height: rh, fill: r[2](c), rx: 1.5}, svg); i += len; }
+    ys.push([y, r]); y += rh + gap;
+  }
+  // year ticks
+  let last = "";
+  S.dates.forEach((d, i) => { const yr = d.slice(0, 4); if (yr !== last) { last = yr; el("line", {x1: L + i * cw, x2: L + i * cw, y1: y, y2: y + 5, stroke: "var(--mute)"}, svg); const t = el("text", {x: L + i * cw + 2, y: y + 16, "font-size": 11, fill: "var(--mute)"}, svg); t.textContent = yr; } });
+  // hover
+  const tip = document.createElement("div"); tip.className = "tip"; box.appendChild(tip);
+  const hl = el("rect", {y: 0, width: Math.max(cw, 1.5), height: y, fill: "none", stroke: "var(--ink)", "stroke-width": 1, visibility: "hidden"}, svg);
+  svg.addEventListener("mousemove", ev => {
+    const rc = svg.getBoundingClientRect(), x = (ev.clientX - rc.left) * W / rc.width, i = Math.floor((x - L) / cw);
+    if (i < 0 || i >= n) { tip.style.display = "none"; hl.setAttribute("visibility", "hidden"); return; }
+    hl.setAttribute("x", L + i * cw); hl.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>week ${i + 1}, Friday ${S.dates[i]}</b><br>` + ys.map(([, r]) => `${r[0]}: ${r[3](r[1][i])}`).join("<br>");
+    tip.style.display = "block"; const px = ev.clientX - rc.left; tip.style.left = Math.min(px + 14, rc.width - 230) + "px"; tip.style.top = "0px";
+  });
+  svg.addEventListener("mouseleave", () => { tip.style.display = "none"; hl.setAttribute("visibility", "hidden"); });
+
+  // counts
+  const ok = (a, b) => a === b ? ` <span class="ok">✓</span>` : "";
+  const re = S.e, da = S.A[ex.k];
+  const bnd = s => { const r1 = cnt(s, "1"), r0 = cnt(s, "0"); return [Math.min(2, r1.min), r1.max, Math.min(2, r0.min), r0.max]; };
+  const bA = bnd(re), bB = bnd(S.g);
+  const rowA = (lab, s, ref) => { const h = cnt(s, "1"), z = cnt(s, "0"), H = cnt(ref, "1"), Z = cnt(ref, "0");
+    return `<tr><td>${lab}</td><td class="n">${s.length}${ok(s.length, ref.length)}</td><td>${s[0] === "1" ? "parent" : "step aside"}${ok(s[0], ref[0])}</td><td class="n">${h.weeks} in ${h.spells}${ok(h.weeks + "/" + h.spells, H.weeks + "/" + H.spells)}</td><td class="n">${z.weeks} in ${z.spells}${ok(z.weeks + "/" + z.spells, Z.weeks + "/" + Z.spells)}</td><td class="n">${h.min}-${h.max} / ${z.min}-${z.max}</td></tr>`; };
+  document.getElementById("cntA").innerHTML = `<tr><th>Row</th><th class="n">Weeks</th><th>First week</th><th class="n">Hold weeks in spells</th><th class="n">Step-aside weeks in spells</th><th class="n">Spell lengths hold / step aside</th></tr>`
+    + rowA("Rule 2 (real)", re, re) + rowA(`Null A draw ${ex.k + 1}`, da, re)
+    + `<tr><td colspan="6" class="note">Allowed spell lengths: hold ${bA[0]}-${bA[1]} weeks, step aside ${bA[2]}-${bA[3]} weeks. Across all 2,000 draws the step-aside weeks are always ${cnt(re, "0").weeks}.</td></tr>`;
+  const rowB = (lab, g, e, refg, refe) => { const b = cnt(g, "1"), s = cnt(g, "0"), B = cnt(refg, "1"), Sx = cnt(refg, "0"), z = cnt(e, "0"), Z = cnt(refe, "0");
+    return `<tr><td>${lab}</td><td>${g[0] === "1" ? "BUY" : "SELL"}${ok(g[0], refg[0])}</td><td class="n">${b.weeks} in ${b.spells}${ok(b.weeks + "/" + b.spells, B.weeks + "/" + B.spells)}</td><td class="n">${s.weeks} in ${s.spells}${ok(s.weeks + "/" + s.spells, Sx.weeks + "/" + Sx.spells)}</td><td class="n">${z.weeks} in ${z.spells}${z.weeks === Z.weeks ? "" : ` <span class="note">(real ${Z.weeks})</span>`}</td></tr>`; };
+  const st = D.step.find(o => o.w === ex.w && o.b === ex.b);
+  document.getElementById("cntB").innerHTML = `<tr><th>Row</th><th>First week gold</th><th class="n">Gold BUY weeks in spells</th><th class="n">Gold SELL weeks in spells</th><th class="n">Rule 2 step-aside weeks in spells</th></tr>`
+    + rowB("Real", S.g, S.e, S.g, S.e) + rowB(`Null B draw ${ex.k + 1}`, S.B[ex.k], S.eB[ex.k], S.g, S.e)
+    + `<tr><td colspan="5" class="note">Allowed gold spell lengths: BUY ${bB[0]}-${bB[1]} weeks, SELL ${bB[2]}-${bB[3]} weeks. Step-aside weeks across all 2,000 draws: ${st.min} to ${st.max}, median ${st.med} (Rule 2: ${st.real}).</td></tr>`;
+}
+seg("exW", [["w1", "W1"], ["w2", "W2"]], () => ex.w, v => { ex.w = v; drawStrips(); });
+seg("exB", BOOKS.map(b => [b, b.replace("SCMO_", "")]), () => ex.b, v => { ex.b = v; drawStrips(); });
+document.getElementById("exPrev").onclick = () => { ex.k = (ex.k + 11) % 12; drawStrips(); };
+document.getElementById("exNext").onclick = () => { ex.k = (ex.k + 1) % 12; drawStrips(); };
+
+/* ---------- percentile worked example ---------- */
+(function () {
+  const a = P("w2", "SCMO_0003", "B", "cagr"), d = P("w2", "SCMO_0003", "B", "max_dd"), q = P("w1", "SCMO_0007", "A", "cagr");
+  document.getElementById("pctEx").innerHTML =
+    `<b>Example 1.</b> SCMO_0003, W2 (${WR("w2")}), Null B, CAGR. Rule 2 earned <b>${f2(a.r2)}</b> a year. Of the ${a.draws.toLocaleString()} random gold timings, <b>${a.below.toLocaleString()}</b> earned less and ${a.tie} tied, so the percentile is 100 × (${a.below} + ½ × ${a.tie}) ÷ ${a.draws} = <b>${a.pct.toFixed(1)}</b>. The median draw earned ${f2(a.p50)}.<br><br>` +
+    `<b>Example 2.</b> The same book and null, worst fall. Rule 2's worst fall was <b>${f2(d.r2)}</b>. <b>${d.below.toLocaleString()}</b> draws fell deeper and ${d.tie} tied, so the percentile is 100 × (${d.below} + ½ × ${d.tie}) ÷ ${d.draws} = <b>${d.pct.toFixed(1)}</b>. The median draw fell ${f2(d.p50)}.<br><br>` +
+    `<b>Example 3, a middling one.</b> SCMO_0007, W1 (${WR("w1")}), Null A, CAGR: Rule 2 ${f2(q.r2)}, with ${q.below.toLocaleString()} of ${q.draws.toLocaleString()} draws below, so the percentile is <b>${q.pct.toFixed(1)}</b>. More than half of the random step-aside timings did better.`;
+})();
+
+/* ---------- tables ---------- */
+(function () {
+  let h = "";
+  for (const w of ["w1", "w2"]) {
+    h += `<h3>${WL(w)} · ${WR(w)}</h3><div class="scroll"><table class="t"><tr><th>Book</th><th>Statistic</th><th class="n">Hold the parent</th><th class="n">Rule 2</th><th class="n">Null A median [5-95]</th><th class="n">Null A percentile</th><th class="n">Null B median [5-95]</th><th class="n">Null B percentile</th></tr>`;
+    for (const b of BOOKS) for (const s of ["cagr", "max_dd"]) {
+      const a = P(w, b, "A", s), bb = P(w, b, "B", s), hp = D.hold[w][b][s === "cagr" ? "cagr" : "dd"];
+      const pc = o => `<td class="n pc${o.pct >= 90 ? " hi" : ""}">${o.pct.toFixed(1)}</td>`;
+      h += `<tr><td>${s === "cagr" ? b : ""}</td><td>${SN[s]}</td><td class="n">${f1(hp)}</td><td class="n"><b>${f1(a.r2)}</b></td><td class="n">${f1(a.p50)} [${f1(a.p5)} to ${f1(a.p95)}]</td>${pc(a)}<td class="n">${f1(bb.p50)} [${f1(bb.p5)} to ${f1(bb.p95)}]</td>${pc(bb)}</tr>`;
+    }
+    h += "</table></div>";
+  }
+  document.getElementById("tables").innerHTML = h;
+  let s = `<tr><th>Window</th><th>Book</th><th class="n">Rule 2 step-aside weeks</th><th class="n">Null B draws: median</th><th class="n">min</th><th class="n">max</th><th class="n">Gold BUY weeks (every draw)</th></tr>`;
+  for (const w of ["w1", "w2"]) for (const b of BOOKS) { const o = D.step.find(x => x.w === w && x.b === b), g = cnt(D.strips[`${w}|${b}`].g, "1").weeks;
+    s += `<tr><td>${WL(w)} · ${WR(w)}</td><td>${b}</td><td class="n"><b>${o.real}</b></td><td class="n">${o.med}</td><td class="n">${o.min}</td><td class="n">${o.max}</td><td class="n">${g}</td></tr>`; }
+  document.getElementById("stepT").innerHTML = s;
+  const K = {K1: "The null runner reproduces T16 rev1's stored Rule 2 and hold-the-parent daily values (to 1e-12)", K2: "Null B run with the real gold row gives Rule 2 exactly", K3: "Every draw of both nulls keeps its counts and spell bounds", K4: "W1 Null B gold draws equal T14's stored draws (same seed)", K5: "Rule 2's real counts match T16 rev1's spell log", K6: "Files opened equal T16 rev1's inputs (same sha256)"};
+  let c = `<tr><th>Check</th><th>W1</th><th>W2</th></tr>`;
+  const cell = (w, k) => (k === "K4" && w === "w2") ? '<span class="note">n/a (W1 only)</span>' : (D.checks[w][k] ? '<span class="ok">pass</span>' : "FAIL");
+  for (const k in K) c += `<tr><td><b>${k}</b> ${K[k]}</td><td>${cell("w1", k)}</td><td>${cell("w2", k)}</td></tr>`;
+  document.getElementById("chkT").innerHTML = c;
+  document.getElementById("gatesNote").textContent = `Page build gates: all ${D.gates.G1} percentiles recomputed from the 2,000 stored draws; Rule 2's row equals "IN or gold SELL" in ${D.gates.G2} book-windows; the step-aside weeks of the example draws equal the stored ones (${D.gates.G3} book-windows per null).`;
+})();
+
+/* ---------- curves ---------- */
+const cs = {w: "w2", n: "B", b: "SCMO_0003", s: false};
+function fan(id, kind) {
+  const C = D.curves[`${cs.w}|${cs.b}|${cs.n}`], box = document.getElementById(id); box.innerHTML = "";
+  const isG = kind === "g", S = C[kind], n = C.d.length;
+  const head = document.createElement("div");
+  head.innerHTML = `<h3>${isG ? "Growth of 100 (log scale)" : "Fall from the previous high"}</h3><div class="sub">${cs.b} · ${WL(cs.w)} ${WR(cs.w)} · ${cs.n === "A" ? "Null A, random step-aside timing" : "Null B, random gold timing, real switch"}</div>`;
+  box.appendChild(head);
+  const W = Math.max(box.clientWidth, 320), H = 300, m = {l: 50, r: 92, t: 8, b: 24};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, height: H}, box);
+  const tf = v => isG ? Math.log10(v) : v;
+  let lo = Infinity, hi = -Infinity;
+  const all = [S.p5, S.p95, S.rule2, S.hold_parent].concat(cs.s && isG ? C.s : []);
+  all.forEach(a => a.forEach(v => { if (v == null) return; lo = Math.min(lo, tf(v)); hi = Math.max(hi, tf(v)); }));
+  if (!isG) hi = 0;
+  const pad = (hi - lo) * 0.04; lo -= pad; if (isG) hi += pad;
+  const X = i => m.l + (W - m.l - m.r) * i / (n - 1), Y = v => m.t + (H - m.t - m.b) * (1 - (tf(v) - lo) / (hi - lo));
+  const ax = el("g", {class: "ax"}, svg);
+  // y ticks
+  let ticks = [];
+  if (isG) { for (const base of [10, 20, 50, 100, 200, 500, 1000, 2000, 5000]) if (Math.log10(base) >= lo && Math.log10(base) <= hi) ticks.push(base); if (ticks.length < 3) { ticks = []; const a = Math.pow(10, lo), b = Math.pow(10, hi); for (let k = 0; k < 5; k++) ticks.push(Math.round(a + (b - a) * k / 4)); } }
+  else { const st = (hi - lo) > 0.35 ? 0.1 : 0.05; for (let v = 0; v >= lo; v -= st) ticks.push(+v.toFixed(2)); }
+  ticks.forEach(v => { const y = Y(v); el("line", {x1: m.l, x2: W - m.r, y1: y, y2: y}, ax); const t = el("text", {x: m.l - 6, y: y + 4, "text-anchor": "end"}, ax); t.textContent = isG ? v : Math.round(v * 100) + "%"; });
+  let last = ""; C.d.forEach((d, i) => { const yr = d.slice(0, 4); if (yr !== last) { last = yr; const t = el("text", {x: X(i), y: H - 6, "text-anchor": "middle"}, ax); t.textContent = yr; } });
+  const area = (a, b, fill) => { let p = ""; for (let i = 0; i < n; i++) p += (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(a[i]).toFixed(1); for (let i = n - 1; i >= 0; i--) p += "L" + X(i).toFixed(1) + "," + Y(b[i]).toFixed(1); el("path", {d: p + "Z", fill}, svg); };
+  const line = (a, attrs) => { let p = ""; for (let i = 0; i < n; i++) p += (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(a[i]).toFixed(1); el("path", Object.assign({d: p, fill: "none", "stroke-linejoin": "round"}, attrs), svg); };
+  area(S.p5, S.p95, "var(--b150)"); area(S.p25, S.p75, "var(--b250)");
+  if (cs.s) C.s.forEach(s => { const v = isG ? s : (() => { let pk = -Infinity; return s.map(x => { pk = Math.max(pk, x); return x / pk - 1; }); })(); line(v, {stroke: "var(--b600)", "stroke-width": 1, opacity: .5}); });
+  line(S.p50, {stroke: "var(--b600)", "stroke-width": 2});
+  line(S.hold_parent, {stroke: "var(--mute)", "stroke-width": 1.6, "stroke-dasharray": "5 4"});
+  line(S.rule2, {stroke: "var(--ink)", "stroke-width": 2.2});
+  // end labels
+  const fmt = v => isG ? v.toFixed(0) : (100 * v).toFixed(1) + "%";
+  const labs = [["Rule 2", S.rule2[n - 1], "var(--ink)"], ["parent", S.hold_parent[n - 1], "var(--mute)"], ["median", S.p50[n - 1], "var(--b600)"]].map(l => ({t: l[0] + " " + fmt(l[1]), y: Y(l[1]), c: l[2]})).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 14) labs[i].y = labs[i - 1].y + 14;
+  labs.forEach(l => { const t = el("text", {x: W - m.r + 6, y: l.y + 4, "font-size": 11.5, fill: "var(--ink)", "font-weight": l.t.startsWith("Rule") ? 600 : 400}, svg); t.textContent = l.t; el("rect", {x: W - m.r + 1, y: l.y - 1, width: 4, height: 2, fill: l.c}, svg); });
+  // crosshair
+  const tip = document.createElement("div"); tip.className = "tip"; box.appendChild(tip);
+  const vl = el("line", {y1: m.t, y2: H - m.b, stroke: "var(--mute)", "stroke-width": 1, visibility: "hidden"}, svg);
+  const hit = el("rect", {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent"}, svg);
+  hit.addEventListener("mousemove", ev => {
+    const rc = svg.getBoundingClientRect(), x = (ev.clientX - rc.left) * W / rc.width, i = Math.max(0, Math.min(n - 1, Math.round((x - m.l) / (W - m.l - m.r) * (n - 1))));
+    vl.setAttribute("x1", X(i)); vl.setAttribute("x2", X(i)); vl.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${C.d[i]}</b><br>Rule 2: <b>${fmt(S.rule2[i])}</b><br>hold the parent: ${fmt(S.hold_parent[i])}<br>draws, median: ${fmt(S.p50[i])}<br>draws, middle 50%: ${fmt(S.p25[i])} to ${fmt(S.p75[i])}<br>draws, middle 90%: ${fmt(S.p5[i])} to ${fmt(S.p95[i])}`;
+    tip.style.display = "block"; const px = X(i) * rc.width / W; tip.style.left = (px > rc.width / 2 ? px - 230 : px + 12) + "px"; tip.style.top = (head.offsetHeight + 10) + "px";
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; vl.setAttribute("visibility", "hidden"); });
+}
+function hist(id, stat) {
+  const h = D.hist[`${cs.w}|${cs.b}|${cs.n}|${stat}`], o = P(cs.w, cs.b, cs.n, stat), box = document.getElementById(id); box.innerHTML = "";
+  const head = document.createElement("div");
+  head.innerHTML = `<h3>${SN[stat] === "CAGR" ? "CAGR" : "Worst fall"} of the 2,000 draws: Rule 2 at percentile ${o.pct.toFixed(1)}</h3><div class="sub">Black line = Rule 2 (${f2(o.r2)}); dotted = median of the draws (${f2(o.p50)}). ${stat === "max_dd" ? "Further right = shallower fall = better." : "Further right = better."}</div>`;
+  box.appendChild(head);
+  const W = Math.max(box.clientWidth, 320), H = 230, m = {l: 44, r: 16, t: 14, b: 26}, nb = h.c.length, mx = Math.max(...h.c);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, height: H}, box);
+  const X = v => m.l + (W - m.l - m.r) * (v - h.lo) / (h.hi - h.lo), Y = c => m.t + (H - m.t - m.b) * (1 - c / mx);
+  const ax = el("g", {class: "ax"}, svg), bw = (h.hi - h.lo) / nb;
+  el("line", {x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b}, ax);
+  const span = (h.hi - h.lo) * 100, st = [1, 2, 5, 10, 20].find(s => span / s <= 8) || 20;
+  for (let v = Math.ceil(h.lo * 100 / st) * st; v <= h.hi * 100; v += st) { const t = el("text", {x: X(v / 100), y: H - 8, "text-anchor": "middle"}, ax); t.textContent = v + "%"; }
+  [0, Math.round(mx / 2), mx].forEach(c => { const t = el("text", {x: m.l - 6, y: Y(c) + 4, "text-anchor": "end"}, ax); t.textContent = c; });
+  const tip = document.createElement("div"); tip.className = "tip"; box.appendChild(tip);
+  h.c.forEach((c, i) => {
+    const x0 = X(h.lo + i * bw), w = Math.max((W - m.l - m.r) / nb - 2, 1);
+    if (c > 0) el("rect", {x: x0 + 1, y: Y(c), width: w, height: H - m.b - Y(c), fill: "var(--b250)", rx: 2}, svg);
+    const hit = el("rect", {x: x0, y: m.t, width: w + 2, height: H - m.t - m.b, fill: "transparent"}, svg);
+    hit.addEventListener("mousemove", ev => { const rc = box.getBoundingClientRect(); tip.innerHTML = `${f1(h.lo + i * bw)} to ${f1(h.lo + (i + 1) * bw)}<br><b>${c}</b> draws`; tip.style.display = "block"; tip.style.left = Math.min(ev.clientX - rc.left + 12, rc.width - 140) + "px"; tip.style.top = (ev.clientY - rc.top - 40) + "px"; });
+    hit.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
+  el("line", {x1: X(o.p50), x2: X(o.p50), y1: m.t, y2: H - m.b, stroke: "var(--b600)", "stroke-width": 1.5, "stroke-dasharray": "2 3"}, svg);
+  el("line", {x1: X(o.r2), x2: X(o.r2), y1: m.t - 6, y2: H - m.b, stroke: "var(--ink)", "stroke-width": 2.5}, svg);
+  const t = el("text", {x: X(o.r2) + (X(o.r2) > W - 90 ? -6 : 6), y: m.t + 4, "font-size": 12, "font-weight": 600, fill: "var(--ink)", "text-anchor": X(o.r2) > W - 90 ? "end" : "start"}, svg); t.textContent = "Rule 2";
+}
+function drawCurves() { fan("fG", "g"); fan("fD", "dd"); hist("hC", "cagr"); hist("hD", "max_dd"); }
+seg("cW", [["w1", "W1"], ["w2", "W2"]], () => cs.w, v => { cs.w = v; drawCurves(); });
+seg("cN", [["A", "Null A"], ["B", "Null B"]], () => cs.n, v => { cs.n = v; drawCurves(); });
+seg("cB", BOOKS.map(b => [b, b.replace("SCMO_", "")]), () => cs.b, v => { cs.b = v; drawCurves(); });
+document.getElementById("cS").onchange = e => { cs.s = e.target.checked; drawCurves(); };
+
+drawStrips(); drawCurves();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawStrips(); drawCurves(); }, 150); });
+</script>
+</body>
+</html>
