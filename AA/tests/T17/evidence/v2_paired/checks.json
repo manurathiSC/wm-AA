@@ -1,0 +1,132 @@
+{
+ "pass": true,
+ "draws": 2000,
+ "seeds_null_B": {
+  "w1": [
+   14,
+   11,
+   6
+  ],
+  "w2": [
+   18,
+   11,
+   6
+  ]
+ },
+ "cost_bps": 20.8,
+ "command": "analysis/t17_paired.py --run v2_paired --draws 2000 --workers 4",
+ "checks": {
+  "w1|SCMO_0003": {
+   "P1": {
+    "80-orig": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    },
+    "80-par": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    }
+   },
+   "P2_max_abs_diff_vs_t17_draws": 1.3322676295501878e-15,
+   "pass": true
+  },
+  "w1|SCMO_0007": {
+   "P1": {
+    "80-orig": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    },
+    "80-par": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    }
+   },
+   "P2_max_abs_diff_vs_t17_draws": 1.1102230246251565e-15,
+   "pass": true
+  },
+  "w1|SCMO_0010": {
+   "P1": {
+    "80-orig": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    },
+    "80-par": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    }
+   },
+   "P2_max_abs_diff_vs_t17_draws": 1.2212453270876722e-15,
+   "pass": true
+  },
+  "w1|SCMO_0029": {
+   "P1": {
+    "80-orig": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    },
+    "80-par": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    }
+   },
+   "P2_max_abs_diff_vs_t17_draws": 8.881784197001252e-16,
+   "pass": true
+  },
+  "w2|SCMO_0003": {
+   "P1": {
+    "80-orig": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    },
+    "80-par": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    }
+   },
+   "P2_max_abs_diff_vs_t17_draws": 7.771561172376096e-16,
+   "pass": true
+  },
+  "w2|SCMO_0007": {
+   "P1": {
+    "80-orig": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    },
+    "80-par": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    }
+   },
+   "P2_max_abs_diff_vs_t17_draws": 9.992007221626409e-16,
+   "pass": true
+  },
+  "w2|SCMO_0010": {
+   "P1": {
+    "80-orig": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    },
+    "80-par": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    }
+   },
+   "P2_max_abs_diff_vs_t17_draws": 8.881784197001252e-16,
+   "pass": true
+  },
+  "w2|SCMO_0029": {
+   "P1": {
+    "80-orig": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    },
+    "80-par": {
+     "max_rel_diff": 0.0,
+     "pass": true
+    }
+   },
+   "P2_max_abs_diff_vs_t17_draws": 6.661338147750939e-16,
+   "pass": true
+  }
+ }
+}
