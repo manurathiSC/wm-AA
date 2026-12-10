@@ -1,0 +1,81 @@
+A. Parent return in OUT weeks, split at the OUT episode low (avg of four books, compounded)
+   weeks: counted for SCMO_0003; a week that contains the low is split at it
+
+OUT-SELL, all 3 SELL   wks before/straddle/after  17/ 0/ 26 | before the low    +9% [-12 +10 +17 +19] | after the low   +68% [+114 +48 +56 +54] | outside an episode    +6% [+5 +5 +8 +8]
+OUT-SELL, split        wks before/straddle/after  12/ 1/ 42 | before the low   -32% [-27 -27 -38 -35] | after the low   +58% [+43 +65 +63 +63] | outside an episode    +0% [-0 +1 +1 -0]
+OUT-BUY, all 3 SELL    wks before/straddle/after  85/ 3/ 61 | before the low   -55% [-54 -58 -61 -49] | after the low  +204% [+209 +193 +197 +217] | outside an episode    -4% [-5 -4 -4 -3]
+OUT-BUY, split         wks before/straddle/after  52/ 0/ 35 | before the low   -52% [-55 -57 -43 -54] | after the low   +59% [+44 +45 +78 +70] | outside an episode    -0% [+0 -1 -0 +0]
+
+B. Weekly supertrend: SELL spells that end in a BUY flip, 2014-09 -> 2026-11
+   rise = flip-week close / lowest close in the SELL spell - 1; gap = ST line / close - 1 at the low;
+   share = log(flip/low) / log(next peak/low), next peak = highest close in the BUY spell that follows
+
+Nifty100: 19 SELL spells ending in BUY
+   low week   flip week  wks low->flip rise before flip gap at low share of rally
+   2014-10-17 2014-10-31             2            +7.0%      +5.6%            67%
+   2014-12-26 2015-01-23             4            +7.6%      +5.1%            84%
+   2015-06-12 2015-07-17             5            +8.3%      +7.3%           100%
+   2016-02-12 2016-04-13             9           +12.5%     +12.4%            47%
+   2016-12-23 2017-01-27             5            +9.0%      +5.9%            35%
+   2017-08-11 2017-10-27            11            +6.7%      +5.4%            49%
+   2018-03-23 2018-04-27             5            +7.1%      +6.2%            47%
+   2018-10-26 2019-03-15            20           +13.4%     +10.8%            82%
+   2019-05-10 2019-05-24             2            +4.9%      +6.3%            87%
+   2019-08-23 2019-10-18             8            +8.1%      +7.9%            59%
+   2020-04-03 2020-06-05             9           +25.3%     +37.0%            40%
+   2021-01-29 2021-05-21            16           +12.1%     +11.5%            38%
+   2022-06-17 2022-07-22             5            +9.9%     +10.1%            47%
+   2023-03-24 2023-04-28             5            +6.4%      +6.0%            35%
+   2023-10-27 2023-12-01             5            +7.1%      +5.6%            19%
+   2025-02-28 2025-04-17             7            +8.6%      +7.7%            54%
+   2025-08-08 2025-09-19             6            +4.4%      +4.2%            56%
+   2026-04-02 2026-04-17             2            +8.3%      +7.6%            81%
+   2026-10-23 2026-11-06             2           +10.4%      +6.4%            78%
+   median, all spells (19): weeks low->flip 5, rise before flip +8.3%, gap at low +6.4%, share of rally before flip 54%
+   median, spells of 4+ weeks (17): weeks low->flip 5, rise before flip +8.3%, gap at low +7.3%, share of rally before flip 49%
+
+MC100: 18 SELL spells ending in BUY
+   low week   flip week  wks low->flip rise before flip gap at low share of rally
+   2015-06-12 2015-07-17             5           +10.6%      +8.2%            78%
+   2016-02-12 2016-04-13             9           +14.4%     +15.9%            40%
+   2016-12-23 2017-01-27             5           +11.1%      +9.1%            39%
+   2017-08-11 2017-09-01             3            +6.6%      +6.5%            29%
+   2018-03-23 2018-04-27             5            +8.9%      +9.1%           100%
+   2018-07-20 2018-08-17             4            +7.7%      +6.1%            75%
+   2019-02-15 2019-03-08             3            +7.2%      +7.1%            58%
+   2019-05-17 2019-05-31             2            +6.4%      +5.0%           100%
+   2019-08-23 2019-11-01            10            +9.9%      +9.8%            53%
+   2020-04-03 2020-06-12            10           +26.7%     +34.3%            22%
+   2022-03-04 2022-04-08             5           +13.4%     +12.7%           100%
+   2022-06-17 2022-07-22             5           +12.3%     +12.3%            50%
+   2023-03-24 2023-04-28             5            +7.5%      +7.0%            10%
+   2024-11-14 2024-12-13             4            +9.2%     +11.5%           100%
+   2025-02-28 2025-05-16            11           +19.1%     +15.3%            80%
+   2025-08-29 2025-10-31             9            +7.4%      +6.5%            74%
+   2026-04-02 2026-04-17             2           +11.6%      +9.7%            62%
+   2026-10-23 2026-11-13             3           +10.9%     +11.4%            98%
+   median, all spells (18): weeks low->flip 5, rise before flip +10.3%, gap at low +9.4%, share of rally before flip 68%
+   median, spells of 4+ weeks (16): weeks low->flip 5, rise before flip +10.8%, gap at low +9.8%, share of rally before flip 68%
+
+SC100: 17 SELL spells ending in BUY
+   low week   flip week  wks low->flip rise before flip gap at low share of rally
+   2014-10-17 2014-12-05             7           +11.2%     +10.3%           100%
+   2014-12-19 2015-02-13             8           +10.6%     +10.3%            56%
+   2015-06-12 2015-07-17             5           +11.6%     +11.6%            76%
+   2015-09-04 2015-12-24            16           +12.9%     +20.1%            86%
+   2016-02-12 2016-04-22            10           +19.7%     +25.0%            45%
+   2016-12-23 2017-01-13             3           +11.0%      +8.7%            32%
+   2017-08-11 2017-10-27            11           +16.8%     +13.6%            54%
+   2018-07-20 2018-08-31             6            +9.1%      +8.8%           100%
+   2019-02-15 2019-03-08             3           +10.9%      +9.3%            63%
+   2019-08-23 2019-11-29            14           +10.9%     +12.0%            54%
+   2020-04-03 2020-06-05             9           +26.9%     +40.3%            20%
+   2021-10-29 2022-01-14            11           +10.6%     +11.1%           100%
+   2022-06-17 2022-08-05             7           +13.0%     +17.1%            61%
+   2023-03-24 2023-04-28             5            +8.4%      +7.8%            10%
+   2024-11-14 2024-12-06             3           +10.7%     +12.6%           100%
+   2025-02-28 2025-05-16            11           +19.5%     +18.3%            69%
+   2026-03-27 2026-04-17             3           +12.5%      +9.5%            47%
+   median, all spells (17): weeks low->flip 7, rise before flip +11.2%, gap at low +11.6%, share of rally before flip 61%
+   median, spells of 4+ weeks (17): weeks low->flip 7, rise before flip +11.2%, gap at low +11.6%, share of rally before flip 61%
+
