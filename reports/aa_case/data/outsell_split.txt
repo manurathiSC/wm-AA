@@ -1,0 +1,43 @@
+== OUT-SELL, split (1-2 BUY) ==
+book   weeks  parent    gold    cash   rule1   rule2  parent>0 wks  worst wk  best wk
+0042      56     +4%     +4%     +5%     +2%     +5%   30/56       -12.6%   +9.1%
+0043      56    +21%     +4%     +5%     +1%    +22%   33/56       -7.2%   +9.3%
+0044      56     +2%     +4%     +5%     +2%     +4%   31/56       -13.7%   +7.8%
+0045      56     +6%     +4%     +5%     +2%     +7%   32/56       -14.0%   +6.3%
+avg              +8%     +4%     +5%     +2%    +10%
+
+== OUT-SELL, all 3 SELL ==
+book   weeks  parent    gold    cash   rule1   rule2  parent>0 wks  worst wk  best wk
+0042      45    +98%    +24%     +4%     +7%    +97%   33/45       -13.7%   +9.8%
+0043      45    +70%    +24%     +4%     +8%    +70%   30/45       -6.4%   +7.0%
+0044      45    +96%    +24%     +4%     +8%    +97%   33/45       -9.5%   +9.1%
+0045      45    +98%    +24%     +4%     +7%    +97%   33/45       -8.9%   +7.5%
+avg             +91%    +24%     +4%     +8%    +90%
+
+== OUT-SELL, all ==
+book   weeks  parent    gold    cash   rule1   rule2  parent>0 wks  worst wk  best wk
+0042     101   +106%    +28%     +9%     +9%   +108%   63/101      -13.7%   +9.8%
+0043     101   +106%    +28%     +9%     +9%   +108%   63/101      -7.2%   +9.3%
+0044     101   +101%    +28%     +9%    +10%   +105%   64/101      -13.7%   +9.1%
+0045     101   +110%    +28%     +9%     +9%   +112%   65/101      -14.0%   +7.5%
+avg            +105%    +28%     +9%     +9%   +108%
+
+== OUT-SELL split weeks by which indices were BUY (avg of four) ==
+MC100                  weeks   7  parent +15% gold +0% cash +1% rule1 +1% rule2 +16%
+MC100+SC100            weeks  23  parent -10% gold -2% cash +2% rule1 +0% rule2 -8%
+Nifty100               weeks   9  parent +7% gold -8% cash +1% rule1 -1% rule2 +7%
+Nifty100+MC100         weeks  12  parent +11% gold +9% cash +1% rule1 +0% rule2 +11%
+SC100                  weeks   5  parent -12% gold +5% cash +0% rule1 +1% rule2 -13%
+
+== OUT-SELL split weeks by calendar year (avg of four) ==
+2014 weeks  10  parent +21% gold -4% cash +1% rule1 -1% rule2 +21%
+2015 weeks  10  parent +1% gold +6% cash +1% rule1 +2% rule2 +2%
+2016 weeks   3  parent -22% gold +3% cash +0% rule1 +1% rule2 -22%
+2017 weeks   1  parent +1% gold +0% cash +0% rule1 -0% rule2 -0%
+2018 weeks   9  parent +10% gold -1% cash +1% rule1 -0% rule2 +10%
+2019 weeks   3  parent -3% gold +1% cash +0% rule1 -0% rule2 -4%
+2021 weeks  12  parent +17% gold -1% cash +0% rule1 -0% rule2 +19%
+2022 weeks   2  parent +2% gold +2% cash +0% rule1 +0% rule2 +2%
+2024 weeks   4  parent -4% gold +0% cash +0% rule1 +0% rule2 -4%
+2025 weeks   1  parent -8% gold +3% cash +0% rule1 +1% rule2 -8%
+2026 weeks   1  parent +0% gold -6% cash +0% rule1 -1% rule2 +0%
