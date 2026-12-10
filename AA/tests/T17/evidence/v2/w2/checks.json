@@ -1,0 +1,386 @@
+{
+ "run": "v2",
+ "window": "w2",
+ "draws": 2000,
+ "books": [
+  "SCMO_0003",
+  "SCMO_0007",
+  "SCMO_0010",
+  "SCMO_0029"
+ ],
+ "quick": false,
+ "rule": "80-par",
+ "cost_bps": 20.8,
+ "seeds": {
+  "null_A": [
+   18,
+   6
+  ],
+  "null_B": [
+   18,
+   11,
+   6
+  ]
+ },
+ "rule2_cagr_max_dd": {
+  "SCMO_0003": {
+   "cagr": 0.34783235949199964,
+   "max_dd": -0.2183037197210116
+  },
+  "SCMO_0007": {
+   "cagr": 0.27499015650431735,
+   "max_dd": -0.21245148144558323
+  },
+  "SCMO_0010": {
+   "cagr": 0.3882746241592785,
+   "max_dd": -0.21229843523922776
+  },
+  "SCMO_0029": {
+   "cagr": 0.3595643508591879,
+   "max_dd": -0.2514679348478285
+  }
+ },
+ "hold_parent_cagr_max_dd": {
+  "SCMO_0003": {
+   "cagr": 0.16956580237074204,
+   "max_dd": -0.46324909225968347
+  },
+  "SCMO_0007": {
+   "cagr": 0.10850135593495858,
+   "max_dd": -0.546461655314216
+  },
+  "SCMO_0010": {
+   "cagr": 0.25341623604160746,
+   "max_dd": -0.44977550641884856
+  },
+  "SCMO_0029": {
+   "cagr": 0.24649296325704984,
+   "max_dd": -0.3692390129511439
+  }
+ },
+ "seconds_per_book": {
+  "SCMO_0003": 19.7,
+  "SCMO_0007": 19.2,
+  "SCMO_0010": 20.2,
+  "SCMO_0029": 20.3
+ },
+ "elapsed_s_total": 38.8,
+ "versions": {
+  "python": "3.11.2",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1"
+ },
+ "command": "analysis/t17_null.py --run v2 --window both --draws 2000 --workers 4",
+ "pass": true,
+ "checks": {
+  "K1": {
+   "pass": true,
+   "per_book": {
+    "SCMO_0003": {
+     "80-par": {
+      "rows": 1946,
+      "dates_equal": true,
+      "max_rel_diff": 9.969081512580669e-16,
+      "pass": true
+     },
+     "hold_parent": {
+      "rows": 1946,
+      "dates_equal": true,
+      "max_rel_diff": 0.0,
+      "pass": true
+     }
+    },
+    "SCMO_0007": {
+     "80-par": {
+      "rows": 1944,
+      "dates_equal": true,
+      "max_rel_diff": 9.572694634834857e-16,
+      "pass": true
+     },
+     "hold_parent": {
+      "rows": 1944,
+      "dates_equal": true,
+      "max_rel_diff": 0.0,
+      "pass": true
+     }
+    },
+    "SCMO_0010": {
+     "80-par": {
+      "rows": 1946,
+      "dates_equal": true,
+      "max_rel_diff": 7.602039919042548e-16,
+      "pass": true
+     },
+     "hold_parent": {
+      "rows": 1946,
+      "dates_equal": true,
+      "max_rel_diff": 0.0,
+      "pass": true
+     }
+    },
+    "SCMO_0029": {
+     "80-par": {
+      "rows": 1946,
+      "dates_equal": true,
+      "max_rel_diff": 1.7001295965565858e-15,
+      "pass": true
+     },
+     "hold_parent": {
+      "rows": 1946,
+      "dates_equal": true,
+      "max_rel_diff": 0.0,
+      "pass": true
+     }
+    }
+   }
+  },
+  "K2": {
+   "pass": true,
+   "per_book": {
+    "SCMO_0003": true,
+    "SCMO_0007": true,
+    "SCMO_0010": true,
+    "SCMO_0029": true
+   }
+  },
+  "K3": {
+   "pass": true,
+   "per_book": {
+    "SCMO_0003": {
+     "null_A_ok": 2000,
+     "null_B_ok": 2000,
+     "draws": 2000,
+     "pass": true
+    },
+    "SCMO_0007": {
+     "null_A_ok": 2000,
+     "null_B_ok": 2000,
+     "draws": 2000,
+     "pass": true
+    },
+    "SCMO_0010": {
+     "null_A_ok": 2000,
+     "null_B_ok": 2000,
+     "draws": 2000,
+     "pass": true
+    },
+    "SCMO_0029": {
+     "null_A_ok": 2000,
+     "null_B_ok": 2000,
+     "draws": 2000,
+     "pass": true
+    }
+   }
+  },
+  "K4": {
+   "pass": true,
+   "per_book": {
+    "SCMO_0003": {
+     "applies": false,
+     "draws_compared": 0,
+     "mismatched_draws": 0,
+     "pass": true
+    },
+    "SCMO_0007": {
+     "applies": false,
+     "draws_compared": 0,
+     "mismatched_draws": 0,
+     "pass": true
+    },
+    "SCMO_0010": {
+     "applies": false,
+     "draws_compared": 0,
+     "mismatched_draws": 0,
+     "pass": true
+    },
+    "SCMO_0029": {
+     "applies": false,
+     "draws_compared": 0,
+     "mismatched_draws": 0,
+     "pass": true
+    }
+   }
+  },
+  "K5": {
+   "pass": true,
+   "per_book": {
+    "SCMO_0003": {
+     "expected_from_log": {
+      "decisions": 413,
+      "e1": 250,
+      "e0": 163,
+      "spells": 11,
+      "lengths": [
+       4,
+       5,
+       6,
+       6,
+       10,
+       15,
+       15,
+       18,
+       25,
+       26,
+       33
+      ]
+     },
+     "real": {
+      "decisions": 413,
+      "e1": 250,
+      "e0": 163,
+      "spells": 11,
+      "lengths": [
+       4,
+       5,
+       6,
+       6,
+       10,
+       15,
+       15,
+       18,
+       25,
+       26,
+       33
+      ]
+     },
+     "first_e": 0,
+     "pass": true
+    },
+    "SCMO_0007": {
+     "expected_from_log": {
+      "decisions": 412,
+      "e1": 250,
+      "e0": 162,
+      "spells": 11,
+      "lengths": [
+       4,
+       5,
+       6,
+       6,
+       9,
+       15,
+       15,
+       18,
+       25,
+       26,
+       33
+      ]
+     },
+     "real": {
+      "decisions": 412,
+      "e1": 250,
+      "e0": 162,
+      "spells": 11,
+      "lengths": [
+       4,
+       5,
+       6,
+       6,
+       9,
+       15,
+       15,
+       18,
+       25,
+       26,
+       33
+      ]
+     },
+     "first_e": 0,
+     "pass": true
+    },
+    "SCMO_0010": {
+     "expected_from_log": {
+      "decisions": 413,
+      "e1": 250,
+      "e0": 163,
+      "spells": 11,
+      "lengths": [
+       4,
+       5,
+       6,
+       6,
+       10,
+       15,
+       15,
+       18,
+       25,
+       26,
+       33
+      ]
+     },
+     "real": {
+      "decisions": 413,
+      "e1": 250,
+      "e0": 163,
+      "spells": 11,
+      "lengths": [
+       4,
+       5,
+       6,
+       6,
+       10,
+       15,
+       15,
+       18,
+       25,
+       26,
+       33
+      ]
+     },
+     "first_e": 0,
+     "pass": true
+    },
+    "SCMO_0029": {
+     "expected_from_log": {
+      "decisions": 413,
+      "e1": 250,
+      "e0": 163,
+      "spells": 11,
+      "lengths": [
+       4,
+       5,
+       6,
+       6,
+       10,
+       15,
+       15,
+       18,
+       25,
+       26,
+       33
+      ]
+     },
+     "real": {
+      "decisions": 413,
+      "e1": 250,
+      "e0": 163,
+      "spells": 11,
+      "lengths": [
+       4,
+       5,
+       6,
+       6,
+       10,
+       15,
+       15,
+       18,
+       25,
+       26,
+       33
+      ]
+     },
+     "first_e": 0,
+     "pass": true
+    }
+   }
+  },
+  "K6": {
+   "pass": true,
+   "mode": "identical",
+   "missing_from_run": [],
+   "not_in_inputs_csv": [],
+   "files_opened": 40,
+   "inputs_csv_rows": 40
+  }
+ }
+}
