@@ -1,0 +1,12 @@
+== weeks by index agreement x gold signal (parent vs gold, compounded; avg of four books) ==
+all 3 BUY (IN)               weeks  294  parent  +412%  gold   +68%   parent by book 0003:+497% 0007:+188% 0010:+508% 0029:+456%
+split 1-2 BUY, gold SELL     weeks   56  parent    +8%  gold    +4%   parent by book 0003:+4% 0007:+21% 0010:+2% 0029:+6%
+split 1-2 BUY, gold BUY      weeks   90  parent   -23%  gold   +37%   parent by book 0003:-35% 0007:-38% 0010:+1% 0029:-22%
+all 3 SELL, gold SELL        weeks   45  parent   +91%  gold   +24%   parent by book 0003:+98% 0007:+70% 0010:+96% 0029:+98%
+all 3 SELL, gold BUY         weeks  152  parent   +30%  gold   +44%   parent by book 0003:+35% 0007:+19% 0010:+9% 0029:+57%
+
+== split runs (consecutive weeks with 1 or 2 indices BUY) and how they end ==
+ends all 3 BUY   runs  13 weeks   80 (gold SELL 36, BUY 44)  parent   +99%  gold    -9%
+ends all 3 SELL  runs  14 weeks   65 (gold SELL 19, BUY 46)  parent   -59%  gold   +66%
+window end       runs   1 weeks    1 (gold SELL 1, BUY 0)  parent    +0%  gold    -6%
+total split runs 28 weeks 146
