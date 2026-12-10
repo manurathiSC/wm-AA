@@ -1,0 +1,552 @@
+<title>Parent OUT Decision</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one scroll column. Verdict table first, then one chart per claim, each with a one-line takeaway; controls (sleeve base, book) sit in a bar above the charts. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#12161d; --ink2:#454d5b; --muted:#768092; --line:#e1e4ea; --grid:#eceef2;
+  --parent:#2a78d6; --gold:#eda100; --cash:#8b93a2; --current:#454d5b; --half:#eb6834; --liq:#1baf7a; --idx:#6250d6;
+  --good:#0a8f0a; --bad:#d03b3b; --sell:rgba(237,161,0,.22); --obuy:rgba(120,134,160,.14); --accent:#eb6834;
+  --head:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1117; --surface:#161a22; --ink:#eceff4; --ink2:#b5bdca; --muted:#8892a3; --line:#272d38; --grid:#202530;
+  --parent:#3987e5; --gold:#c98500; --cash:#7b8496; --current:#b5bdca; --half:#d95926; --liq:#199e70; --idx:#9085e9;
+  --good:#2ec02e; --bad:#e66767; --sell:rgba(201,133,0,.30); --obuy:rgba(140,152,176,.14); --accent:#e8703c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1117; --surface:#161a22; --ink:#eceff4; --ink2:#b5bdca; --muted:#8892a3; --line:#272d38; --grid:#202530;
+  --parent:#3987e5; --gold:#c98500; --cash:#7b8496; --current:#b5bdca; --half:#d95926; --liq:#199e70; --idx:#9085e9;
+  --good:#2ec02e; --bad:#e66767; --sell:rgba(201,133,0,.30); --obuy:rgba(140,152,176,.14); --accent:#e8703c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:700}
+h2{font-size:clamp(20px,3vw,25px);line-height:1.2;font-weight:600}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{font-size:17px;color:var(--ink2);max-width:62ch}
+.scope{font-size:13px;color:var(--muted);max-width:75ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+section{display:flex;flex-direction:column;gap:12px;min-width:0}
+.take{font-size:15px;color:var(--ink);max-width:72ch}
+.take b{font-weight:600}
+.sub{font-size:13px;color:var(--muted);max-width:80ch}
+.n{font-variant-numeric:tabular-nums}
+/* verdict table */
+.vt{width:100%;border-collapse:collapse;font-size:14px}
+.vt th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;padding:0 12px 10px 0}
+.vt td{padding:14px 12px 14px 0;border-top:1px solid var(--line);vertical-align:top}
+.vt td:last-child,.vt th:last-child{padding-right:0}
+.vt .reg{font-family:var(--head);font-weight:600;font-size:15px;white-space:nowrap}
+.vt .reg small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:12px;white-space:normal}
+.vt tr.change td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.vt tr.change td:first-child{box-shadow:inset 3px 0 0 var(--accent);padding-left:12px}
+.tbl-scroll{overflow-x:auto}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.keep{background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--ink2)}
+.pill.chg{background:var(--accent);color:#fff}
+.pill.no{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.pill.ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.pill.mid{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink)}
+.mix{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:6px;min-width:120px}
+.mix i{display:block;height:100%}
+.alloc{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--ink2)}
+.alloc span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--c)}
+/* controls */
+.ctrl{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ctrl label{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink2);padding:6px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* charts */
+.chart{width:100%;min-width:0}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .bn{display:inline}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block;background:var(--c)}
+.legend i.ring{background:transparent;border:2px solid var(--c);border-radius:50%}
+.legend i.dot{border-radius:50%}
+.legend i.ln{height:3px;width:16px;border-radius:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.chip{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.chip .t{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.chip .t i{width:12px;height:3px;border-radius:2px;background:var(--c)}
+.chip .v{font-family:var(--head);font-size:20px;font-weight:600}
+.chip .s{font-size:12px;color:var(--ink2)}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.4;padding:7px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .08s}
+svg text{font-family:var(--body);fill:var(--ink2);font-size:11px}
+svg .ax text{fill:var(--muted)}
+svg .lab{fill:var(--ink);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+/* ledger table */
+.ld{width:100%;border-collapse:collapse;font-size:13.5px}
+.ld th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px 8px 0;font-weight:600}
+.ld td{padding:11px 10px 11px 0;border-top:1px solid var(--line);vertical-align:top}
+.ld td:first-child{font-weight:600;min-width:150px}
+.ld .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.pt{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.pt h3{margin-bottom:2px}
+.pt p{font-size:13.5px;color:var(--ink2)}
+.pt.y{border-color:var(--good)} .pt.n{border-color:var(--bad)} .pt.m{border-color:var(--gold)}
+dl.gl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px}
+dl.gl div{min-width:0}
+dl.gl dt{font-family:var(--head);font-weight:600;font-size:14px}
+dl.gl dd{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
+dl.gl code{font-size:12.5px}
+footer{font-size:12px;color:var(--muted);max-width:80ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:560px){.card{padding:14px}}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:12px">
+  <div class="kicker">AA books · tests T01–T15 combined · data to 2026-10-30</div>
+  <h1>What to do with the parent when the switch sells it</h1>
+  <p class="lede">Fifteen tests point to one change. Keep the entry rule and the OUT-BUY sleeve as they are. In the weeks the switch is OUT and gold is SELL, hold half the parent instead of mostly cash. The gain from that change came in a few short bursts, so treat it as a candidate to confirm on new weeks.</p>
+  <p class="scope">“Parent out” here means the weeks the three-index switch (Nifty 100, Midcap 100, Smallcap 100 all BUY = IN) has sold the parent. Every number is after 20.8 bps round-trip cost, on the four real parents (SCMO_0003, 0007, 0010, 0029). Window 1 is 2014-09 → 2019-01 on a rebuilt parent. Window 2 is 2019-01 → 2026-10 on the published parent.</p>
+</header>
+
+
+<!-- 0 TERMS -->
+<section>
+  <h2>Terms on this page</h2>
+  <div class="card"><dl class="gl">
+    <div><dt>Parent</dt><dd>The stock smallcase an AA book follows: SCMO_0003, 0007, 0010, 0029. Tabs labelled 0003 … 0029 pick one.</dd></div>
+    <div><dt>Hold the parent</dt><dd>Buy the parent and never switch out. The benchmark the rule tries to improve on.</dd></div>
+    <div><dt>Three-index switch</dt><dd>Weekly supertrend signals on Nifty 100, Midcap 100 and Smallcap 100. <b>IN</b> when all three are BUY, otherwise <b>OUT</b>. Decided each Friday, traded the next session.</dd></div>
+    <div><dt>Gold signal (MAUc1)</dt><dd>Weekly supertrend on MCX gold futures, BUY or SELL. It only matters while the switch is OUT.</dd></div>
+    <div><dt>Regimes</dt><dd><b>IN</b>: switch IN. <b>OUT-BUY</b>: switch OUT and gold signal BUY. <b>OUT-SELL</b>: switch OUT and gold signal SELL.</dd></div>
+    <div><dt>Sleeve</dt><dd>What the book holds instead of the parent while OUT: GOLDBEES (gold ETF) and cash (LBES, the liquid-ETF series).</dd></div>
+    <div><dt>80/20 timed sleeve</dt><dd>OUT-BUY: 80% GOLDBEES, 20% cash. OUT-SELL: 20% GOLDBEES, 80% cash. Tested as T08.</dd></div>
+    <div><dt>Fixed 50/50 sleeve</dt><dd>50% GOLDBEES, 50% cash in both OUT regimes, ignoring the gold signal. Tested as T06.</dd></div>
+    <div><dt>Today's rule</dt><dd>The logic in use now: parent when IN, the sleeve when OUT. The sleeve-base tab picks which sleeve.</dd></div>
+    <div><dt>Proposed rule</dt><dd>Today's rule with one change: in OUT-SELL hold 50% parent + 50% GOLDBEES. Called “-half” in T14.</dd></div>
+    <div><dt>“-liq”, “-idx”</dt><dd>Other OUT-SELL holdings tested: 100% cash (T14 “-liq”); cash plus each index still on BUY, in equal parts (T15 “-idx”).</dd></div>
+    <div><dt>Window 1 (2014–19)</dt><dd>2014-09-01 → 2019-01-02. No published parent NAV exists, so the parent is rebuilt from its real baskets.</dd></div>
+    <div><dt>Window 2 (2019–26)</dt><dd>2019-01-02 → 2026-10-30, on the published parent NAVs. Covers the live AA period.</dd></div>
+    <div><dt>Spell</dt><dd>An unbroken run of weeks in one regime, e.g. an OUT-SELL spell of 10 weeks.</dd></div>
+    <div><dt>Book-window</dt><dd>One parent in one window. 4 parents × 2 windows = 8; × 2 sleeve bases = 16.</dd></div>
+    <div><dt>CAGR, pp</dt><dd>Compound annual growth rate. A gap between two CAGRs is in percentage points (pp).</dd></div>
+    <div><dt>Worst fall</dt><dd>Largest peak-to-trough drop of the book (max drawdown). Calmar = CAGR ÷ worst fall; higher is better.</dd></div>
+    <div><dt>Cost</dt><dd>Every result is after 20.8 bps per round trip (10.4 bps each side), charged on every trade.</dd></div>
+    <div><dt>Holm p</dt><dd>Chance-test p-value adjusted for running several tests at once. Below 0.05 would count as beating chance.</dd></div>
+    <div><dt>T01 … T15</dt><dd>The numbered, pre-registered tests in <code>AA/tests/</code>. Study 3 is an earlier, pre-registered study.</dd></div>
+  </dl></div>
+</section>
+
+<div class="ctrl" id="ctrl">
+  <div><label>Sleeve base</label><span class="seg" id="segBase"></span></div>
+  <div><label>Book</label><span class="seg" id="segBook"></span></div>
+</div>
+
+<!-- 1 VERDICT -->
+<section>
+  <h2>The decision, regime by regime</h2>
+  <div class="card tbl-scroll" id="verdict"></div>
+  <p class="sub">The sleeve-base tab above sets which version of today's rule every table and chart below compares against: the 80/20 timed sleeve (T08) or the fixed 50/50 sleeve (T06). The verdict is the same for both.</p>
+</section>
+
+
+<!-- 2 REGIMES -->
+<section>
+  <h2>Each regime rewards a different asset</h2>
+  <p class="take" id="t1"></p>
+  <div class="card">
+    <div class="legend"><span style="--c:var(--parent)"><i></i>Parent (bar = selected book, rings = the other three)</span><span style="--c:var(--gold)"><i></i>GOLDBEES</span><span style="--c:var(--cash)"><i></i>Cash (LBES)</span><span style="--c:var(--current)"><i></i>Today's rule, <span class="bn"></span> (book's return)</span><span style="--c:var(--half)"><i></i>Proposed rule, <span class="bn"></span> (book's return)</span></div>
+    <div class="chart" id="c1"></div>
+    <p class="sub" style="margin-top:6px">Average weekly return while the regime was in force, compounded, for the book picked above. The last two bars are what each rule's book earned in those weeks, after cost and including the fills when it switches; they change with the sleeve base. Parent, gold and cash do not. Hover a bar for the cumulative return.</p>
+  </div>
+</section>
+
+<!-- 3 SCATTER -->
+<section>
+  <h2>In OUT-SELL spells the parent usually kept rising</h2>
+  <p class="take" id="t2"></p>
+  <div class="card">
+    <div class="legend" id="c2leg"></div>
+    <div class="chart" id="c2"></div>
+    <p class="sub" style="margin-top:6px">One point per OUT-SELL spell per book (8 spells × 4 books × 2 windows). Above the diagonal the parent beat GOLDBEES over the same weeks. The four books share one market, so they are not 32 independent tests.</p>
+  </div>
+</section>
+
+<!-- 4 DELTA -->
+<section>
+  <h2>Four holdings tried for the OUT-SELL weeks</h2>
+  <p class="take" id="t3"></p>
+  <div class="card">
+    <div class="ctrl" style="position:static;border:0;padding:0 0 10px"><div><label>Measure</label><span class="seg" id="segMetric"></span></div></div>
+    <div class="legend"><span style="--c:var(--liq)"><i></i>100% cash (T14 “-liq”)</span><span style="--c:var(--half)"><i></i>Half parent + half GOLDBEES (T14 “-half”)</span><span style="--c:var(--idx)"><i></i>Cash + the BUY indices (T15 “-idx”)</span><span>Each replaces only the OUT-SELL holding of today's rule, <span class="bn"></span></span></div>
+    <div class="chart" id="c3"></div>
+    <p class="sub" style="margin-top:6px" id="c3note"></p>
+  </div>
+</section>
+
+<!-- 5 GROWTH -->
+<section>
+  <h2>What the change does to the equity curve</h2>
+  <p class="take" id="t4"></p>
+  <div class="card">
+    <div class="ctrl" style="position:static;border:0;padding:0 0 10px"><div><label>Window</label><span class="seg" id="segWin"></span></div></div>
+    <div class="legend"><span style="--c:var(--parent)"><i class="ln"></i>Hold the parent</span><span style="--c:var(--current)"><i class="ln"></i>Today's rule, <span class="bn"></span></span><span style="--c:var(--half)"><i class="ln"></i>Proposed: half parent in OUT-SELL, <span class="bn"></span></span><span style="--c:var(--gold)"><i style="opacity:.5"></i>OUT-SELL weeks</span><span style="--c:var(--cash)"><i style="opacity:.5"></i>OUT-BUY weeks</span></div>
+    <div class="chart" id="c4"></div>
+    <div class="chips" id="chips"></div>
+    <p class="sub" style="margin-top:8px">Growth of 1.00 on a log scale, after cost. Hover the chart for a date.</p>
+  </div>
+</section>
+
+
+<!-- 5b WHEN -->
+<section>
+  <h2>When the gap was earned</h2>
+  <p class="take" id="t6"></p>
+  <div class="card">
+    <div class="legend"><span style="--c:var(--half)"><i class="ln"></i>Picked book: extra wealth of the proposed rule over today's rule, <span class="bn"></span></span><span style="--c:var(--ink2)"><i class="ln" style="opacity:.45"></i>The other three books</span><span style="--c:var(--gold)"><i style="opacity:.5"></i>OUT-SELL weeks</span></div>
+    <div class="two" id="c6"></div>
+    <p class="sub" style="margin-top:8px">Line = proposed-rule NAV ÷ today's-rule NAV − 1, after cost. All four books are drawn; the book picked in the Book tab is orange, and the end labels name each book. The two rules hold different things only in OUT-SELL weeks, so the line can move only there. A flat stretch means both rules earned the same. The labelled steps are the three spells with the largest gains for the picked book.</p>
+  </div>
+  <div class="card tbl-scroll">
+    <h3 style="margin-bottom:8px">Extra wealth earned in each period, all four books</h3>
+    <table class="ld" id="ptab"></table>
+    <p class="sub" style="margin-top:8px">Each cell is the proposed rule's extra wealth over today's rule gained inside that period, on the sleeve picked above. The bottom row of each window is the whole-window CAGR gap. The live AA period overlaps the rows above it.</p>
+  </div>
+  <div class="card">
+    <h3>CAGR gap left after removing the best spells</h3>
+    <div class="legend" style="margin-top:6px"><span style="--c:var(--half)"><i></i>Whole window</span><span style="--c:var(--half)"><i style="opacity:.62"></i>Without the best spell</span><span style="--c:var(--half)"><i style="opacity:.4"></i>Without the best 2</span><span style="--c:var(--half)"><i style="opacity:.22"></i>Without the best 3</span></div>
+    <div class="two" id="c7"></div>
+    <p class="sub" style="margin-top:8px">Proposed minus today's rule, CAGR in pp, <span class="bn"></span>. Removing a spell takes out the extra wealth the proposed rule earned in it, as if both rules had earned the same in those weeks. “Best” means the largest gain for that book; there are 8 OUT-SELL spells per window.</p>
+  </div>
+</section>
+
+<!-- 6 SPELLS -->
+<section>
+  <h2>Where the gain comes from, spell by spell</h2>
+  <p class="take" id="t5"></p>
+  <div class="card"><div class="two" id="c5"></div>
+    <p class="sub" style="margin-top:8px">Bar = what half-parent earned minus what today's rule earned over that OUT-SELL spell, both on the <span class="bn"></span>, in percentage points. Under each bar: P = the parent's own return over the spell, G = GOLDBEES' return, both in %, and the spell length in weeks.</p></div>
+</section>
+
+<!-- 7 FAILED IDEAS -->
+<section>
+  <h2>What did not work, so it stays out</h2>
+  <p class="take">Every attempt to <b>choose</b> which parent stocks to keep, or when to hold the parent on a different test, lost to the plain all-three-BUY switch. Half-parent works for a different reason: it is <b>exposure</b>, not selection.</p>
+  <div class="card tbl-scroll"><table class="ld" id="ld"></table></div>
+</section>
+
+<!-- 8 CONFIDENCE -->
+<section>
+  <h2>How sure we are</h2>
+  <div class="points">
+    <div class="pt y"><h3>Holds on every cut we have</h3><p>Half-parent beat today's rule in 16 of 16 book-windows, 4 books × 2 windows × 2 sleeve bases, by 2.0 to 5.8 pp CAGR. The cash-only and index variants did not.</p></div>
+    <div class="pt m"><h3>Earned in a few bursts</h3><p id="burst"></p></div>
+    <div class="pt m"><h3>Small sample, seen data</h3><p>8 OUT-SELL spells per window, 2 windows, 4 books that share one market. The idea was proposed after the windows were seen. Findings stay PROVISIONAL.</p></div>
+    <div class="pt n"><h3>Not shown to be timing skill</h3><p>Against random gold timing the best Holm-adjusted p is 0.21. The gain is the parent's own return in weeks it kept rising, not proof the signal picked those weeks.</p></div>
+    <div class="pt m"><h3>It can lose</h3><p>When the parent falls and gold rises it gives back 2–3 pp per spell (2022-05 and 2024-11 in window 2). With the 80/20 base the worst fall in window 2 is up to 1.0 pp deeper.</p></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <h3>Next steps</h3>
+    <ol class="take" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>Adopt half-parent in OUT-SELL as the one candidate change. Paper-trade it on weeks after 2026-10-30 as their signals are approved; that is the only test not on seen data.</li><li>Leave the entry rule (all three BUY) and the OUT-BUY sleeve unchanged.</li><li>Drop the liquid-only and index-holding variants.</li><li>If the forward weeks disagree, revert. The change touches only about 1 week in 9 (window 2) to 1 in 4 (window 1).</li></ol>
+  </div>
+</section>
+
+<footer>Sources: tests/T14 and tests/T15 evidence (headline runs, 20.8 bps, LBES cash), AA/CLAUDE.md summaries of T03–T13. Parent, GOLDBEES and cash returns by regime are computed from the stored daily NAVs, the approved GOLDBEES and LBES files and each test's decision log; regime weeks run from one trade session to the next. Regenerate from the evidence folders; chart numbers are computed from those files. Figures quoted in text and in the table of failed ideas come from the test write-ups.</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+/*DATA*/
+/*GAPDATA*/
+const BOOKS=['SCMO_0003','SCMO_0007','SCMO_0010','SCMO_0029'];
+const BK={SCMO_0003:'0003',SCMO_0007:'0007',SCMO_0010:'0010',SCMO_0029:'0029'};
+const WN={w1:'Window 1 · 2014-09 → 2019-01',w2:'Window 2 · 2019-01 → 2026-10'};
+const st={base:'80',book:'SCMO_0003',metric:'cagr',win:'w2'};
+const BN=()=>st.base==='80'?'80/20 timed sleeve':'fixed 50/50 sleeve';const BS=()=>st.base==='80'?'80/20':'50/50';
+function updBN(){document.querySelectorAll('.bn').forEach(e=>e.textContent=BN());}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const V=n=>`var(--${n})`;
+const f1=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1);
+const f2=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(2);
+const pc=x=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'%';
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{
+  const t=e.target.closest&&e.target.closest('[data-tip]');
+  if(t){tip.innerHTML=t.getAttribute('data-tip');tip.style.opacity=1;
+    const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;
+    if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px';}
+  else tip.style.opacity=0;});
+
+/* ---------- verdict table ---------- */
+function mixbar(parts){return `<div class="mix">${parts.map(p=>`<i style="flex:${p[1]};background:var(--${p[0]})"></i>`).join('')}</div>`}
+function alloc(parts){return `<div class="alloc">${parts.map(p=>`<span style="--c:var(--${p[0]})">${p[2]} ${p[1]}%</span>`).join('')}</div>`}
+function verdict(){
+  const a=D.w1.decisions,b=D.w2.decisions;const t1=a.IN+a['OUT-BUY']+a['OUT-SELL'],t2=b.IN+b['OUT-BUY']+b['OUT-SELL'];
+  const OB=st.base==='80'?[['gold',80,'GOLDBEES'],['cash',20,'Cash']]:[['gold',50,'GOLDBEES'],['cash',50,'Cash']],OS=st.base==='80'?[['gold',20,'GOLDBEES'],['cash',80,'Cash']]:[['gold',50,'GOLDBEES'],['cash',50,'Cash']];
+  const sh=(k)=>`${Math.round(100*a[k]/t1)}% / ${Math.round(100*b[k]/t2)}%`;
+  const row=(cls,name,sub,share,now,prop,pill,ev)=>`<tr class="${cls}"><td class="reg">${name}<small>${sub}</small></td><td class="n">${share}</td><td>${now}</td><td>${prop}</td><td>${pill}</td><td style="font-size:13px;color:var(--ink2)">${ev}</td></tr>`;
+  document.getElementById('verdict').innerHTML=`<table class="vt"><thead><tr><th>Regime</th><th>Share of weeks<br>2014–19 / 2019–26</th><th>Today's rule<br><span style="text-transform:none;letter-spacing:0">${BN()}</span></th><th>Proposed rule<br><span style="text-transform:none;letter-spacing:0">${BN()}</span></th><th>Call</th><th>Why</th></tr></thead><tbody>
+  ${row('','IN','all three index signals BUY',sh('IN'),alloc([['parent',100,'Parent']]),alloc([['parent',100,'Parent']]),'<span class="pill keep">Keep</span>','2-of-3 entry (T13) and the stock-share rule (T10) did worse than all-three.')}
+  ${row('','OUT-BUY','switch OUT, gold BUY',sh('OUT-BUY'),alloc(OB),alloc(OB),'<span class="pill keep">Keep</span>','This is where the switch earns its keep in window 2: parent −0.4% to −37%, gold +109%. In window 1 it cost. No test supports a change.')}
+  ${row('change','OUT-SELL','switch OUT, gold SELL',sh('OUT-SELL'),alloc(OS),alloc([['parent',50,'Parent'],['gold',50,'GOLDBEES']]),'<span class="pill chg">Change</span>','Parent beat GOLDBEES over these weeks in all 8 book-windows, and half-parent beat today’s rule in 16 of 16. The gain came in a few short bursts (see “When the gap was earned”).')}
+  </tbody></table>`;
+}
+
+/* ---------- controls ---------- */
+function seg(id,opts,key,cb){const el=document.getElementById(id);
+  el.innerHTML=opts.map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${st[key]===o[0]}">${o[1]}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;
+    el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===st[key]));cb();};}
+
+/* ---------- svg helpers ---------- */
+function W(id){return Math.max(280,document.getElementById(id).clientWidth)}
+function yticks(lo,hi,n){const span=hi-lo,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw)));const step=[1,2,2.5,5,10].map(s=>s*mag).find(s=>s>=raw);
+  const t=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)t.push(+v.toFixed(10));return {t,step};}
+
+/* ---------- chart 1: assets by regime ---------- */
+function regStats(w,bk){const r=D[w].books[bk].reg;return r;}
+function c1(){
+  const el=document.getElementById('c1'),w=W('c1');const regs=['IN','OUT-BUY','OUT-SELL'],wins=['w1','w2'];
+  const mob=w<560;const H=mob?330:300,m={l:44,r:8,t:26,b:46};
+  const si=BOOKS.indexOf(st.book);const P=[];regs.forEach(r=>wins.forEach(win=>{
+    const per=BOOKS.map(b=>{const x=D[win].books[b].reg[r];return {wk:x.weeks,p:x.parent,g:x.gold,c:x.cash,rt:x['r_'+st.base+'-orig'],rh:x['r_'+st.base+'-half']}});
+    const gw=(cum,wk)=>Math.pow(1+cum,1/wk)-1;
+    P.push({r,win,weeks:per[0].wk,
+      p:BOOKS.map((b,i)=>({b,v:gw(per[i].p,per[i].wk)*100,cum:per[i].p})),
+      g:gw(per[si].g,per[si].wk)*100,gc:per[si].g,
+      c:gw(per[si].c,per[si].wk)*100,cc:per[si].c,
+      t:gw(per[si].rt,per[si].wk)*100,tc:per[si].rt,h:gw(per[si].rh,per[si].wk)*100,hc:per[si].rh});}));
+  const all=P.flatMap(x=>[...x.p.map(q=>q.v),x.g,x.c,x.t,x.h]);const lo=Math.min(-.1,Math.min(...all)*1.15),hi=Math.max(...all)*1.1;
+  const {t}=yticks(lo,hi,5);const yy=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  const pw=(w-m.l-m.r)/3;let s=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Average weekly return of parent, GOLDBEES and cash in each regime and window">`;
+  t.forEach(v=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${yy(v)}" y2="${yy(v)}" stroke="${V(v===0?'ink2':'grid')}" stroke-width="${v===0?1:1}" opacity="${v===0?.5:1}"/><text x="${m.l-6}" y="${yy(v)+4}" text-anchor="end" class="ax" style="fill:var(--muted)">${v.toFixed(1)}%</text>`});
+  const names={'IN':'IN','OUT-BUY':'OUT-BUY','OUT-SELL':'OUT-SELL'};
+  regs.forEach((r,ri)=>{const x0=m.l+ri*pw;
+    if(r==='OUT-SELL')s+=`<rect x="${x0+2}" y="${m.t-4}" width="${pw-4}" height="${H-m.t-m.b+8}" rx="6" style="fill:var(--sell)"/>`;
+    s+=`<text x="${x0+pw/2}" y="${H-8}" text-anchor="middle" class="lab" style="font-size:12px">${names[r]}</text>`;
+    wins.forEach((win,wi)=>{const d=P.find(q=>q.r===r&&q.win===win);const gx=x0+pw*(wi*.5)+pw*.05,gw_=pw*.4;
+      const bw=Math.min(18,gw_/5.6),gap=Math.max(2,bw*.15);const bx=gx+(gw_-(5*bw+4*gap))/2;
+      const pm=d.p[si].v;
+      const bar=(x,v,col,tipx)=>`<rect x="${x}" y="${v>=0?yy(v):yy(0)}" width="${bw}" height="${Math.max(1,Math.abs(yy(v)-yy(0)))}" rx="3" style="fill:var(--${col})" data-tip="${tipx}"/>`;
+      s+=bar(bx,pm,'parent',`<b>Parent ${BK[st.book]}</b> · ${win==='w1'?'2014–19':'2019–26'} · ${r}<br>${d.weeks} weeks · cumulative ${pc(d.p[si].cum)}`);
+      d.p.forEach((q,i)=>{if(i===si)return;s+=`<circle cx="${bx+bw/2}" cy="${yy(q.v)}" r="3.2" style="fill:var(--surface);stroke:var(--parent)" stroke-width="1.6" opacity=".6" data-tip="<b>${BK[q.b]}</b> parent<br>${pc(q.cum)} over ${d.weeks} weeks"/>`});
+      s+=bar(bx+bw+gap,d.g,'gold',`<b>GOLDBEES</b> · ${win==='w1'?'2014–19':'2019–26'} · ${r}<br>${d.weeks} weeks · cumulative ${pc(d.gc)}`);
+      s+=bar(bx+2*(bw+gap),d.c,'cash',`<b>Cash</b> · ${win==='w1'?'2014–19':'2019–26'} · ${r}<br>cumulative ${pc(d.cc)}`);
+      const bn=st.base==='80'?'80/20 timed':'fixed 50/50';
+      s+=bar(bx+3*(bw+gap),d.t,'current',`<b>Today's rule</b> (${bn}) · ${win==='w1'?'2014–19':'2019–26'} · ${r}<br>cumulative ${pc(d.tc)} over ${d.weeks} weeks, after cost`);
+      s+=bar(bx+4*(bw+gap),d.h,'half',`<b>Proposed: half parent in OUT-SELL</b> (${bn}) · ${win==='w1'?'2014–19':'2019–26'} · ${r}<br>cumulative ${pc(d.hc)} over ${d.weeks} weeks, after cost`);
+      s+=`<text x="${gx+gw_/2}" y="${H-m.b+14}" text-anchor="middle" style="fill:var(--muted)">${win==='w1'?(mob?'14–19':'2014–19'):(mob?'19–26':'2019–26')}${mob?'':' · '+d.weeks+' wks'}</text>`;});});
+  el.innerHTML=s+'</svg>';
+}
+
+/* ---------- chart 2: scatter ---------- */
+function c2(){
+  const el=document.getElementById('c2'),w=W('c2');const sz=Math.min(w,560);const H=Math.round(sz*.82),m={l:44,r:12,t:12,b:40};
+  const pts=[];['w1','w2'].forEach(win=>BOOKS.forEach(b=>D[win].books[b].spells.forEach(sp=>pts.push({win,b,x:sp.goldbees_return*100,y:sp.parent_return*100,wk:sp.weeks,d:sp.first_decision}))));
+  const lo=Math.floor(Math.min(...pts.map(p=>Math.min(p.x,p.y)))/5)*5,hi=Math.ceil(Math.max(...pts.map(p=>Math.max(p.x,p.y)))/5)*5;
+  const xs=v=>m.l+(v-lo)/(hi-lo)*(sz-m.l-m.r),ys=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  const {t}=yticks(lo,hi,6);let s=`<svg viewBox="0 0 ${sz} ${H}" style="max-width:${sz}px;margin:0 auto" role="img" aria-label="Parent return against GOLDBEES return over each OUT-SELL spell">`;
+  s+=`<polygon points="${xs(lo)},${ys(hi)} ${xs(lo)},${ys(lo)} ${xs(hi)},${ys(hi)}" style="fill:var(--parent)" opacity=".07"/>`;
+  t.forEach(v=>{s+=`<line x1="${m.l}" x2="${sz-m.r}" y1="${ys(v)}" y2="${ys(v)}" style="stroke:var(--grid)"/><line y1="${m.t}" y2="${H-m.b}" x1="${xs(v)}" x2="${xs(v)}" style="stroke:var(--grid)"/>
+   <text x="${m.l-6}" y="${ys(v)+4}" text-anchor="end" style="fill:var(--muted)">${v}%</text><text x="${xs(v)}" y="${H-m.b+15}" text-anchor="middle" style="fill:var(--muted)">${v}%</text>`});
+  s+=`<line x1="${xs(lo)}" y1="${ys(lo)}" x2="${xs(hi)}" y2="${ys(hi)}" style="stroke:var(--ink2)" stroke-dasharray="4 4"/>`;
+  s+=`<text x="${m.l+8}" y="${m.t+16}" class="lab" style="fill:var(--parent)">Parent did better ↑</text><text x="${sz-m.r-6}" y="${H-m.b-8}" text-anchor="end" class="lab" style="fill:var(--ink2)">GOLDBEES did better ↓</text>`;
+  s+=`<text x="${(m.l+sz-m.r)/2}" y="${H-4}" text-anchor="middle">GOLDBEES return over the spell</text><text transform="translate(11 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">Parent return over the spell</text>`;
+  pts.sort((a,b)=>(a.b===st.book)-(b.b===st.book));pts.forEach(p=>{const sel=p.b===st.book,rr=sel?6:3.6,op=sel?1:.35;const tp=`<b>${BK[p.b]}</b> · spell from ${p.d} (${p.wk}w)<br>parent ${pc(p.y/100)} · GOLDBEES ${pc(p.x/100)}`;
+    s+= p.win==='w1'?`<circle cx="${xs(p.x)}" cy="${ys(p.y)}" r="${rr}" opacity="${op}" style="fill:var(--surface);stroke:var(--parent)" stroke-width="1.8" data-tip="${tp}"/>`:`<circle cx="${xs(p.x)}" cy="${ys(p.y)}" r="${rr}" opacity="${op}" style="fill:var(--parent);stroke:var(--surface)" stroke-width="1.5" data-tip="${tp}"/>`});
+  el.innerHTML=s+'</svg>';
+  const sw=(st_)=>`<svg width="14" height="14" viewBox="0 0 14 14" style="flex:none">${st_}</svg>`;
+  document.getElementById('c2leg').innerHTML=`<span>${sw('<circle cx="7" cy="7" r="5" style="fill:var(--surface);stroke:var(--parent)" stroke-width="2"/>')}Hollow = window 1, 2014–19</span>`+
+    `<span>${sw('<circle cx="7" cy="7" r="5.5" style="fill:var(--parent)"/>')}Filled = window 2, 2019–26</span>`+
+    `<span>${sw('<circle cx="7" cy="7" r="5.5" style="fill:var(--parent)"/>')}Large, dark = book ${BK[st.book]} (picked in the Book tab)</span>`+
+    `<span>${sw('<circle cx="7" cy="7" r="3.5" style="fill:var(--parent)" opacity=".35"/>')}Small, faded = the other three books</span>`;
+  const n1=pts.filter(p=>p.win==='w1'&&p.y>p.x).length,n2=pts.filter(p=>p.win==='w2'&&p.y>p.x).length;
+  const b1=pts.filter(p=>p.b===st.book&&p.win==='w1'&&p.y>p.x).length,b2=pts.filter(p=>p.b===st.book&&p.win==='w2'&&p.y>p.x).length;
+  document.getElementById('t2').innerHTML=`Book ${BK[st.book]} (large points): the parent beat GOLDBEES in <b>${b1} of 8</b> spells in window 1 and <b>${b2} of 8</b> in window 2. Across all four books: <b>${n1+n2} of ${pts.length}</b> (${n1} of 32 and ${n2} of 32). Added up over all OUT-SELL weeks, it beat GOLDBEES in <b>all 8 book-windows</b>. The switch and the gold signal both said “defend” while the parent was still climbing.`;
+}
+
+/* ---------- chart 3: delta bars ---------- */
+function c3(){
+  const el=document.getElementById('c3'),w=W('c3');const mob=w<620;const cols=mob?1:2;const pw=(w-(cols-1)*24)/cols,H=230,m={l:40,r:6,t:14,b:30};
+  const vk=['liq','half','idx'],isC=st.metric==='cagr';
+  const val=(win,b,k)=>{const S=D[win].books[b].stats;return isC?S[st.base+'-'+k].cagr-S[st.base+'-orig'].cagr:S[st.base+'-'+k].dd-S[st.base+'-orig'].dd};
+  const all=['w1','w2'].flatMap(win=>BOOKS.flatMap(b=>vk.map(k=>val(win,b,k))));
+  const lo=Math.min(-1,Math.floor(Math.min(...all)*1.1)),hi=Math.max(1,Math.ceil(Math.max(...all)*1.1));const {t}=yticks(lo,hi,5);
+  const yy=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);let out='';
+  ['w1','w2'].forEach(win=>{
+    let s=`<svg viewBox="0 0 ${pw} ${H}" role="img" aria-label="${WN[win]}: change vs today's rule, ${BN()}">`;
+    t.forEach(v=>{s+=`<line x1="${m.l}" x2="${pw-m.r}" y1="${yy(v)}" y2="${yy(v)}" style="stroke:var(--${v===0?'ink2':'grid'})" opacity="${v===0?.6:1}"/><text x="${m.l-6}" y="${yy(v)+4}" text-anchor="end" style="fill:var(--muted)">${v}</text>`});
+    const gw=(pw-m.l-m.r)/4;
+    BOOKS.forEach((b,i)=>{const gx=m.l+i*gw,bw=Math.min(22,gw/4);const bx=gx+(gw-(3*bw+4))/2;
+      vk.forEach((k,j)=>{const v=val(win,b,k);const x=bx+j*(bw+2);
+        s+=`<rect x="${x}" y="${v>=0?yy(v):yy(0)}" width="${bw}" height="${Math.max(1,Math.abs(yy(v)-yy(0)))}" rx="3" style="fill:var(--${k})" data-tip="<b>${BK[b]} · ${({liq:'100% cash',half:'half parent + GOLDBEES',idx:'cash + BUY indices'})[k]}</b><br>${f2(v)} pp ${isC?'CAGR':'worst fall'} vs today's rule (${BN()})<br>${isC?'CAGR':'max drawdown'} ${(D[win].books[b].stats[st.base+'-'+k][isC?'cagr':'dd']).toFixed(1)}% vs ${(D[win].books[b].stats[st.base+'-orig'][isC?'cagr':'dd']).toFixed(1)}%"/>`;
+        if(k==='half')s+=`<text x="${x+bw/2}" y="${v>=0?yy(v)-4:yy(v)+12}" text-anchor="middle" class="lab" style="font-size:10.5px">${f1(v)}</text>`;});
+      s+=`<text x="${gx+gw/2}" y="${H-10}" text-anchor="middle" style="fill:var(--muted)">${BK[b]}</text>`;});
+    out+=`<div style="min-width:0"><h3 style="margin-bottom:4px">${WN[win]}</h3><p class="sub" style="margin-bottom:4px">Change vs today's rule, ${BN()}</p>${s}</svg></div>`;});
+  el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:24px">${out}</div>`;
+  const h=['w1','w2'].flatMap(win=>BOOKS.map(b=>val(win,b,'half')));
+  const l=['w1','w2'].flatMap(win=>BOOKS.map(b=>val(win,b,'liq'))),ix=['w1','w2'].flatMap(win=>BOOKS.map(b=>D[win].books[b].stats[st.base+'-idx'][isC?'cagr':'dd']-D[win].books[b].stats[st.base+'-half'][isC?'cagr':'dd']));
+  document.getElementById('c3note').textContent=isC?`Bars are CAGR in percentage points above today's rule (${st.base==='80'?'80/20 timed sleeve':'fixed 50/50 sleeve'}). Half-parent: ${f1(Math.min(...h))} to ${f1(Math.max(...h))} pp, positive in ${h.filter(x=>x>0).length} of 8 book-windows. Cash-only: ${f2(Math.min(...l))} to ${f2(Math.max(...l))}. Cash + indices sits ${f1(Math.min(...ix))} to ${f1(Math.max(...ix))} pp from half-parent. Labels show half-parent.`:`Bars are the change in worst peak-to-trough fall against today's rule (${BN()}), in percentage points; above zero is a shallower fall. Half-parent: ${f2(Math.min(...h))} to ${f2(Math.max(...h))} pp. It cuts the fall in window 1 and is level or up to 1.0 pp deeper in window 2.`;
+  document.getElementById('t3').innerHTML=`<b>Half parent + half GOLDBEES is the only one that helps.</b> Holding only cash in OUT-SELL lost CAGR in every book-window. Adding the BUY indices to cash recovered little and never matched half-parent. The cost of half-parent is mostly drawdown in window 2.`;
+}
+
+/* ---------- chart 4: growth ---------- */
+function c4(){
+  const el=document.getElementById('c4'),w=W('c4');const B=D[st.win].books[st.book],S=B.series,H=Math.round(Math.min(380,Math.max(260,w*.5))),m={l:44,r:w<560?84:140,t:10,b:26};
+  const keys=[['hold_parent','parent','Hold parent'],[st.base+'-orig','current',w<560?'Today':'Today '+BS()],[st.base+'-half','half',w<560?'Proposed':'Proposed '+BS()]];
+  const dts=S.dates.map(d=>new Date(d).getTime());const x0=dts[0],x1=dts[dts.length-1];
+  const all=keys.flatMap(k=>S[k[0]]);const lo=Math.min(...all),hi=Math.max(...all);const L=Math.log;
+  const lo2=Math.pow(2,Math.floor(L(lo*.97)/L(2))),hi2=Math.pow(2,Math.ceil(L(hi*1.03)/L(2)));
+  const xs=t=>m.l+(t-x0)/(x1-x0)*(w-m.l-m.r),ys=v=>m.t+(L(hi2)-L(v))/(L(hi2)-L(lo2))*(H-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Growth of 1 for hold-parent, today's rule and half-parent">`;
+  for(let v=lo2;v<=hi2*1.001;v*=2){s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${ys(v)}" y2="${ys(v)}" style="stroke:var(--grid)"/><text x="${m.l-6}" y="${ys(v)+4}" text-anchor="end" style="fill:var(--muted)">${v<1?v.toFixed(2):v}×</text>`;}
+  const y0=new Date(x0).getFullYear(),y1=new Date(x1).getFullYear();const step=(y1-y0)>5?2:1;
+  for(let y=y0+1;y<=y1;y+=step){const t=new Date(y+'-01-01').getTime();if(t>x0&&t<x1)s+=`<text x="${xs(t)}" y="${H-8}" text-anchor="middle" style="fill:var(--muted)">${y}</text><line x1="${xs(t)}" x2="${xs(t)}" y1="${H-m.b}" y2="${H-m.b+4}" style="stroke:var(--muted)"/>`;}
+  B.bands.forEach(b=>{if(b.reg==='IN')return;const a=Math.max(x0,new Date(b.a).getTime()),e=Math.min(x1,new Date(b.b).getTime());
+    s+=`<rect x="${xs(a)}" y="${m.t}" width="${Math.max(1.5,xs(e)-xs(a))}" height="${H-m.t-m.b}" style="fill:var(--${b.reg==='OUT-SELL'?'sell':'obuy'})" data-tip="<b>${b.reg}</b> · ${b.weeks} weeks<br>${b.a} → ${b.b}"/>`;});
+  keys.forEach(k=>{const pts=S[k[0]].map((v,i)=>`${xs(dts[i]).toFixed(1)},${ys(v).toFixed(1)}`).join(' ');
+    s+=`<polyline points="${pts}" fill="none" style="stroke:var(--${k[1]})" stroke-width="${k[1]==='half'?2.4:2}" stroke-linejoin="round" ${k[1]==='current'?'':''}/>`;});
+  // end labels (nudge to avoid overlap)
+  const ends=keys.map(k=>({k,y:ys(S[k[0]][S[k[0]].length-1]),v:S[k[0]][S[k[0]].length-1]})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+  ends.forEach(e=>{s+=`<text x="${w-m.r+6}" y="${e.y+4}" class="lab" style="fill:var(--${e.k[1]==='current'?'ink':e.k[1]});font-size:11.5px">${e.k[2]} ${e.v.toFixed(1)}×</text>`});
+  s+=`<line id="xh" y1="${m.t}" y2="${H-m.b}" style="stroke:var(--ink2)" stroke-dasharray="3 3" opacity="0"/><rect id="hit" x="${m.l}" y="${m.t}" width="${w-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/>`;
+  el.innerHTML=s+'</svg>';
+  const svg=el.querySelector('svg'),hit=svg.querySelector('#hit'),xh=svg.querySelector('#xh');
+  const mv=ev=>{const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*(w/r.width);let t=x0+(px-m.l)/(w-m.l-m.r)*(x1-x0);let bi=0,bd=1e18;dts.forEach((d,i)=>{const dd=Math.abs(d-t);if(dd<bd){bd=dd;bi=i}});
+    xh.setAttribute('x1',xs(dts[bi]));xh.setAttribute('x2',xs(dts[bi]));xh.setAttribute('opacity',1);
+    hit.setAttribute('data-tip',`<b>${S.dates[bi]}</b><br>Hold parent ${S.hold_parent[bi].toFixed(2)}×<br>Today's rule (${BS()}) ${S[st.base+'-orig'][bi].toFixed(2)}×<br>Proposed (${BS()}) ${S[st.base+'-half'][bi].toFixed(2)}×`);};
+  hit.addEventListener('mousemove',mv);hit.addEventListener('mouseleave',()=>xh.setAttribute('opacity',0));
+  const SS=B.stats,chip=(n,c,k)=>{const x=SS[k];return `<div class="chip" style="--c:var(--${c})"><div class="t"><i></i>${n}</div><div class="v n">${x.cagr.toFixed(1)}% <span style="font-size:13px;font-weight:500;color:var(--ink2)">CAGR</span></div><div class="s n">Worst fall ${x.dd.toFixed(1)}% · Calmar ${x.calmar.toFixed(2)}</div></div>`};
+  document.getElementById('chips').innerHTML=chip('Hold the parent','parent','hold_parent')+chip('Today’s rule · '+BN(),'current',st.base+'-orig')+chip('Proposed: half parent in OUT-SELL · '+BN(),'half',st.base+'-half');
+  const hp=['w1','w2'].map(win=>BOOKS.map(b=>D[win].books[b].stats));
+  const dif=(win,k)=>hp[win].map(S=>S[st.base+'-orig'].cagr-S.hold_parent.cagr);
+  const a=dif(0),b=dif(1);const ddw=hp[1].map(S=>S.hold_parent.dd-S[st.base+'-orig'].dd),ddw1=hp[0].map(S=>S.hold_parent.dd-S[st.base+'-orig'].dd);
+  document.getElementById('t4').innerHTML=`Context first: against simply holding the parent, today's rule (${BN()}) gave up <b>${(-Math.max(...a)).toFixed(1)} to ${(-Math.min(...a)).toFixed(1)} pp</b> of CAGR in window 1 and earned <b>${Math.min(...b).toFixed(1)} to ${Math.max(...b).toFixed(1)} pp</b> more in window 2, with a worst fall of about 15–24% instead of 16–55%. The switch is insurance whose price depends on the era. The proposed change keeps the insurance in OUT-BUY and trims its cost in the weeks where the parent was still rising.`;
+}
+
+/* ---------- chart 5: spells ---------- */
+function c5(){
+  const el=document.getElementById('c5');let out='';let tot={};
+  ['w1','w2'].forEach(win=>{const w=Math.max(280,(el.clientWidth-(el.clientWidth>700?20:0))/(el.clientWidth>700?2:1));const sp=D[win].books[st.book].spells;
+    const g=sp.map(x=>(x['ret_'+st.base+'-half']-x['ret_'+st.base+'-orig'])*100);tot[win]=g.reduce((a,b)=>a+b,0);
+    const H=250,m={l:40,r:6,t:14,b:56};const lo=Math.min(-4,Math.floor(Math.min(...g)-1)),hi=Math.max(4,Math.ceil(Math.max(...g)+1));const {t}=yticks(lo,hi,5);
+    const yy=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);const gw=(w-m.l-m.r)/sp.length;
+    let s=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="${WN[win]} gain per OUT-SELL spell">`;
+    t.forEach(v=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${yy(v)}" y2="${yy(v)}" style="stroke:var(--${v===0?'ink2':'grid'})" opacity="${v===0?.6:1}"/><text x="${m.l-6}" y="${yy(v)+4}" text-anchor="end" style="fill:var(--muted)">${v}</text>`});
+    sp.forEach((x,i)=>{const v=g[i],bw=Math.min(30,gw*.6),cx=m.l+gw*(i+.5);
+      s+=`<rect x="${cx-bw/2}" y="${v>=0?yy(v):yy(0)}" width="${bw}" height="${Math.max(1,Math.abs(yy(v)-yy(0)))}" rx="3" style="fill:var(--half)" data-tip="<b>Spell ${i+1}</b> · from ${x.first_decision} · ${x.weeks} weeks<br>half parent ${pc(x['ret_'+st.base+'-half'])} vs today's rule (${BS()}) ${pc(x['ret_'+st.base+'-orig'])}<br>parent ${pc(x.parent_return)} · GOLDBEES ${pc(x.goldbees_return)}"/>
+      <text x="${cx}" y="${v>=0?yy(v)-4:yy(v)+12}" text-anchor="middle" class="lab" style="font-size:10.5px">${f1(v)}</text>
+      <text x="${cx}" y="${H-m.b+14}" text-anchor="middle" style="fill:var(--parent);font-size:10.5px">P ${Math.round(x.parent_return*100)}</text>
+      <text x="${cx}" y="${H-m.b+27}" text-anchor="middle" style="fill:var(--gold);font-size:10.5px;font-weight:600">G ${Math.round(x.goldbees_return*100)}</text>
+      <text x="${cx}" y="${H-m.b+42}" text-anchor="middle" style="fill:var(--muted);font-size:10px">${x.weeks}w</text>`;});
+    out+=`<div style="min-width:0"><h3 style="margin-bottom:4px">${WN[win]} · sum ${f1(tot[win])} pp</h3><p class="sub" style="margin-bottom:4px">Proposed minus today's rule, ${BN()}</p>${s}</svg></div>`;});
+  el.innerHTML=out;
+  const s1=D.w1.books[st.book].spells.filter(x=>x['ret_'+st.base+'-half']>x['ret_'+st.base+'-orig']).length,s2=D.w2.books[st.book].spells.filter(x=>x['ret_'+st.base+'-half']>x['ret_'+st.base+'-orig']).length;
+  document.getElementById('t5').innerHTML=`For book ${BK[st.book]} on the ${BN()}, the change gains in <b>${s1} of 8 spells</b> in window 1 and <b>${s2} of 8</b> in window 2. Gains come where the parent rose (P) while GOLDBEES lagged (G). It gives back where the parent fell and gold rose. In window 2 one 10-week spell (2021-01) and one 4-week spell (2026-03) account for most of the gain, so the result leans on a few episodes.`;
+}
+
+/* ---------- failed ideas table ---------- */
+function ledger(){
+  const rows=[
+   ['Hold only stocks whose own cap-band index is BUY','Study 3 (2021-26)','Return against the whole-book switch −2.5, −0.4, +2.1, +3.0 pp; needed ≥3 books incl. 0044, 0045','no','Rejected'],
+   ['Production stock-share rule: hold if ≥60% of held stocks sit in a BUY band','T10 (2019–26)','CAGR vs the three-index switch −0.4, −3.6, −2.0, −3.8 pp; Calmar worse in 4 of 4','no','Fails'],
+   ['Enter on 2-of-3 BUY instead of all 3','T13 (2014–19)','CAGR vs all-three −1.2, +2.1, −3.5, −2.7 pp; worst fall deeper in 3 of 4','no','Fails'],
+   ['Stock-level filter on parent stocks during SELL (EMA/SMA/SuperTrend)','T04, T05 (SCMO_0003)','Earn 17–22% vs the full switch’s 28.5%; no filter passes both pre-registered criteria','no','Fails'],
+   ['Parent’s own 65-day momentum de-risk','T01','Fails all three pre-registered tests; worse than holding in 2021-26','no','Refuted'],
+   ['OUT-SELL: 100% liquid ETF','T14 “-liq”','CAGR −0.04 to −1.79 pp in 16 of 16 book-windows; no timing signal','no','Worse'],
+   ['OUT-SELL: cash + each BUY index in equal parts','T15 “-idx”','4 of 16 comparisons pass; 3.0 to 6.0 pp behind half-parent; 2019–26 pass rests on one 10-week stretch','no','Not better'],
+   ['Time gold inside the sleeve with the MAUc1 signal','T08, T09','No better than random gold timing (percentiles ~61 to 62); not the question here','mid','Unproven'],
+   ['OUT-SELL: half parent + half GOLDBEES','T14 “-half”','+2.0 to +5.8 pp CAGR vs today’s rule in 16 of 16 (both sleeves); not shown to beat chance (Holm p ≥ 0.21)','ok','Candidate']];
+  document.getElementById('ld').innerHTML=`<thead><tr><th>Idea</th><th>Test</th><th>Result</th><th>Verdict</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td><td><span class="pill ${r[3]}">${r[4]}</span></td></tr>`).join('')}</tbody>`;
+}
+
+function t1(){
+  const g=(win,r)=>D[win].books[st.book].reg[r];
+  document.getElementById('t1').innerHTML=`<b>IN:</b> the parent earns far more than anything else, so hold it. <b>OUT-BUY:</b> in window 2 GOLDBEES made ${pc(g('w2','OUT-BUY').gold)} while the parent lost ${Math.abs(g('w2','OUT-BUY').parent*100).toFixed(1)}% (book ${BK[st.book]}); in window 1 the parent gained ${Math.abs(g('w1','OUT-BUY').parent*100).toFixed(1)}% and GOLDBEES ${pc(g('w1','OUT-BUY').gold)}. <b>OUT-SELL:</b> GOLDBEES was not the winner in either window; the parent beat it in every book, here ${pc(g('w1','OUT-SELL').parent)} vs ${pc(g('w1','OUT-SELL').gold)} (window 1) and ${pc(g('w2','OUT-SELL').parent)} vs ${pc(g('w2','OUT-SELL').gold)} (window 2). That is the one cell where today's rule holds the wrong thing. With the ${st.base==='80'?'80/20 timed':'fixed 50/50'} sleeve, today's rule earned <b>${pc(g('w1','OUT-SELL')['r_'+st.base+'-orig'])}</b> over those weeks against <b>${pc(g('w1','OUT-SELL')['r_'+st.base+'-half'])}</b> for half-parent in window 1, and <b>${pc(g('w2','OUT-SELL')['r_'+st.base+'-orig'])}</b> against <b>${pc(g('w2','OUT-SELL')['r_'+st.base+'-half'])}</b> in window 2.`;
+}
+
+
+/* ---------- chart 6: extra wealth over time ---------- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mlab=d=>{const x=new Date(d);return MON[x.getMonth()]+' '+x.getFullYear()};
+function c6(){
+  const el=document.getElementById('c6');const wide=el.clientWidth>700;const pw=Math.max(280,(el.clientWidth-(wide?20:0))/(wide?2:1));let out='';
+  ['w1','w2'].forEach(win=>{const o=G[win][st.base][st.book];const H=280,m={l:40,r:86,t:46,b:24};
+    const dts=o.d.map(x=>new Date(x).getTime()),x0=dts[0],x1=dts[dts.length-1];
+    const ally=BOOKS.flatMap(b=>G[win][st.base][b].y);const lo=Math.min(-2,Math.floor(Math.min(...ally)-2)),hi=Math.ceil(Math.max(...ally)+4);const {t}=yticks(lo,hi,5);
+    const xs=v=>m.l+(v-x0)/(x1-x0)*(pw-m.l-m.r),ys=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+    let s=`<svg viewBox="0 0 ${pw} ${H}" role="img" aria-label="${WN[win]}: extra wealth of the proposed rule over time">`;
+    t.forEach(v=>{s+=`<line x1="${m.l}" x2="${pw-m.r}" y1="${ys(v)}" y2="${ys(v)}" style="stroke:var(--${v===0?'ink2':'grid'})" opacity="${v===0?.6:1}"/><text x="${m.l-6}" y="${ys(v)+4}" text-anchor="end" style="fill:var(--muted)">${v}%</text>`});
+    const y0=new Date(x0).getFullYear(),y1=new Date(x1).getFullYear();
+    for(let y=y0+1;y<=y1;y++){const tt=new Date(y+'-01-01').getTime();if(tt>x0&&tt<x1&&(win==='w1'||y%2===0||pw>600))s+=`<text x="${xs(tt)}" y="${H-6}" text-anchor="middle" style="fill:var(--muted)">${y}</text>`;}
+    const best=[...o.sp].sort((a,b)=>b.v-a.v).slice(0,3).map(x=>x.s);const labs=[];
+    o.sp.forEach(x=>{const a=new Date(x.a).getTime(),b=new Date(x.b).getTime();
+      s+=`<rect x="${xs(a)}" y="${m.t}" width="${Math.max(2,xs(b)-xs(a))}" height="${H-m.t-m.b}" style="fill:var(--sell)" data-tip="<b>OUT-SELL spell from ${x.s}</b> · ${x.wk} weeks<br>extra wealth ${f1(x.v)}% in this spell<br>CAGR gap without it: ${f2(x.wo)} pp"/>`;
+      if(best.includes(x.s))labs.push({x:(xs(a)+xs(b))/2,t:`${mlab(x.s)} ${f1(x.v)}`});});
+    labs.sort((p,q)=>p.x-q.x);labs.forEach((L,i)=>{L.row=0;if(i>0&&L.x-labs[i-1].x<100)L.row=(labs[i-1].row+1)%3;
+      const lx=Math.min(pw-m.r-30,Math.max(m.l+30,L.x));s+=`<text x="${lx}" y="${m.t-6-L.row*13}" text-anchor="middle" class="lab" style="font-size:10.5px">${L.t}</text>`;});
+    const ends=[];
+    BOOKS.filter(b=>b!==st.book).concat([st.book]).forEach(b=>{const q=G[win][st.base][b];const sel=b===st.book;const qd=q.d.map(x=>new Date(x).getTime());
+      s+=`<polyline points="${q.y.map((v,i)=>xs(qd[i]).toFixed(1)+','+ys(v).toFixed(1)).join(' ')}" fill="none" style="stroke:var(--${sel?'half':'ink2'})" stroke-width="${sel?2.4:1.3}" opacity="${sel?1:.45}" stroke-linejoin="round"/>`;
+      ends.push({b,sel,v:q.y[q.y.length-1],y:ys(q.y[q.y.length-1])});});
+    ends.sort((p,q)=>p.y-q.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<12)ends[i].y=ends[i-1].y+12;
+    ends.forEach(e=>{s+=`<text x="${xs(x1)+6}" y="${e.y+4}" class="${e.sel?'lab':''}" style="font-size:10.5px;fill:var(--${e.sel?'ink':'muted'})">${BK[e.b]} ${f1(e.v)}%</text>`;});
+    s+=`<circle cx="${xs(x1)}" cy="${ys(o.y[o.y.length-1])}" r="3.5" style="fill:var(--half)"/>`;
+    out+=`<div style="min-width:0"><h3 style="margin-bottom:2px">${WN[win]}</h3><p class="sub" style="margin-bottom:4px">CAGR gap: ${BOOKS.map(b=>`<span style="${b===st.book?'color:var(--ink);font-weight:600':''}">${BK[b]} ${f2(G[win][st.base][b].gap)}</span>`).join(' · ')} pp</p>${s}</svg></div>`;});
+  el.innerHTML=out;
+}
+/* ---------- period table ---------- */
+const PLAB={'2014-09-01':'Sep 2014 → Feb 2016','2016-03-01':'Mar 2016 → Jan 2019','2019-01-02':'Jan 2019 → Dec 2021','2022-01-01':'Jan 2022 → Dec 2025','2026-01-01':'Jan 2026 → Oct 2026','2021-11-01':'Live AA period, Nov 2021 → Oct 2026'};
+function ptab(){
+  const head=`<thead><tr><th>Period</th>${BOOKS.map(b=>`<th class="num" style="${b===st.book?'color:var(--ink)':''}">${BK[b]}</th>`).join('')}</tr></thead>`;
+  let body='';
+  ['w1','w2'].forEach(win=>{body+=`<tr><td colspan="5" style="font-family:var(--head);padding-top:16px">${WN[win]}</td></tr>`;
+    const n=G[win][st.base][BOOKS[0]].per.length;
+    for(let i=0;i<n;i++){const p=G[win][st.base][BOOKS[0]].per[i];const live=p.a==='2021-11-01';
+      body+=`<tr><td style="font-weight:${live?400:600};${live?'color:var(--ink2);font-style:italic':''}">${PLAB[p.a]}</td>${BOOKS.map(b=>{const v=G[win][st.base][b].per[i].v;const big=Math.abs(v)>=5;
+        return `<td class="num" style="${b===st.book?'font-weight:700;':''}color:var(--${v>=5?'half':(v<=-2?'bad':'ink2')})">${f1(v)}%</td>`}).join('')}</tr>`;}
+    body+=`<tr><td style="color:var(--muted)">Whole-window CAGR gap</td>${BOOKS.map(b=>`<td class="num" style="color:var(--muted);${b===st.book?'font-weight:700':''}">${f2(G[win][st.base][b].gap)} pp</td>`).join('')}</tr>`;});
+  document.getElementById('ptab').innerHTML=head+'<tbody>'+body+'</tbody>';
+}
+/* ---------- chart 7: gap after removing best spells ---------- */
+function c7(){
+  const el=document.getElementById('c7');const wide=el.clientWidth>700;const pw=Math.max(280,(el.clientWidth-(wide?20:0))/(wide?2:1));let out='';
+  const all=['w1','w2'].flatMap(w=>BOOKS.flatMap(b=>[G[w][st.base][b].gap,...G[w][st.base][b].top]));
+  const lo=Math.min(-1,Math.floor(Math.min(...all))),hi=Math.ceil(Math.max(...all)+.8);const {t}=yticks(lo,hi,5);const ops=[1,.62,.4,.22];
+  ['w1','w2'].forEach(win=>{const H=220,m={l:36,r:6,t:16,b:24};const ys=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);const gw=(pw-m.l-m.r)/4;
+    let s=`<svg viewBox="0 0 ${pw} ${H}" role="img" aria-label="${WN[win]}: CAGR gap after removing the best spells">`;
+    t.forEach(v=>{s+=`<line x1="${m.l}" x2="${pw-m.r}" y1="${ys(v)}" y2="${ys(v)}" style="stroke:var(--${v===0?'ink2':'grid'})" opacity="${v===0?.6:1}"/><text x="${m.l-6}" y="${ys(v)+4}" text-anchor="end" style="fill:var(--muted)">${v}</text>`});
+    BOOKS.forEach((b,i)=>{const o=G[win][st.base][b];const vals=[o.gap,...o.top];const bw=Math.min(18,gw/5.2),gx=m.l+i*gw+(gw-(4*bw+6))/2;
+      const best=[...o.sp].sort((a,c)=>c.v-a.v).slice(0,3);
+      vals.forEach((v,j)=>{const x=gx+j*(bw+2);const lab=['whole window','without '+best[0].s,'also without '+(best[1]||{}).s,'also without '+(best[2]||{}).s][j];
+        s+=`<rect x="${x}" y="${v>=0?ys(v):ys(0)}" width="${bw}" height="${Math.max(1,Math.abs(ys(v)-ys(0)))}" rx="3" style="fill:var(--half)" opacity="${ops[j]}" data-tip="<b>${BK[b]}</b> · ${lab}<br>CAGR gap ${f2(v)} pp"/>`;
+        if(j===0||j===3)s+=`<text x="${x+bw/2}" y="${v>=0?ys(v)-4:ys(v)+12}" text-anchor="middle" class="lab" style="font-size:10px">${f1(v)}</text>`;});
+      s+=`<text x="${m.l+i*gw+gw/2}" y="${H-6}" text-anchor="middle" style="fill:var(--${b===st.book?'ink':'muted'});${b===st.book?'font-weight:700':''}">${BK[b]}</text>`;});
+    out+=`<div style="min-width:0"><h3 style="margin-bottom:4px">${WN[win]}</h3>${s}</svg></div>`;});
+  el.innerHTML=out;
+  // takeaway text
+  const o1=G.w1[st.base][st.book],o2=G.w2[st.base][st.book];
+  const rng=(win,f)=>{const v=BOOKS.map(b=>f(G[win][st.base][b]));return `${f1(Math.min(...v))} to ${f1(Math.max(...v))}`};
+  const b2=[...o2.sp].sort((a,c)=>c.v-a.v)[0];
+  document.getElementById('t6').innerHTML=`<b>Window 1 was earned in its first 18 months; window 2 in a few bursts.</b> Book ${BK[st.book]}, ${BN()}: in window 1 the proposed rule got ${f1(o1.per[0].v)}% richer between Sep 2014 and Feb 2016, then ${f1(o1.per[1].v)}% over the next three years. In window 2 the gap is real (${f2(o2.gap)} pp CAGR, ${f1(o2.rel)}% more wealth by Oct 2026), but it came from ${f1(o2.per[0].v)}% in 2019–21 and ${f1(o2.per[2].v)}% in 2026, with ${f1(o2.per[1].v)}% across 2022–25. The best single spell (${mlab(b2.s)}, ${b2.wk} weeks) adds ${f1(b2.v)}%. Across the four books, removing the three best spells leaves ${rng('w1',o=>o.top[2])} pp in window 1 and ${rng('w2',o=>o.top[2])} pp in window 2.`;
+}
+
+function conf(){const r=(win,f)=>{const v=BOOKS.map(b=>f(G[win][st.base][b]));return `${f1(Math.min(...v))} to ${f1(Math.max(...v))}`};
+  document.getElementById('burst').textContent=`On the ${BN()}: window 1's gap was earned Sep 2014 → Feb 2016; the next three years added ${r('w1',o=>o.per[1].v)}%. Window 2 added ${r('w2',o=>o.per[1].v)}% across 2022–25. Without the three best spells the CAGR gap is ${r('w1',o=>o.top[2])} pp (window 1) and ${r('w2',o=>o.top[2])} pp (window 2).`;}
+function renderAll(){c1();c2();c3();c4();c6();ptab();c7();c5();}
+function init(){updBN();verdict();ledger();t1();conf();
+  seg('segBase',[['80','80/20 timed sleeve'],['50','Fixed 50/50']],'base',()=>{updBN();verdict();t1();c1();c3();c4();c6();ptab();c7();c5();conf();});
+  seg('segBook',BOOKS.map(b=>[b,BK[b]]),'book',()=>{t1();c1();c2();c4();c6();ptab();c7();c5();});
+  seg('segMetric',[['cagr','CAGR'],['dd','Worst fall']],'metric',c3);
+  seg('segWin',[['w2','Window 2 · 2019-26'],['w1','Window 1 · 2014-19']],'win',c4);
+  renderAll();let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(renderAll,120)});}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);else init();
+</script>
