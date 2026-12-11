@@ -77,8 +77,9 @@ def main():
             D["pct"].append({"w": w, "b": b, "n": nul, "s": stat, "r2": row["rule2"], "p5": row["null_p5"], "p25": row["null_p25"],
                              "p50": row["null_median"], "p75": row["null_p75"], "p95": row["null_p95"], "pct": row["percentile"],
                              "below": below, "tie": tie, "draws": int(row["draws"])})
+            hp = json.loads((run / w / "checks.json").read_text(encoding="utf-8"))["hold_parent_cagr_max_dd"][b][col]
             lo, hi = float(null.min()), float(null.max())
-            lo, hi = min(lo, row["rule2"]), max(hi, row["rule2"])
+            lo, hi = min(lo, row["rule2"], hp), max(hi, row["rule2"], hp)   # the parent's line always fits
             cnt, edges = np.histogram(null, bins=BINS, range=(lo, hi))
             D["hist"][f"{w}|{b}|{nul}|{stat}"] = {"lo": lo, "hi": hi, "c": cnt.tolist()}
 

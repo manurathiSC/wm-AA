@@ -377,7 +377,8 @@ function fan(id, kind) {
   const C = D.curves[`${cs.w}|${cs.b}|${cs.n}`], box = document.getElementById(id); box.innerHTML = "";
   const isG = kind === "g", S = C[kind], n = C.d.length;
   const head = document.createElement("div");
-  head.innerHTML = `<h3>${isG ? "Growth of 100 (log scale)" : "Fall from the previous high"}</h3><div class="sub">${cs.b} · ${WL(cs.w)} ${WR(cs.w)} · ${cs.n === "A" ? "Null A, random step-aside timing" : "Null B, random gold timing, real switch"}</div>`;
+  const hp = D.hold[cs.w][cs.b], r2c = P(cs.w, cs.b, cs.n, "cagr").r2, r2d = P(cs.w, cs.b, cs.n, "max_dd").r2;
+  head.innerHTML = `<h3>${isG ? "Growth of 100 (log scale)" : "Fall from the previous high"}</h3><div class="sub">${cs.b} · ${WL(cs.w)} ${WR(cs.w)} · ${cs.n === "A" ? "Null A, random step-aside timing" : "Null B, random gold timing, real switch"}<br>${isG ? `CAGR: Rule 2 <b>${f1(r2c)}</b> · parent <b>${f1(hp.cagr)}</b>` : `Worst fall: Rule 2 <b>${f1(r2d)}</b> · parent <b>${f1(hp.dd)}</b>`}</div>`;
   box.appendChild(head);
   const W = Math.max(box.clientWidth, 320), H = 300, m = {l: 50, r: 92, t: 8, b: 24};
   const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, height: H}, box);
@@ -422,7 +423,8 @@ function fan(id, kind) {
 function hist(id, stat) {
   const h = D.hist[`${cs.w}|${cs.b}|${cs.n}|${stat}`], o = P(cs.w, cs.b, cs.n, stat), box = document.getElementById(id); box.innerHTML = "";
   const head = document.createElement("div");
-  head.innerHTML = `<h3>${SN[stat] === "CAGR" ? "CAGR" : "Worst fall"} of the 2,000 draws: Rule 2 at percentile ${o.pct.toFixed(1)}</h3><div class="sub">Black line = Rule 2 (${f2(o.r2)}); dotted = median of the draws (${f2(o.p50)}). ${stat === "max_dd" ? "Further right = shallower fall = better." : "Further right = better."}</div>`;
+  const hp = D.hold[cs.w][cs.b][stat === "cagr" ? "cagr" : "dd"];
+  head.innerHTML = `<h3>${SN[stat] === "CAGR" ? "CAGR" : "Worst fall"} of the 2,000 draws: Rule 2 at percentile ${o.pct.toFixed(1)}</h3><div class="sub">Black line = Rule 2 (${f2(o.r2)}); dashed = hold the parent (${f2(hp)}); dotted = median of the draws (${f2(o.p50)}). ${stat === "max_dd" ? "Further right = shallower fall = better." : "Further right = better."}</div>`;
   box.appendChild(head);
   const W = Math.max(box.clientWidth, 320), H = 230, m = {l: 44, r: 16, t: 14, b: 26}, nb = h.c.length, mx = Math.max(...h.c);
   const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, height: H}, box);
@@ -441,8 +443,11 @@ function hist(id, stat) {
     hit.addEventListener("mouseleave", () => tip.style.display = "none");
   });
   el("line", {x1: X(o.p50), x2: X(o.p50), y1: m.t, y2: H - m.b, stroke: "var(--b600)", "stroke-width": 1.5, "stroke-dasharray": "2 3"}, svg);
+  el("line", {x1: X(hp), x2: X(hp), y1: m.t + 10, y2: H - m.b, stroke: "var(--mute)", "stroke-width": 2, "stroke-dasharray": "5 4"}, svg);
   el("line", {x1: X(o.r2), x2: X(o.r2), y1: m.t - 6, y2: H - m.b, stroke: "var(--ink)", "stroke-width": 2.5}, svg);
-  const t = el("text", {x: X(o.r2) + (X(o.r2) > W - 90 ? -6 : 6), y: m.t + 4, "font-size": 12, "font-weight": 600, fill: "var(--ink)", "text-anchor": X(o.r2) > W - 90 ? "end" : "start"}, svg); t.textContent = "Rule 2";
+  const lab = (x, y, txt, w8) => { const right = x > W - 90; const t = el("text", {x: x + (right ? -6 : 6), y, "font-size": 12, "font-weight": w8, fill: "var(--ink)", "text-anchor": right ? "end" : "start"}, svg); t.textContent = txt; };
+  lab(X(o.r2), m.t + 4, "Rule 2", 600);
+  lab(X(hp), m.t + 22, "parent", 400);
 }
 function drawCurves() { fan("fG", "g"); fan("fD", "dd"); hist("hC", "cagr"); hist("hD", "max_dd"); }
 seg("cW", [["w1", "W1"], ["w2", "W2"]], () => cs.w, v => { cs.w = v; drawCurves(); });
